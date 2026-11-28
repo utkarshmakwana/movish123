@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #151614;
+  --color-ink-muted: #52524B;
+  --color-ground: #F4F3EE;
+  --color-paper: #FFFFFF;
+  --color-rule: #DAD8CF;
+  --color-brand: #145A38;
+  --color-brand-hover: #0E442A;
+  --color-brand-tint: #EAF3EE;
+  --color-ochre: #A85412;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #151614;
+    background-color: #F4F3EE;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

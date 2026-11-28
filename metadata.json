@@ -1,0 +1,6 @@
+{
+  "name": "Movish Recycling LLP — Gujarat RVSF Vehicle Scrapping",
+  "description": "Authorised vehicle scrapping facility (RVSF) in Ahmedabad & Gujarat. Get an instant scrap value estimate, Certificate of Deposit, RC deregistration, and free doorstep pickup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
