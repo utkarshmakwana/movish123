@@ -165,23 +165,23 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/95 via-[#0F172A]/88 to-[#0F172A]/75"
         />
 
-        <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left: Headline, Subheadline, CTAs & Plant/Service Images */}
-          <div className="lg:col-span-6 space-y-6 lg:pt-2">
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-white leading-[1.1] tracking-tight font-display">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 lg:pt-2">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-white leading-[1.12] tracking-tight font-display">
               {t.hero.h1}
             </h1>
 
-            <p className="text-lg sm:text-xl text-[#E2E8F0] font-medium leading-relaxed">
+            <p className="text-base sm:text-xl text-[#E2E8F0] font-medium leading-relaxed">
               {t.hero.subtitle}
             </p>
 
             {/* Two Prominent CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
                 onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'hero' })}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[50px] text-base font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-[50px] text-base font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shadow-sm"
               >
                 <Phone className="w-5 h-5 text-[#0F5132]" />
                 <span>{t.hero.callNow} · {SITE_CONFIG.phoneDisplay}</span>
@@ -193,7 +193,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'hero' })}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[50px] text-base font-bold text-white bg-[#0F5132] border border-[#10B981]/40 rounded-xl hover:bg-[#0A3B24] transition-colors whitespace-nowrap shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-[50px] text-base font-bold text-white bg-[#0F5132] border border-[#10B981]/40 rounded-xl hover:bg-[#0A3B24] transition-colors whitespace-nowrap shadow-sm"
               >
                 <MessageCircle className="w-5 h-5 text-[#34D399]" />
                 <span>{t.hero.whatsappNow}</span>
@@ -201,18 +201,18 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
             </div>
 
             {/* 3 High-Quality Images: Actual Scrapping Plant + Flatbed Pickup + Depollution Bay */}
-            <div className="pt-4">
+            <div className="pt-2 sm:pt-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-3">
                 Our Ahmedabad Scrapping Plant & Pickup Fleet
               </p>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 <figure className="rounded-xl overflow-hidden border border-white/15 bg-[#1E293B]">
                   <img
                     src={FACILITY_MEDIA.heroFacility.src}
                     alt={FACILITY_MEDIA.heroFacility.alt}
-                    className="w-full h-24 sm:h-28 object-cover"
+                    className="w-full h-20 sm:h-28 object-cover"
                   />
-                  <figcaption className="px-2.5 py-1.5 text-xs text-[#CBD5E1] truncate">
+                  <figcaption className="px-2 py-1.5 text-[11px] sm:text-xs text-[#CBD5E1] truncate">
                     Ahmedabad Plant
                   </figcaption>
                 </figure>
@@ -220,19 +220,19 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                   <img
                     src={FACILITY_MEDIA.flatbedPickup.src}
                     alt={FACILITY_MEDIA.flatbedPickup.alt}
-                    className="w-full h-24 sm:h-28 object-cover"
+                    className="w-full h-20 sm:h-28 object-cover"
                   />
-                  <figcaption className="px-2.5 py-1.5 text-xs text-[#CBD5E1] truncate">
-                    Free Flatbed Pickup
+                  <figcaption className="px-2 py-1.5 text-[11px] sm:text-xs text-[#CBD5E1] truncate">
+                    Free Pickup
                   </figcaption>
                 </figure>
                 <figure className="rounded-xl overflow-hidden border border-white/15 bg-[#1E293B]">
                   <img
                     src={FACILITY_MEDIA.depollutionBay.src}
                     alt={FACILITY_MEDIA.depollutionBay.alt}
-                    className="w-full h-24 sm:h-28 object-cover"
+                    className="w-full h-20 sm:h-28 object-cover"
                   />
-                  <figcaption className="px-2.5 py-1.5 text-xs text-[#CBD5E1] truncate">
+                  <figcaption className="px-2 py-1.5 text-[11px] sm:text-xs text-[#CBD5E1] truncate">
                     Safe Depollution
                   </figcaption>
                 </figure>
@@ -314,36 +314,36 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
             </p>
           </div>
 
-          <div className="bg-white border border-[#CBD5E1] rounded-2xl overflow-hidden shadow-sm overflow-x-auto">
+          <div className="bg-white border border-[#CBD5E1] rounded-2xl overflow-hidden shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
-                  <th scope="col" className="py-4 px-6 text-base font-bold text-[#0F172A]">
+                  <th scope="col" className="py-3.5 px-3 sm:py-4 sm:px-6 text-sm sm:text-base font-bold text-[#0F172A]">
                     Key Benefits
                   </th>
                   <th
                     scope="col"
-                    className="py-4 px-6 text-base font-extrabold text-white bg-[#0F5132] text-center w-44 sm:w-52"
+                    className="py-3.5 px-2.5 sm:py-4 sm:px-6 text-xs sm:text-base font-extrabold text-white bg-[#0F5132] text-center w-24 sm:w-52"
                   >
-                    MOVISH RVSF
+                    MOVISH
                   </th>
-                  <th scope="col" className="py-4 px-6 text-base font-semibold text-[#64748B] text-center w-36 sm:w-44">
+                  <th scope="col" className="py-3.5 px-2 sm:py-4 sm:px-6 text-xs sm:text-base font-semibold text-[#64748B] text-center w-20 sm:w-44">
                     Local Yard
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] text-base">
+              <tbody className="divide-y divide-[#E2E8F0] text-sm sm:text-base">
                 {comparisonRows.map((row) => (
                   <tr key={row.feature} className="hover:bg-[#F8FAFC]/80">
-                    <td className="py-4 px-6 font-semibold text-[#0F172A]">{row.feature}</td>
-                    <td className="py-4 px-6 bg-[#ECFDF5]/70 text-center">
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#0F5132] text-white">
-                        <Check className="w-5 h-5" aria-label="Yes" />
+                    <td className="py-3.5 px-3 sm:py-4 sm:px-6 font-semibold text-[#0F172A]">{row.feature}</td>
+                    <td className="py-3.5 px-2.5 sm:py-4 sm:px-6 bg-[#ECFDF5]/70 text-center">
+                      <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0F5132] text-white">
+                        <Check className="w-4 h-4 sm:w-5 sm:h-5" aria-label="Yes" />
                       </span>
                     </td>
-                    <td className="py-4 px-6 text-center">
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-50 text-red-600">
-                        <X className="w-5 h-5" aria-label="No" />
+                    <td className="py-3.5 px-2 sm:py-4 sm:px-6 text-center">
+                      <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-50 text-red-600">
+                        <X className="w-4 h-4 sm:w-5 sm:h-5" aria-label="No" />
                       </span>
                     </td>
                   </tr>
@@ -373,7 +373,31 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           </a>
         </div>
 
-        <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm overflow-x-auto">
+        {/* Mobile Card View */}
+        <div className="grid grid-cols-1 gap-4 md:hidden">
+          {VEHICLE_PAGES.map((v) => (
+            <div key={v.slug} className="bg-white border border-[#E2E8F0] rounded-2xl p-5 space-y-3 shadow-sm">
+              <div className="flex items-start justify-between gap-3">
+                <Link to={`${prefix}/${v.slug}/`} className="text-lg font-extrabold text-[#0F172A] font-display">
+                  {lang === 'gu' ? v.nameGu : v.nameEn}
+                </Link>
+                <span className="font-mono font-bold text-sm text-[#0F5132] bg-[#ECFDF5] px-2.5 py-1 rounded-md shrink-0">
+                  {v.indicativeRange}
+                </span>
+              </div>
+              <p className="text-sm text-[#475569]">{v.roadTaxRebate}</p>
+              <a
+                href="#estimate-widget"
+                className="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-[#0F5132] bg-[#ECFDF5] rounded-xl hover:bg-[#0F5132] hover:text-white transition-colors"
+              >
+                Get Estimate
+              </a>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden md:block bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-sm font-bold uppercase tracking-wider text-[#475569]">

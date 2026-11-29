@@ -60,7 +60,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
               Every vehicle scrapped at our plant helps reduce pollution and recover reusable steel cleanly.
             </p>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-2">
             {SITE_CONFIG.impactStats.map((stat) => (
               <div key={stat.label} className="bg-[#1E293B] border border-[#334155] rounded-xl p-5">
                 <p className="text-3xl sm:text-4xl font-extrabold text-[#34D399] font-display">
@@ -152,25 +152,25 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
               Authorisation & Statutory Record
             </h2>
             <dl className="divide-y divide-[#E2E8F0] text-base">
-              <div className="py-3 flex justify-between gap-4">
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                 <dt className="text-[#475569]">Legal Entity</dt>
-                <dd className="font-semibold text-[#0F172A] text-right">{SITE_CONFIG.brandName}</dd>
+                <dd className="font-semibold text-[#0F172A] sm:text-right">{SITE_CONFIG.brandName}</dd>
               </div>
-              <div className="py-3 flex justify-between gap-4">
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                 <dt className="text-[#475569]">RVSF Registration No.</dt>
-                <dd className="font-mono font-semibold text-[#0F5132] text-right">
+                <dd className="font-mono font-semibold text-[#0F5132] sm:text-right">
                   {SITE_CONFIG.authorisation.rvsfRegNo}
                 </dd>
               </div>
-              <div className="py-3 flex justify-between gap-4">
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                 <dt className="text-[#475569]">GPCB Consent (CCA)</dt>
-                <dd className="font-mono font-semibold text-[#0F172A] text-right">
+                <dd className="font-mono font-semibold text-[#0F172A] sm:text-right">
                   {SITE_CONFIG.authorisation.gpcbConsentNo}
                 </dd>
               </div>
-              <div className="py-3 flex justify-between gap-4">
+              <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                 <dt className="text-[#475569]">Facility Address</dt>
-                <dd className="text-[#0F172A] text-right max-w-xs">{SITE_CONFIG.address.full}</dd>
+                <dd className="text-[#0F172A] sm:text-right sm:max-w-xs">{SITE_CONFIG.address.full}</dd>
               </div>
             </dl>
           </div>

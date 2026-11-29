@@ -31,7 +31,7 @@ export function BrandLogo({ dark = false }: { dark?: boolean }) {
         src="/movish-logo.jpg"
         alt="Movish Recycling LLP"
         className={`w-auto object-contain ${
-          dark ? 'h-16 sm:h-20 bg-white px-3 py-1.5 rounded-lg' : 'h-14 sm:h-16'
+          dark ? 'h-14 sm:h-20 bg-white px-3 py-1.5 rounded-lg' : 'h-11 sm:h-16'
         }`}
       />
     </span>
@@ -77,7 +77,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
 
       {/* TOP BAR */}
       <header className="bg-white border-b border-[#E2E8F0] sticky top-0 z-30 no-print">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-6">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4 sm:gap-6">
           <Link to={`${prefix}/`} className="whitespace-nowrap shrink-0">
             <BrandLogo />
           </Link>
@@ -145,7 +145,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
         {/* Mobile Drawer */}
         {mobileMenuOpen && !minimalHeader && (
           <div className="lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-5 space-y-4">
-            <nav aria-label="Mobile" className="grid grid-cols-2 gap-2 text-[15px] font-semibold text-[#0F172A]">
+            <nav aria-label="Mobile" className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[15px] font-semibold text-[#0F172A]">
               {primaryNavLinks.map((item) => (
                 <Link
                   key={item.to}
