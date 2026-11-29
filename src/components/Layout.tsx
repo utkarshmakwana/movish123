@@ -26,12 +26,12 @@ interface LayoutProps {
 
 export function BrandLogo({ dark = false }: { dark?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
+    <span className="inline-flex items-center">
       <img
         src="/movish-logo.jpg"
         alt="Movish Recycling LLP"
-        className={`h-10 sm:h-11 w-auto object-contain rounded-md ${
-          dark ? 'bg-white px-2 py-1' : ''
+        className={`w-auto object-contain ${
+          dark ? 'h-16 sm:h-20 bg-white px-3 py-1.5 rounded-lg' : 'h-14 sm:h-16'
         }`}
       />
     </span>
@@ -77,7 +77,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
 
       {/* TOP BAR */}
       <header className="bg-white border-b border-[#E2E8F0] sticky top-0 z-30 no-print">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-6">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-6">
           <Link to={`${prefix}/`} className="whitespace-nowrap shrink-0">
             <BrandLogo />
           </Link>
