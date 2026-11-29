@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Archivo", "Noto Sans Gujarati", system-ui, sans-serif;
-  --font-sans: "DM Sans", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Gujarati", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-ink: #151614;
-  --color-ink-muted: #52524B;
-  --color-ground: #F4F3EE;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-ground: #F8FAF9;
   --color-paper: #FFFFFF;
-  --color-rule: #DAD8CF;
-  --color-brand: #145A38;
-  --color-brand-hover: #0E442A;
-  --color-brand-tint: #EAF3EE;
-  --color-ochre: #A85412;
+  --color-rule: #E2E8F0;
+  --color-brand: #0F5132;
+  --color-brand-hover: #0A3B24;
+  --color-brand-tint: #ECFDF5;
+  --color-ochre: #B45309;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-size: 16px;
     scroll-behavior: smooth;
-    color: #151614;
-    background-color: #F4F3EE;
+    color: #0F172A;
+    background-color: #F8FAF9;
   }
 
   h1, h2, h3, h4 {
@@ -29,8 +30,15 @@
   }
 
   body {
+    font-size: 1rem;
+    line-height: 1.65;
     user-select: text;
     -webkit-user-select: text;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid #0F5132;
+    outline-offset: 2px;
   }
 }
 

@@ -17,7 +17,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
   const path = mode === 'about' ? `${prefix}/about/` : `${prefix}/authorisation/`;
   const breadcrumbs = [
     { name: 'Home', path: `${prefix}/` },
-    { name: mode === 'about' ? 'About Movish' : 'RVSF Authorisation', path },
+    { name: mode === 'about' ? 'About Us' : 'RVSF Authorisation', path },
   ];
 
   return (
@@ -26,75 +26,151 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
         lang={lang}
         title={
           mode === 'about'
-            ? 'About Movish Recycling LLP – Ahmedabad Gujarat RVSF'
+            ? 'About Us – Movish Recycling LLP | Ahmedabad Gujarat RVSF'
             : 'RVSF Authorisation, GPCB Consent & CoD Proof | Movish'
         }
-        description="Verify Movish Recycling LLP’s Gujarat RVSF registration details, GPCB pollution board consent, sample Certificate of Deposit, and Ahmedabad plant address."
+        description="Learn about Movish Recycling LLP, our mission, vision, leadership, environmental impact, Ashok Leyland & Harit initiatives, and government-approved RVSF plant in Ahmedabad."
         breadcrumbs={breadcrumbs}
       />
 
-      <section className="max-w-[1160px] mx-auto px-4 sm:px-6 py-10 space-y-10">
-        <div>
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 space-y-12">
+        {/* Header */}
+        <div className="max-w-3xl space-y-3">
           <Breadcrumbs items={breadcrumbs} />
-          <p className="text-xs font-mono text-[#145A38] font-semibold">
-            VERIFIABLE PROOF · AHMEDABAD RVSF FACILITY
+          <p className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+            Government-Approved RVSF · Ahmedabad & Gujarat
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#151614] tracking-[-0.025em] mt-1.5">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight font-display">
             {mode === 'about'
-              ? 'About Movish Recycling LLP — Gujarat’s transparent RVSF'
-              : 'RVSF authorisation certificates & facility compliance proof'}
+              ? 'About Movish Recycling LLP'
+              : 'RVSF Authorisation & Facility Credentials'}
           </h1>
-          <p className="text-base text-[#52524B] mt-2 max-w-3xl">
-            Vehicle owners in Gujarat deserve verifiable credentials before handing over an RC. Every certificate reference, environmental consent, payment definition, and physical plant location is published openly below.
+          <p className="text-lg text-[#475569] leading-relaxed">
+            Movish Recycling LLP is a government-approved Registered Vehicle Scrapping Facility (RVSF) in Ahmedabad. We help car, bike, auto, truck, and fleet owners across Gujarat scrap old vehicles safely, get instant bank payments, and receive legal RTO RC cancellation without any hassle.
           </p>
         </div>
 
-        <figure className="border border-[#DAD8CF] bg-white">
-          <img
-            src={FACILITY_MEDIA.heroFacility.src}
-            alt={FACILITY_MEDIA.heroFacility.alt}
-            referrerPolicy="no-referrer"
-            className="w-full max-h-[420px] object-cover"
-          />
-          <figcaption className="px-5 py-3 text-xs text-[#52524B] border-t border-[#ECEAE2] flex flex-wrap justify-between gap-2">
-            <span>{FACILITY_MEDIA.heroFacility.caption}</span>
-            <span className="font-mono text-[#151614]">{SITE_CONFIG.address.full}</span>
-          </figcaption>
-        </figure>
+        {/* Impact & Contribution Numbers */}
+        <div className="bg-[#0F172A] text-white rounded-2xl p-8 sm:p-10 space-y-6">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-display">
+              Our Contribution to a Cleaner Gujarat
+            </h2>
+            <p className="text-base text-[#CBD5E1] mt-1.5">
+              Every vehicle scrapped at our plant helps reduce pollution and recover reusable steel cleanly.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+            {SITE_CONFIG.impactStats.map((stat) => (
+              <div key={stat.label} className="bg-[#1E293B] border border-[#334155] rounded-xl p-5">
+                <p className="text-3xl sm:text-4xl font-extrabold text-[#34D399] font-display">
+                  {stat.value}
+                </p>
+                <p className="text-sm sm:text-base text-[#E2E8F0] font-medium mt-2">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 bg-white border border-[#DAD8CF] p-6 space-y-4">
-            <h2 className="text-lg font-extrabold text-[#151614] font-display">Authorisation & Statutory Record</h2>
-            <dl className="divide-y divide-[#ECEAE2] text-sm">
+        {/* Mission & Vision */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-8 space-y-3">
+            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F5132] bg-[#ECFDF5] rounded-full">
+              Our Mission
+            </span>
+            <h2 className="text-2xl font-extrabold text-[#0F172A] font-display">
+              Simple, Honest & Legal Vehicle Scrapping
+            </h2>
+            <p className="text-base text-[#475569] leading-relaxed">
+              To make vehicle scrapping effortless for every owner in Gujarat by offering transparent pricing, free doorstep pickup, instant bank transfer, and guaranteed RTO RC cancellation.
+            </p>
+          </div>
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-8 space-y-3">
+            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F5132] bg-[#ECFDF5] rounded-full">
+              Our Vision
+            </span>
+            <h2 className="text-2xl font-extrabold text-[#0F172A] font-display">
+              Leading Eco-Friendly Auto Recycling in India
+            </h2>
+            <p className="text-base text-[#475569] leading-relaxed">
+              To replace polluting informal scrap yards with modern, zero-spill recycling plants that protect our environment and support India’s circular steel economy.
+            </p>
+          </div>
+        </div>
+
+        {/* Owner Bio & Company Team Image */}
+        <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <figure className="lg:col-span-6 bg-[#F1F5F9]">
+            <img
+              src={FACILITY_MEDIA.depollutionBay.src}
+              alt="Movish Recycling LLP operations team at the Ahmedabad RVSF plant"
+              referrerPolicy="no-referrer"
+              className="w-full h-full min-h-[300px] object-cover"
+            />
+          </figure>
+          <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-center space-y-4">
+            <span className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+              Leadership & Team
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display">
+              {SITE_CONFIG.leadership.ownerName}
+            </h2>
+            <p className="text-base font-semibold text-[#334155]">{SITE_CONFIG.leadership.ownerRole}</p>
+            <p className="text-base text-[#475569] leading-relaxed">
+              {SITE_CONFIG.leadership.ownerBio}
+            </p>
+            <p className="text-sm text-[#64748B] pt-2 border-t border-[#E2E8F0]">
+              Our trained plant technicians, flatbed drivers, and RTO documentation specialists operate from our Sanand–Sarkhej facility in Ahmedabad.
+            </p>
+          </div>
+        </div>
+
+        {/* Ashok Leyland & Harit Details */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-8 space-y-3">
+            <h2 className="text-xl font-extrabold text-[#0F172A] font-display">
+              {SITE_CONFIG.partnersAndInitiatives.ashokLeyland.title}
+            </h2>
+            <p className="text-base text-[#475569] leading-relaxed">
+              {SITE_CONFIG.partnersAndInitiatives.ashokLeyland.summary}
+            </p>
+          </div>
+          <div className="bg-[#ECFDF5]/60 border border-[#0F5132]/20 rounded-2xl p-8 space-y-3">
+            <h2 className="text-xl font-extrabold text-[#0F172A] font-display">
+              {SITE_CONFIG.partnersAndInitiatives.harit.title}
+            </h2>
+            <p className="text-base text-[#334155] leading-relaxed">
+              {SITE_CONFIG.partnersAndInitiatives.harit.summary}
+            </p>
+          </div>
+        </div>
+
+        {/* Authorisation & Certificates */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-6 bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 space-y-4">
+            <h2 className="text-xl font-extrabold text-[#0F172A] font-display">
+              Authorisation & Statutory Record
+            </h2>
+            <dl className="divide-y divide-[#E2E8F0] text-base">
               <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">Legal Entity</dt>
-                <dd className="font-semibold text-[#151614] text-right">{SITE_CONFIG.brandName}</dd>
+                <dt className="text-[#475569]">Legal Entity</dt>
+                <dd className="font-semibold text-[#0F172A] text-right">{SITE_CONFIG.brandName}</dd>
               </div>
               <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">RVSF Registration No.</dt>
-                <dd className="font-mono font-semibold text-[#145A38] text-right">
+                <dt className="text-[#475569]">RVSF Registration No.</dt>
+                <dd className="font-mono font-semibold text-[#0F5132] text-right">
                   {SITE_CONFIG.authorisation.rvsfRegNo}
                 </dd>
               </div>
               <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">Issuing Authority</dt>
-                <dd className="text-[#151614] text-right max-w-xs">
-                  {SITE_CONFIG.authorisation.issuingAuthority}
-                </dd>
-              </div>
-              <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">GPCB Consent (CCA)</dt>
-                <dd className="font-mono font-semibold text-[#151614] text-right">
+                <dt className="text-[#475569]">GPCB Consent (CCA)</dt>
+                <dd className="font-mono font-semibold text-[#0F172A] text-right">
                   {SITE_CONFIG.authorisation.gpcbConsentNo}
                 </dd>
               </div>
               <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">Vahan Portal Integration</dt>
-                <dd className="font-semibold text-[#145A38] text-right">Active (Direct CoD & CVS)</dd>
-              </div>
-              <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">Facility Address</dt>
-                <dd className="text-[#151614] text-right max-w-xs">{SITE_CONFIG.address.full}</dd>
+                <dt className="text-[#475569]">Facility Address</dt>
+                <dd className="text-[#0F172A] text-right max-w-xs">{SITE_CONFIG.address.full}</dd>
               </div>
             </dl>
           </div>
@@ -104,16 +180,22 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
           </div>
         </div>
 
-        <RvsfFacilitySchematic />
-
-        <div className="bg-white border border-[#DAD8CF] p-6 space-y-3">
-          <h2 className="text-base font-bold text-[#151614]">Our commitment on payment & transparency</h2>
-          <p className="text-sm text-[#52524B] leading-relaxed">
-            <strong className="text-[#151614]">Exact definition of instant payment:</strong> {SITE_CONFIG.paymentDefinition.en}
-          </p>
-          <p className="text-sm text-[#52524B] leading-relaxed">
-            <strong className="text-[#151614]">Facility visits welcome:</strong> Customers, school trust representatives, and fleet managers may inspect our Ahmedabad weighbridge, depollution bay, and original certificates in person during business hours ({SITE_CONFIG.hours.en}).
-          </p>
+        {/* Estimated CTA */}
+        <div className="bg-[#0F5132] text-white rounded-2xl p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+          <div className="max-w-xl space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-display">
+              Ready to Check Your Vehicle’s Scrap Value?
+            </h2>
+            <p className="text-base text-[#D1FAE5]">
+              Get an instant quote on WhatsApp with free doorstep pickup and legal RC cancellation.
+            </p>
+          </div>
+          <Link
+            to={`${prefix}/get-scrap-value/`}
+            className="inline-flex items-center gap-2 px-6 py-4 text-base font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+          >
+            Get Instant Scrap Estimate <ArrowRight className="w-5 h-5" />
+          </Link>
         </div>
       </section>
     </Layout>
@@ -501,146 +583,168 @@ export function ContactPage({ lang = 'en' }: { lang?: Lang }) {
         breadcrumbs={breadcrumbs}
       />
 
-      <section className="max-w-[1100px] mx-auto px-4 sm:px-6 py-10 space-y-10">
-        <div>
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 space-y-12">
+        <div className="max-w-3xl space-y-3">
           <Breadcrumbs items={breadcrumbs} />
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-            Contact Movish Recycling LLP — Ahmedabad RVSF
+          <p className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+            Ahmedabad RVSF Desk
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight font-display">
+            Contact Movish Recycling LLP
           </h1>
-          <p className="text-base text-slate-600 mt-2">
-            Speak directly with our Ahmedabad facility desk — no national call-centre queues.
+          <p className="text-lg text-[#475569] leading-relaxed">
+            Speak directly with our Ahmedabad facility team for scrap quotes, doorstep pickup, or RC cancellation help.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 space-y-5">
-            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#0D6E52] shrink-0 mt-0.5" />
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900">Ahmedabad RVSF Plant Address</h2>
-                  <p className="text-sm text-slate-600 mt-1">{SITE_CONFIG.address.full}</p>
-                </div>
-              </div>
-              <div className="pt-3 border-t border-slate-100 space-y-2 text-sm">
-                <p>
-                  <span className="text-slate-500">Phone: </span>
-                  <a
-                    href={`tel:${SITE_CONFIG.phoneRaw}`}
-                    onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'contact_page' })}
-                    className="font-mono font-semibold text-slate-900 hover:text-[#0D6E52]"
-                  >
-                    {SITE_CONFIG.phoneDisplay}
-                  </a>
-                </p>
-                <p>
-                  <span className="text-slate-500">Email: </span>
-                  <a href={`mailto:${SITE_CONFIG.email}`} className="text-slate-900 hover:underline">
-                    {SITE_CONFIG.email}
-                  </a>
-                </p>
-                <p>
-                  <span className="text-slate-500">Operating Hours: </span>
-                  <span className="text-slate-800">{SITE_CONFIG.hours[lang]}</span>
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2.5 pt-2">
-                <a
-                  href={`tel:${SITE_CONFIG.phoneRaw}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E]"
-                >
-                  <Phone className="w-3.5 h-3.5" /> Call Desk
-                </a>
-                <a
-                  href={buildGeneralWhatsAppUrl('Hello Movish Recycling LLP, I would like to visit or book a pickup.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'contact_page' })}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0D6E52] bg-[#ECFDF5] border border-[#0D6E52]/25 rounded-lg"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" /> Chat on WhatsApp
-                </a>
-              </div>
-            </div>
-
-            {/* Embedded Facility Map Pin (OpenStreetMap — zero API key required) */}
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <iframe
-                title="Movish Recycling LLP Ahmedabad Facility Location Map"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=72.30%2C22.92%2C72.48%2C23.06&layer=mapnik&marker=22.9875%2C72.3812"
-                className="w-full h-64 border-0"
-                loading="lazy"
-              />
-            </div>
+        {/* 4 Quick Contact Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-2">
+            <Phone className="w-6 h-6 text-[#0F5132]" />
+            <h2 className="text-base font-bold text-[#0F172A] font-display">Call Us Directly</h2>
+            <a
+              href={`tel:${SITE_CONFIG.phoneRaw}`}
+              onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'contact_page' })}
+              className="block text-lg font-mono font-bold text-[#0F5132] hover:underline"
+            >
+              {SITE_CONFIG.phoneDisplay}
+            </a>
           </div>
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-2">
+            <MessageCircle className="w-6 h-6 text-[#0F5132]" />
+            <h2 className="text-base font-bold text-[#0F172A] font-display">WhatsApp Desk</h2>
+            <a
+              href={buildGeneralWhatsAppUrl('Hello Movish Recycling LLP, I would like to visit or book a pickup.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'contact_page' })}
+              className="inline-block text-base font-bold text-[#0F5132] hover:underline"
+            >
+              Chat on WhatsApp →
+            </a>
+          </div>
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-2">
+            <MapPin className="w-6 h-6 text-[#0F5132]" />
+            <h2 className="text-base font-bold text-[#0F172A] font-display">Ahmedabad Plant</h2>
+            <p className="text-sm text-[#475569] leading-relaxed">{SITE_CONFIG.address.full}</p>
+          </div>
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-2">
+            <CheckCircle2 className="w-6 h-6 text-[#0F5132]" />
+            <h2 className="text-base font-bold text-[#0F172A] font-display">Working Hours</h2>
+            <p className="text-sm text-[#475569] leading-relaxed">{SITE_CONFIG.hours[lang]}</p>
+          </div>
+        </div>
 
-          <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6">
-            <h2 className="text-lg font-bold text-slate-900 mb-4">Send a direct enquiry</h2>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Contact Form */}
+          <div className="lg:col-span-6 bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-sm">
+            <h2 className="text-2xl font-extrabold text-[#0F172A] font-display mb-2">
+              Send Us a Message
+            </h2>
+            <p className="text-base text-[#475569] mb-6">
+              Leave your details and our team will call you back within 10 minutes during working hours.
+            </p>
             {sent ? (
-              <div className="p-4 rounded-lg bg-[#ECFDF5] border border-[#0D6E52]/30 text-sm text-slate-800 flex items-start gap-2.5">
-                <CheckCircle2 className="w-5 h-5 text-[#0D6E52] shrink-0 mt-0.5" />
+              <div role="status" aria-live="polite" className="p-5 rounded-xl bg-[#ECFDF5] border border-[#0F5132]/30 text-base text-[#0F172A] flex items-start gap-3">
+                <CheckCircle2 className="w-6 h-6 text-[#0F5132] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#0D6E52]">Enquiry sent successfully</p>
-                  <p className="text-xs text-slate-600 mt-1">
-                    Our Ahmedabad desk will call or WhatsApp you within 10 minutes during business hours.
+                  <p className="font-bold text-[#0F5132]">Message Sent Successfully</p>
+                  <p className="text-sm text-[#334155] mt-1">
+                    Our Ahmedabad desk will call or WhatsApp you within 10 minutes.
                   </p>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Full Name *</label>
+                  <label htmlFor="contact-name" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                    Full Name *
+                  </label>
                   <input
+                    id="contact-name"
+                    name="name"
                     type="text"
                     required
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg"
+                    placeholder="Enter your name"
+                    className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#0F5132]"
                   />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Mobile Number *</label>
+                    <label htmlFor="contact-phone" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                      Mobile Number *
+                    </label>
                     <input
+                      id="contact-phone"
+                      name="phone"
                       type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel-national"
                       required
                       maxLength={10}
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                      className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-lg"
+                      placeholder="98250 12345"
+                      className="w-full min-h-[48px] px-4 py-2.5 text-base font-mono bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#0F5132]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">City</label>
+                    <label htmlFor="contact-city" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                      City
+                    </label>
                     <input
+                      id="contact-city"
+                      name="city"
                       type="text"
+                      autoComplete="address-level2"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg"
+                      className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#0F5132]"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <label htmlFor="contact-message" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
                     Vehicle Details / Question *
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     rows={4}
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share vehicle model, year, RC status, or fleet count..."
-                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg"
+                    placeholder="Share vehicle model, year, location, or any question..."
+                    className="w-full px-4 py-3 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#0F5132]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E]"
+                  className="w-full min-h-[52px] px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors cursor-pointer"
                 >
-                  Request Callback
+                  Send Message
                 </button>
               </form>
             )}
+          </div>
+
+          {/* Embedded Facility Map */}
+          <div className="lg:col-span-6 bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm">
+            <div className="px-6 py-4 border-b border-[#E2E8F0]">
+              <h2 className="text-lg font-bold text-[#0F172A] font-display">
+                Visit Our Ahmedabad Scrapping Plant
+              </h2>
+              <p className="text-sm text-[#475569]">{SITE_CONFIG.address.area}</p>
+            </div>
+            <iframe
+              title="Movish Recycling LLP Ahmedabad Facility Location Map"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=72.30%2C22.92%2C72.48%2C23.06&layer=mapnik&marker=22.9875%2C72.3812"
+              className="w-full h-[380px] border-0"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>

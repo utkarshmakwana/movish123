@@ -3,23 +3,23 @@ export type Lang = 'en' | 'gu';
 export const UI_COPY = {
   en: {
     nav: {
-      vehicles: 'Vehicles',
-      cities: 'Cities',
+      vehicles: 'What We Scrap',
+      howItWorks: 'How It Works',
       benefits: 'Benefits',
-      documents: 'Documents',
-      track: 'Track Status',
-      cta: 'Get Scrap Value',
+      cities: 'Cities',
+      about: 'About Us',
+      contact: 'Contact',
+      cta: 'Get Instant Quote',
     },
     langSwitch: 'ગુજરાતીમાં જુઓ',
     hero: {
-      kicker: 'Authorised RVSF · Ahmedabad & Gujarat',
-      h1: 'Scrap your old vehicle in Gujarat with transparent pricing and legal RTO deregistration',
-      subtitle:
-        'Check your indicative scrap payout, Gujarat road-tax rebate, and new-vehicle discount in 60 seconds. Free doorstep pickup in Ahmedabad and scheduled collection across Gujarat.',
+      kicker: 'Government-Approved RVSF · Ahmedabad & Gujarat',
+      h1: 'Scrap Your Old Vehicle in Ahmedabad & Gujarat',
+      subtitle: 'Government-approved RVSF · Instant payment · Certificate of Deposit.',
       trustNote:
-        'Government-authorised RVSF process · Official Vahan Certificate of Deposit (CoD) · Payment within 30 minutes of inspection & RC verification.',
-      callNow: 'Call Facility Desk',
-      whatsappNow: 'WhatsApp Quote',
+        'Govt. Approved RVSF · Instant Payment · Certificate of Deposit · Free Pickup · RC Deregistration Help.',
+      callNow: 'Call Now',
+      whatsappNow: 'Get a Quote on WhatsApp',
     },
     form: {
       heading: 'Get Instant Scrap Value Estimate',
@@ -101,22 +101,22 @@ export const UI_COPY = {
   },
   gu: {
     nav: {
-      vehicles: 'વાહનો',
-      cities: 'શહેરો',
+      vehicles: 'અમે શું સ્ક્રેપ કરીએ છીએ',
+      howItWorks: 'પ્રક્રિયા',
       benefits: 'લાભો',
-      documents: 'દસ્તાવેજો',
-      track: 'સ્ટેટસ ટ્રેક',
-      cta: 'સ્ક્રેપ મૂલ્ય જાણો',
+      cities: 'શહેરો',
+      about: 'અમારા વિશે',
+      contact: 'સંપર્ક',
+      cta: 'તાત્કાલિક ભાવ જાણો',
     },
     langSwitch: 'View in English',
     hero: {
-      kicker: 'અધિકૃત RVSF · અમદાવાદ અને ગુજરાત',
-      h1: 'ગુજરાતમાં પારદર્શક ભાવ અને કાયદેસર RTO રજીસ્ટ્રેશન રદ સાથે જૂનું વાહન સ્ક્રેપ કરો',
-      subtitle:
-        '60 સેકન્ડમાં તમારા વાહનનું અંદાજિત સ્ક્રેપ મૂલ્ય, ગુજરાત રોડ-ટેક્સ રિબેટ અને નવા વાહન પરનું ડિસ્કાઉન્ટ જાણો. અમદાવાદમાં મફત ડોરસ્ટેપ પિકઅપ અને સમગ્ર ગુજરાતમાં કલેક્શન.',
+      kicker: 'સરકાર માન્ય RVSF · અમદાવાદ અને ગુજરાત',
+      h1: 'અમદાવાદ અને ગુજરાતમાં તમારું જૂનું વાહન સ્ક્રેપ કરો',
+      subtitle: 'સરકાર માન્ય RVSF · તાત્કાલિક પેમેન્ટ · Certificate of Deposit.',
       trustNote:
-        'સરકાર માન્ય RVSF પ્રક્રિયા · અધિકૃત Vahan Certificate of Deposit (CoD) · તપાસ અને RC ચકાસણીની 30 મિનિટમાં બેંક પેમેન્ટ.',
-      callNow: 'ફેસિલિટી ડેસ્ક પર કૉલ કરો',
+        'સરકાર માન્ય RVSF · તાત્કાલિક પેમેન્ટ · Certificate of Deposit · મફત પિકઅપ · RC રદ કરવામાં મદદ.',
+      callNow: 'હમણાં કૉલ કરો',
       whatsappNow: 'WhatsApp પર ક્વોટ મેળવો',
     },
     form: {

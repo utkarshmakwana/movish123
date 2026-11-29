@@ -90,21 +90,18 @@ export function GujaratCoverageMap({ activeCitySlug, lang = 'en' }: { activeCity
   const mapCities = GUJARAT_CITIES.filter((c) => c.tier <= 3);
 
   return (
-    <div className="bg-white border border-[#DAD8CF] p-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-3 border-b border-[#ECEAE2]">
+    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 shadow-sm">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0]">
         <div>
-          <h3 className="text-sm font-bold text-[#151614] font-display">Gujarat Dispatch Network</h3>
-          <p className="text-xs text-[#52524B]">Select a city marker to open local RTO & pickup details</p>
+          <h3 className="text-lg font-bold text-[#0F172A] font-display">Gujarat Service Network</h3>
+          <p className="text-sm text-[#475569]">Click any city to view local service details</p>
         </div>
-        <div className="flex items-center gap-3 text-[11px] font-mono text-[#52524B]">
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#145A38] inline-block" /> Tier 1
+        <div className="flex items-center gap-4 text-xs font-semibold text-[#334155]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#0F5132] inline-block" /> Hub Center
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#151614] inline-block" /> Tier 2
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#8A887E] inline-block" /> Tier 3
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#0F172A] inline-block" /> Collection Center
           </span>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
+import { ArrowRight, PlayCircle } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { SEOHead } from '../components/SEOHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { SampleCoDDocument, GujaratCoverageMap, RvsfFacilitySchematic } from '../components/ProofVisuals';
+import { SampleCoDDocument, GujaratCoverageMap } from '../components/ProofVisuals';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { GUJARAT_CITIES } from '../data/cities';
+import { FACILITY_MEDIA } from '../data/media';
 import { Lang } from '../data/i18n';
 
 export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
@@ -17,31 +19,33 @@ export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
   const steps = [
     {
       num: '01',
-      title: 'Instant Estimate & WhatsApp Verification',
-      ownerDoes: 'Complete our 4-step estimate form and send RC + 4 vehicle photos on WhatsApp.',
-      movishDoes: 'Calculates 3-line scrap breakdown, checks Vahan hypothecation/NCRB, and locks a 48-hour quote.',
-      time: '10 minutes',
+      title: 'Get Estimate',
+      detail:
+        'Share your vehicle category, model details, and location using our simple online form or WhatsApp. Within minutes, our team gives you a clear, honest scrap value quote with zero hidden charges.',
     },
     {
       num: '02',
-      title: 'Doorstep Inspection & Verified Bank Payment',
-      ownerDoes: 'Hand over original RC, KYC copies, keys, and cancelled cheque at your address.',
-      movishDoes: 'Verifies stamped chassis/engine numbers, loads vehicle onto flatbed, and initiates NEFT/IMPS/UPI within 30 minutes.',
-      time: 'Same day (Tier 1) / 24–72 hrs',
+      title: 'Free Pickup',
+      detail:
+        'Once you approve the quote, we schedule a free doorstep pickup at a time that suits you. Even if your car, bike, or commercial vehicle does not start, our hydraulic flatbed or tow truck will collect it safely.',
     },
     {
       num: '03',
-      title: 'Certificate of Deposit (CoD) Generation',
-      ownerDoes: 'Receive digital CoD on WhatsApp/email — share with any Gujarat showroom when buying a new vehicle.',
-      movishDoes: 'Uploads intake record to MoRTH Vahan RVSF portal and issues your 2-year valid, tradable CoD.',
-      time: '24 – 48 hours',
+      title: 'Vehicle Inspection and Payment',
+      detail:
+        'At pickup, our executive verifies your vehicle’s chassis number, original RC, and basic KYC documents. Immediately after verification, we transfer the full agreed amount directly to your bank account via NEFT, IMPS, or UPI.',
     },
     {
       num: '04',
-      title: 'Depollution, Dismantling & RTO RC Deregistration',
-      ownerDoes: 'Download final Certificate of Vehicle Scrapping (CVS) and verify "Scrapped" status on Parivahan.',
-      movishDoes: 'Drains hazardous fluids per GPCB rules, archives chassis plate for 6 months, and completes Gujarat RTO cancellation.',
-      time: '5 – 10 working days',
+      title: 'Certificate of Deposit',
+      detail:
+        'After your vehicle reaches our government-approved Ahmedabad plant, we issue your official Vahan Certificate of Deposit (CoD). You can use this certificate to get up to 25% road-tax rebate and dealer discounts on a new vehicle.',
+    },
+    {
+      num: '05',
+      title: 'RC Cancellation',
+      detail:
+        'You never need to visit the RTO. Our team dismantles your vehicle safely, archives the chassis plate as per government rules, and completes permanent RC deregistration on the Vahan portal so you have zero future liability.',
     },
   ];
 
@@ -49,59 +53,92 @@ export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
     <Layout lang={lang}>
       <SEOHead
         lang={lang}
-        title="How Vehicle Scrapping Works in Gujarat – 4 Steps | Movish"
-        description="Step-by-step RVSF vehicle scrapping workflow in Ahmedabad & Gujarat: instant quote, doorstep pickup, 30-min bank payment, CoD & RTO RC cancellation."
+        title="How Vehicle Scrapping Works – 5 Simple Steps | Movish"
+        description="Step-by-step vehicle scrapping process in Ahmedabad & Gujarat: Get estimate, Free pickup, Vehicle inspection and payment, Certificate of Deposit, and RC cancellation."
         breadcrumbs={breadcrumbs}
       />
 
-      <section className="max-w-[1100px] mx-auto px-4 sm:px-6 py-10 space-y-10">
-        <div>
+      <section className="max-w-[1160px] mx-auto px-4 sm:px-6 py-12 space-y-12">
+        <div className="max-w-3xl space-y-3">
           <Breadcrumbs items={breadcrumbs} />
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-            How legal vehicle scrapping works in Gujarat
+          <p className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+            5-Step Scrapping Process
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight font-display">
+            How Vehicle Scrapping Works at Movish
           </h1>
-          <p className="text-base text-slate-600 mt-2 max-w-3xl">
-            Clear timeline of who does what — from online estimate to final Vahan RC deregistration at our Ahmedabad RVSF.
+          <p className="text-lg text-[#475569] leading-relaxed">
+            From getting your first quote to permanent RTO RC cancellation, our 5-step process is simple, fast, and 100% transparent.
           </p>
         </div>
 
-        <div className="space-y-4">
+        {/* 5 Detailed Steps */}
+        <div className="space-y-5">
           {steps.map((s) => (
-            <div key={s.num} className="bg-white border border-slate-200 rounded-xl p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-slate-100">
-                <h2 className="text-lg font-bold text-slate-900">
-                  {s.num}. {s.title}
-                </h2>
-                <span className="text-xs font-mono text-[#0D6E52] font-semibold">{s.time}</span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-sm">
-                <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <p className="text-xs font-semibold text-slate-500">What you do</p>
-                  <p className="text-slate-800 mt-1">{s.ownerDoes}</p>
-                </div>
-                <div className="p-3.5 rounded-lg bg-[#ECFDF5]/60 border border-[#0D6E52]/20">
-                  <p className="text-xs font-semibold text-[#0D6E52]">What Movish Recycling LLP does</p>
-                  <p className="text-slate-800 mt-1">{s.movishDoes}</p>
-                </div>
+            <div
+              key={s.num}
+              className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 items-start"
+            >
+              <span className="w-12 h-12 rounded-xl bg-[#ECFDF5] text-[#0F5132] font-mono font-extrabold text-lg flex items-center justify-center shrink-0">
+                {s.num}
+              </span>
+              <div className="space-y-2">
+                <h2 className="text-2xl font-extrabold text-[#0F172A] font-display">{s.title}</h2>
+                <p className="text-base sm:text-lg text-[#475569] leading-relaxed">{s.detail}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <RvsfFacilitySchematic />
+        {/* Step-by-Step Company & Scrapping Process Video */}
+        <div className="bg-[#0F172A] text-white rounded-2xl overflow-hidden border border-[#1E293B] grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-7 relative min-h-[280px] bg-black">
+            <img
+              src={FACILITY_MEDIA.heroFacility.src}
+              alt="Movish Recycling LLP step-by-step vehicle scrapping plant walkthrough"
+              className="w-full h-full object-cover opacity-65"
+            />
+            <a
+              href={SITE_CONFIG.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch step-by-step vehicle scrapping process video on YouTube"
+              className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/30 hover:bg-black/20 transition-colors"
+            >
+              <PlayCircle className="w-16 h-16 text-white drop-shadow-md" />
+              <span className="px-4 py-1.5 rounded-full bg-black/75 text-sm font-semibold text-white">
+                Watch Step-by-Step Plant Video on YouTube
+              </span>
+            </a>
+          </div>
+          <div className="lg:col-span-5 p-8 flex flex-col justify-center space-y-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#34D399]">
+              Plant Walkthrough Video
+            </span>
+            <h2 className="text-2xl font-extrabold text-white font-display">
+              See How Your Vehicle Is Scrapped Step by Step
+            </h2>
+            <p className="text-base text-[#CBD5E1] leading-relaxed">
+              Watch our Ahmedabad RVSF facility in action — from electronic weighbridge check-in and safe fluid draining to clean dismantling and digital RC cancellation.
+            </p>
+          </div>
+        </div>
 
-        <div className="flex flex-wrap gap-3">
+        {/* Estimated CTA */}
+        <div className="bg-[#ECFDF5] border border-[#0F5132]/25 rounded-2xl p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+          <div className="max-w-xl space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display">
+              Start Step 1: Get Your Scrap Value Estimate
+            </h2>
+            <p className="text-base text-[#334155]">
+              Fill out our quick 5-field form and receive your quote directly on WhatsApp.
+            </p>
+          </div>
           <Link
             to={`${prefix}/get-scrap-value/`}
-            className="px-5 py-2.5 text-sm font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E]"
+            className="inline-flex items-center gap-2 px-6 py-4 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors whitespace-nowrap"
           >
-            Start Step 1: Get Instant Estimate
-          </Link>
-          <Link
-            to={`${prefix}/track-status/`}
-            className="px-5 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
-          >
-            View Live 4-Stage Status Tracker
+            Get Instant Scrap Estimate <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </section>

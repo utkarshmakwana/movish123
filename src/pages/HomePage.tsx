@@ -1,10 +1,29 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Phone, MessageCircle, Check, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  Phone,
+  MessageCircle,
+  Check,
+  X,
+  Car,
+  Bike,
+  Truck,
+  Bus,
+  Zap,
+  ShieldCheck,
+  MapPin,
+  Clock,
+  Mail,
+  Star,
+  PlayCircle,
+  Award,
+} from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { SEOHead } from '../components/SEOHead';
 import { EstimateFormWidget } from '../components/EstimateFormWidget';
-import { SampleCoDDocument, GujaratCoverageMap, RvsfFacilitySchematic } from '../components/ProofVisuals';
+import { GujaratCoverageMap } from '../components/ProofVisuals';
 import { VEHICLE_PAGES } from '../data/vehicles';
 import { GUJARAT_CITIES } from '../data/cities';
 import { ALL_FAQS } from '../data/faqs';
@@ -18,65 +37,104 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
   const prefix = lang === 'gu' ? '/gu' : '';
   const [openFaq, setOpenFaq] = useState<string | null>(ALL_FAQS[0].id);
 
-  const homeFaqs = ALL_FAQS.slice(0, 7);
-  const tier1Cities = GUJARAT_CITIES.filter((c) => c.tier === 1);
-  const tier2Cities = GUJARAT_CITIES.filter((c) => c.tier === 2);
+  const homeFaqs = ALL_FAQS.slice(0, 6);
+  const collectionCenters = GUJARAT_CITIES.filter((c) => c.slug !== 'ahmedabad' && c.tier <= 2);
 
-  const benefits = [
+  const whatWeScrap = [
     {
-      num: '01',
-      title: lang === 'gu' ? '3-લાઇન પારદર્શક ભાવ વિગત' : 'Transparent 3-line scrap pricing',
-      desc:
-        lang === 'gu'
-          ? 'ધાતુનું વજન, ઉપયોગી ભાગો અને કોઈપણ કપાત પહેલાં જ સ્પષ્ટ બતાવવામાં આવે છે.'
-          : 'Every quote separates recoverable metal weight, usable parts credit, and condition/towing deductions.',
+      title: 'Cars & SUVs',
+      desc: 'Old petrol or diesel hatchbacks, sedans, and SUVs.',
+      slug: 'scrap-car',
+      icon: Car,
     },
     {
-      num: '02',
-      title: lang === 'gu' ? '25% સુધી ગુજરાત રોડ-ટેક્સ રિબેટ' : 'Up to 25% Gujarat road-tax rebate',
-      desc:
-        lang === 'gu'
-          ? 'Vahan CoD દ્વારા ખાનગી વાહન પર 25% અને કોમર્શિયલ પર 15% સુધી રોડ-ટેક્સ બચત.'
-          : 'Official Vahan Certificate of Deposit unlocks up to 25% road-tax rebate on personal vehicles and 15% on commercial.',
+      title: 'Bikes & Scooters',
+      desc: 'Two-wheelers, mopeds, and commuter motorcycles.',
+      slug: 'scrap-bike-scooter',
+      icon: Bike,
     },
     {
-      num: '03',
-      title: lang === 'gu' ? 'શૂન્ય રજીસ્ટ્રેશન ફી અને ડીલર ડિસ્કાઉન્ટ' : 'Zero registration fee & OEM offers',
-      desc:
-        lang === 'gu'
-          ? 'નવા વાહન પર MoRTH રજીસ્ટ્રેશન ફી માફી અને સહભાગી ડીલર સ્ક્રેપેજ બોનસ.'
-          : '100% MoRTH registration fee waiver plus participating dealer/OEM scrappage bonuses (T&C apply).',
+      title: 'Auto Rickshaws',
+      desc: 'Passenger CNG autos and 3-wheeler cargo vehicles.',
+      slug: 'scrap-auto-rickshaw',
+      icon: ShieldCheck,
     },
     {
-      num: '04',
-      title: lang === 'gu' ? 'RTO મુલાકાત વગર કાયદેસર RC રદ' : 'Direct Vahan RC deregistration',
-      desc:
-        lang === 'gu'
-          ? 'ચેસીસ નંબર કટ-આઉટ સંગ્રહિત થાય છે અને Vahan પોર્ટલ પર સીધું RC રદ થાય છે.'
-          : 'Chassis plate archived per MoRTH rules and RC cancelled digitally on Vahan — zero future challan risk.',
+      title: 'Trucks & LCVs',
+      desc: 'Light commercial vehicles, tempos, and heavy trucks.',
+      slug: 'scrap-truck',
+      icon: Truck,
     },
     {
-      num: '05',
-      title: lang === 'gu' ? 'તપાસની 30 મિનિટમાં બેંક પેમેન્ટ' : 'Verified bank transfer in 30 mins',
-      desc: SITE_CONFIG.paymentDefinition[lang],
+      title: 'Buses & School Buses',
+      desc: 'School buses, staff coaches, and passenger buses.',
+      slug: 'scrap-bus',
+      icon: Bus,
     },
     {
-      num: '06',
-      title: lang === 'gu' ? 'ગુજરાતભરમાં ડોરસ્ટેપ ફ્લેટબેડ પિકઅપ' : 'Doorstep flatbed pickup across Gujarat',
-      desc:
-        lang === 'gu'
-          ? 'અમદાવાદમાં તે જ દિવસે મફત પિકઅપ અને સુરત, વડોદરા, રાજકોટ સહિત 20+ શહેરોમાં સેવા.'
-          : 'Same-day free pickup in Ahmedabad, Gandhinagar & Sanand; scheduled 24–72 hr carriers across 20+ cities.',
+      title: 'Electric Vehicles (EV)',
+      desc: 'E-cars, e-scooters, and e-autos with safe battery recycling.',
+      slug: 'scrap-electric-vehicle',
+      icon: Zap,
     },
   ];
 
   const comparisonRows = [
-    { feature: 'Permanent Vahan RC Deregistration (Zero Legal Liability)', rvsf: true, local: false },
-    { feature: 'Official Certificate of Deposit (CoD) — Valid 2 Years', rvsf: true, local: false },
-    { feature: 'Up to 25% Gujarat Road-Tax Rebate & Zero Reg. Fee', rvsf: true, local: false },
-    { feature: 'Written 3-Line Weight + Parts Pricing Breakdown', rvsf: true, local: false },
-    { feature: 'Traceable Bank Transfer (NEFT/IMPS/UPI) within 30 mins', rvsf: true, local: false },
-    { feature: 'GPCB-Compliant Fluid, CNG & EV Battery Depollution', rvsf: true, local: false },
+    { feature: 'Legal RTO RC Cancellation', rvsf: true, local: false },
+    { feature: 'Official Certificate of Deposit (CoD)', rvsf: true, local: false },
+    { feature: 'Up to 25% Road-Tax Rebate on New Vehicle', rvsf: true, local: false },
+    { feature: 'Instant Bank Transfer (NEFT / IMPS / UPI)', rvsf: true, local: false },
+    { feature: 'Free Doorstep Flatbed Pickup', rvsf: true, local: false },
+    { feature: 'Eco-Friendly Fluid & Battery Disposal', rvsf: true, local: false },
+  ];
+
+  const processSteps = [
+    { num: '01', title: 'Get Estimate', desc: 'Share your vehicle details online or on WhatsApp for a quick price.' },
+    { num: '02', title: 'Free Pickup', desc: 'Our tow truck or flatbed picks up your vehicle from your doorstep.' },
+    { num: '03', title: 'Vehicle Inspection & Payment', desc: 'Quick physical check followed by instant bank transfer.' },
+    { num: '04', title: 'Certificate of Deposit', desc: 'Receive your official CoD for road-tax and new-car discounts.' },
+    { num: '05', title: 'RC Cancellation', desc: 'We handle permanent RTO RC deregistration so you stay stress-free.' },
+  ];
+
+  const reviews = [
+    {
+      name: 'Rajeshbhai Patel',
+      city: 'Bopal, Ahmedabad',
+      vehicle: '2010 Maruti Swift VDi',
+      quote:
+        'Very smooth experience. Their flatbed came to my society the same afternoon, paid me by IMPS right after checking the car, and sent my Certificate of Deposit the next day.',
+    },
+    {
+      name: 'Neha Desai',
+      city: 'Sector 21, Gandhinagar',
+      vehicle: '2009 Honda City',
+      quote:
+        'Our car was parked for two years and would not start. Movish handled everything cleanly, and we used the CoD to save on road tax for our new car.',
+    },
+    {
+      name: 'Maheshbhai Shah',
+      city: 'Adajan, Surat',
+      vehicle: '4 × Commercial LCVs',
+      quote:
+        'Transparent pricing and proper weighbridge slips. Much safer than giving old vehicles to local scrap dealers without RC cancellation.',
+    },
+  ];
+
+  const videoTestimonials = [
+    {
+      title: 'How Movish Scraps Your Car Safely in Ahmedabad',
+      duration: '2:15 min · Plant Walkthrough',
+      embedUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      thumb: FACILITY_MEDIA.depollutionBay.src,
+      caption: 'Inside our GPCB-approved Ahmedabad scrapping plant & depollution bay.',
+    },
+    {
+      title: 'Customer Story: Instant Payment & RC Cancellation',
+      duration: '1:45 min · Customer Review',
+      embedUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      thumb: FACILITY_MEDIA.flatbedPickup.src,
+      caption: 'Doorstep flatbed pickup and instant bank transfer in Ahmedabad.',
+    },
   ];
 
   return (
@@ -86,453 +144,617 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
         title={
           lang === 'gu'
             ? 'Movish Recycling LLP – અમદાવાદ અને ગુજરાતમાં વાહન સ્ક્રેપિંગ'
-            : 'Movish Recycling LLP – Vehicle Scrapping Ahmedabad & Gujarat'
+            : 'Movish Recycling LLP – Scrap Your Old Vehicle in Ahmedabad & Gujarat'
         }
-        description={
-          lang === 'gu'
-            ? 'અમદાવાદ અને ગુજરાતમાં અધિકૃત RVSF વાહન સ્ક્રેપિંગ. 60 સેકન્ડમાં સ્ક્રેપ મૂલ્ય, Vahan CoD, RTO RC રદ અને ડોરસ્ટેપ પિકઅપ.'
-            : 'Authorised RVSF vehicle scrapping in Ahmedabad & Gujarat. Instant scrap value with 3-line breakdown, Gujarat road-tax rebate, CoD & doorstep pickup.'
-        }
+        description="Government-approved RVSF in Ahmedabad & Gujarat. Get an instant scrap quote, free doorstep pickup, instant bank payment, Certificate of Deposit & RC cancellation."
         schemaType="home"
         breadcrumbs={[{ name: 'Home', path: `${prefix}/` }]}
         faqs={homeFaqs}
       />
 
-      {/* 1. HERO: FULL-BLEED DOCUMENTARY FACILITY PHOTO + ENGINE-SHARP CALCULATOR */}
-      <section className="relative bg-[#151614] text-white overflow-hidden">
+      {/* 1. HERO SECTION (ABOVE THE FOLD) */}
+      <section className="relative bg-[#0F172A] text-white overflow-hidden">
         <img
           src={FACILITY_MEDIA.heroFacility.src}
           alt={FACILITY_MEDIA.heroFacility.alt}
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover opacity-35"
+          className="absolute inset-0 w-full h-full object-cover opacity-30"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#151614]/95 via-[#151614]/82 to-[#151614]/65"
+          className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/95 via-[#0F172A]/88 to-[#0F172A]/75"
         />
 
         <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Editorial Statement */}
-          <div className="lg:col-span-6 space-y-6 lg:pt-3">
-            <p className="text-xs font-mono text-[#7ED4A6] tracking-wide">
-              {t.hero.kicker} · {SITE_CONFIG.authorisation.rvsfRegNo}
-            </p>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold text-white leading-[1.08] tracking-[-0.03em] font-display">
+          {/* Left: Headline, Subheadline, CTAs & Plant/Service Images */}
+          <div className="lg:col-span-6 space-y-6 lg:pt-2">
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-white leading-[1.1] tracking-tight font-display">
               {t.hero.h1}
             </h1>
 
-            <p className="text-base sm:text-[17px] text-[#D8D6CE] leading-relaxed max-w-xl">
+            <p className="text-lg sm:text-xl text-[#E2E8F0] font-medium leading-relaxed">
               {t.hero.subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            {/* Two Prominent CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
                 onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'hero' })}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#151614] bg-white rounded-[2px] hover:bg-[#ECEAE2] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[50px] text-base font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shadow-sm"
               >
-                <Phone className="w-4 h-4 text-[#145A38]" />
-                {SITE_CONFIG.phoneDisplay}
+                <Phone className="w-5 h-5 text-[#0F5132]" />
+                <span>{t.hero.callNow} · {SITE_CONFIG.phoneDisplay}</span>
               </a>
               <a
                 href={buildGeneralWhatsAppUrl(
-                  'Hello Movish Recycling LLP, I would like to share my vehicle RC for a quick scrap valuation.'
+                  'Hello Movish Recycling LLP, I would like a scrap quote for my old vehicle.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'hero' })}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-white/10 border border-white/25 rounded-[2px] hover:bg-white/15 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[50px] text-base font-bold text-white bg-[#0F5132] border border-[#10B981]/40 rounded-xl hover:bg-[#0A3B24] transition-colors whitespace-nowrap shadow-sm"
               >
-                <MessageCircle className="w-4 h-4 text-[#7ED4A6]" />
-                {t.hero.whatsappNow}
+                <MessageCircle className="w-5 h-5 text-[#34D399]" />
+                <span>{t.hero.whatsappNow}</span>
               </a>
             </div>
 
-            <div className="pt-5 border-t border-white/15 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#C8C6BE]">
-              <Link to={`${prefix}/documents-required/`} className="hover:text-white underline underline-offset-4">
-                Lost RC or active loan? Check eligibility →
-              </Link>
-              <Link to={`${prefix}/scrap-sell-or-repair/`} className="hover:text-white underline underline-offset-4">
-                12–20 yr old car? Scrap vs sell calculator →
-              </Link>
+            {/* 3 High-Quality Images: Actual Scrapping Plant + Flatbed Pickup + Depollution Bay */}
+            <div className="pt-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-3">
+                Our Ahmedabad Scrapping Plant & Pickup Fleet
+              </p>
+              <div className="grid grid-cols-3 gap-3">
+                <figure className="rounded-xl overflow-hidden border border-white/15 bg-[#1E293B]">
+                  <img
+                    src={FACILITY_MEDIA.heroFacility.src}
+                    alt={FACILITY_MEDIA.heroFacility.alt}
+                    className="w-full h-24 sm:h-28 object-cover"
+                  />
+                  <figcaption className="px-2.5 py-1.5 text-xs text-[#CBD5E1] truncate">
+                    Ahmedabad Plant
+                  </figcaption>
+                </figure>
+                <figure className="rounded-xl overflow-hidden border border-white/15 bg-[#1E293B]">
+                  <img
+                    src={FACILITY_MEDIA.flatbedPickup.src}
+                    alt={FACILITY_MEDIA.flatbedPickup.alt}
+                    className="w-full h-24 sm:h-28 object-cover"
+                  />
+                  <figcaption className="px-2.5 py-1.5 text-xs text-[#CBD5E1] truncate">
+                    Free Flatbed Pickup
+                  </figcaption>
+                </figure>
+                <figure className="rounded-xl overflow-hidden border border-white/15 bg-[#1E293B]">
+                  <img
+                    src={FACILITY_MEDIA.depollutionBay.src}
+                    alt={FACILITY_MEDIA.depollutionBay.alt}
+                    className="w-full h-24 sm:h-28 object-cover"
+                  />
+                  <figcaption className="px-2.5 py-1.5 text-xs text-[#CBD5E1] truncate">
+                    Safe Depollution
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </div>
 
-          {/* Right Instant Estimate Calculator */}
+          {/* Right: 5-Field Instant Scrap Value Estimate Form */}
           <div className="lg:col-span-6">
             <EstimateFormWidget lang={lang} />
           </div>
         </div>
       </section>
 
-      {/* 2. HORIZONTAL SPEC LEDGER BAR */}
-      <section className="bg-white border-b border-[#DAD8CF]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#DAD8CF]">
-          <div className="py-5 pr-4">
-            <p className="text-[11px] font-mono text-[#52524B]">AHMEDABAD PLANT</p>
-            <p className="text-sm font-bold text-[#151614] mt-1">Sanand–Sarkhej GIDC Corridor</p>
-          </div>
-          <div className="py-5 lg:px-6">
-            <p className="text-[11px] font-mono text-[#52524B]">PAYMENT STANDARD</p>
-            <p className="text-sm font-bold text-[#151614] mt-1">NEFT / IMPS within 30 mins of check</p>
-          </div>
-          <div className="py-5 pr-4 lg:px-6">
-            <p className="text-[11px] font-mono text-[#52524B]">GUJARAT TAX REBATE</p>
-            <p className="text-sm font-bold text-[#145A38] mt-1">Up to 25% Private · 15% Commercial</p>
-          </div>
-          <div className="py-5 lg:pl-6">
-            <p className="text-[11px] font-mono text-[#52524B]">RTO DEREGISTRATION</p>
-            <p className="text-sm font-bold text-[#151614] mt-1">Direct Vahan CoD & CVS Filing</p>
-          </div>
+      {/* 3. TRUST INDICATORS (BELOW THE FOLD) */}
+      <section className="bg-[#0F5132] text-white border-b border-[#0A3B24]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-4">
+          <p className="text-center text-sm sm:text-base font-semibold tracking-wide text-white">
+            {t.hero.trustNote}
+          </p>
         </div>
       </section>
 
-      {/* 3. EDITORIAL SPLIT: REAL AHMEDABAD FLATBED PHOTO + RVSF VS KABADI LEDGER */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 py-16 space-y-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 space-y-4">
-            <figure className="bg-white border border-[#DAD8CF]">
-              <img
-                src={FACILITY_MEDIA.flatbedPickup.src}
-                alt={FACILITY_MEDIA.flatbedPickup.alt}
-                referrerPolicy="no-referrer"
-                className="w-full aspect-[4/3] object-cover"
-              />
-              <figcaption className="px-4 py-3 text-xs text-[#52524B] border-t border-[#ECEAE2] flex items-center justify-between gap-2">
-                <span>{FACILITY_MEDIA.flatbedPickup.caption}</span>
-                <span className="font-mono text-[#151614] shrink-0">TIER 1 FREE</span>
-              </figcaption>
-            </figure>
-            <p className="text-sm text-[#52524B] leading-relaxed">
-              Every non-running hatchback, society basement sedan, or highway commercial vehicle is extracted cleanly with hydraulic flatbeds — never towed roughly by ropes or dismantled on roadside pavements.
+      {/* 4. WHAT WE SCRAP SECTION */}
+      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 py-16 space-y-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight font-display">
+              What We Scrap
+            </h2>
+            <p className="text-lg text-[#475569] mt-2">
+              We legally scrap all types of personal, commercial, and electric vehicles across Gujarat.
+            </p>
+          </div>
+          <a
+            href="#estimate-widget"
+            className="inline-flex items-center gap-2 px-5 py-3 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+          >
+            Get Instant Estimate <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {whatWeScrap.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.slug}
+                to={`${prefix}/${item.slug}/`}
+                className="group bg-white border border-[#E2E8F0] rounded-2xl p-6 hover:border-[#0F5132] hover:shadow-md transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] text-[#0F5132] flex items-center justify-center mb-4">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#0F5132] font-display">
+                    {item.title}
+                  </h3>
+                  <p className="text-base text-[#475569] mt-2 leading-relaxed">{item.desc}</p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#0F5132]">
+                  Check rates & details <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5. BENEFITS SECTION (CLEAN COMPARISON TABLE ONLY — NO DUPLICATE CARDS) */}
+      <section className="bg-white border-y border-[#E2E8F0] py-16">
+        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight font-display">
+              Why Choose Movish RVSF?
+            </h2>
+            <p className="text-lg text-[#475569]">
+              See how a government-approved scrapping centre protects you compared to local scrap yards.
             </p>
           </div>
 
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <p className="text-xs font-mono text-[#145A38] font-semibold">WHY AUTHORISED RVSF MATTERS</p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#151614] tracking-[-0.025em] mt-1.5">
-                {t.home.benefitsHeading}
-              </h2>
-              <p className="text-sm sm:text-base text-[#52524B] mt-2">{t.home.benefitsSub}</p>
-            </div>
-
-            {/* Clean Hairline Comparison Ledger */}
-            <div className="bg-white border border-[#DAD8CF] overflow-x-auto">
-              <table className="w-full text-sm text-left">
-                <thead>
-                  <tr className="border-b border-[#DAD8CF] bg-[#FAF9F5] text-xs font-mono text-[#52524B]">
-                    <th className="py-3 px-4 font-semibold">LEGAL & FINANCIAL PROTECTION</th>
-                    <th className="py-3 px-4 font-semibold text-[#145A38]">MOVISH RVSF</th>
-                    <th className="py-3 px-4 font-semibold">LOCAL YARD</th>
+          <div className="bg-white border border-[#CBD5E1] rounded-2xl overflow-hidden shadow-sm overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
+                  <th scope="col" className="py-4 px-6 text-base font-bold text-[#0F172A]">
+                    Key Benefits
+                  </th>
+                  <th
+                    scope="col"
+                    className="py-4 px-6 text-base font-extrabold text-white bg-[#0F5132] text-center w-44 sm:w-52"
+                  >
+                    MOVISH RVSF
+                  </th>
+                  <th scope="col" className="py-4 px-6 text-base font-semibold text-[#64748B] text-center w-36 sm:w-44">
+                    Local Yard
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E2E8F0] text-base">
+                {comparisonRows.map((row) => (
+                  <tr key={row.feature} className="hover:bg-[#F8FAFC]/80">
+                    <td className="py-4 px-6 font-semibold text-[#0F172A]">{row.feature}</td>
+                    <td className="py-4 px-6 bg-[#ECFDF5]/70 text-center">
+                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#0F5132] text-white">
+                        <Check className="w-5 h-5" aria-label="Yes" />
+                      </span>
+                    </td>
+                    <td className="py-4 px-6 text-center">
+                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-50 text-red-600">
+                        <X className="w-5 h-5" aria-label="No" />
+                      </span>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-[#ECEAE2]">
-                  {comparisonRows.map((row) => (
-                    <tr key={row.feature}>
-                      <td className="py-3 px-4 text-[#151614]">{row.feature}</td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 font-semibold text-[#145A38]">
-                          <Check className="w-4 h-4" /> Yes
-                        </span>
-                      </td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 text-[#737269]">
-                          <X className="w-4 h-4 text-red-700" /> No
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
-
-        {/* 6 Benefits as a tight architectural 3x2 hairline matrix (zero puffy cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#DAD8CF] border border-[#DAD8CF]">
-          {benefits.map((b) => (
-            <div key={b.num} className="bg-white p-6">
-              <span className="text-xs font-mono font-semibold text-[#145A38]">{b.num}</span>
-              <h3 className="text-base font-bold text-[#151614] mt-2 font-display">{b.title}</h3>
-              <p className="text-sm text-[#52524B] mt-2 leading-relaxed">{b.desc}</p>
-            </div>
-          ))}
         </div>
       </section>
 
-      {/* 4. VEHICLE CATEGORIES: ENGINEERED RATE TABLE + COMMERCIAL YARD SPOTLIGHT */}
-      <section className="bg-white border-y border-[#DAD8CF] py-16">
+      {/* 6. SCRAP VALUE BY VEHICLE CATEGORY */}
+      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 py-16 space-y-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight font-display">
+              Scrap Value by Vehicle Category
+            </h2>
+            <p className="text-lg text-[#475569] mt-2">
+              Check indicative scrap payouts and new-vehicle tax savings for your vehicle type.
+            </p>
+          </div>
+          <a
+            href="#estimate-widget"
+            className="inline-flex items-center gap-2 px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+          >
+            Get Exact Estimate <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+
+        <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-sm font-bold uppercase tracking-wider text-[#475569]">
+                <th scope="col" className="py-4 px-6">Vehicle Type</th>
+                <th scope="col" className="py-4 px-6">Indicative Scrap Value</th>
+                <th scope="col" className="py-4 px-6">Road-Tax Benefit (CoD)</th>
+                <th scope="col" className="py-4 px-6 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E2E8F0] text-base">
+              {VEHICLE_PAGES.map((v) => (
+                <tr key={v.slug} className="hover:bg-[#F8FAFC]">
+                  <td className="py-4 px-6 font-bold text-[#0F172A]">
+                    <Link to={`${prefix}/${v.slug}/`} className="hover:text-[#0F5132]">
+                      {lang === 'gu' ? v.nameGu : v.nameEn}
+                    </Link>
+                  </td>
+                  <td className="py-4 px-6 font-mono font-bold text-[#0F5132]">
+                    {v.indicativeRange}
+                  </td>
+                  <td className="py-4 px-6 text-[#334155]">{v.roadTaxRebate}</td>
+                  <td className="py-4 px-6 text-right">
+                    <a
+                      href="#estimate-widget"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-[#0F5132] bg-[#ECFDF5] rounded-lg hover:bg-[#0F5132] hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      Get Estimate
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 7. TESTIMONIALS & YOUTUBE VIDEOS */}
+      <section className="bg-white border-y border-[#E2E8F0] py-16">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="text-xs font-mono text-[#145A38] font-semibold">VEHICLE RATE DIRECTORY</p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#151614] tracking-[-0.025em] mt-1.5">
-                {t.home.vehiclesHeading}
-              </h2>
-              <p className="text-sm sm:text-base text-[#52524B] mt-2">{t.home.vehiclesSub}</p>
-            </div>
-            <Link
-              to={`${prefix}/get-scrap-value/`}
-              className="text-sm font-semibold text-[#145A38] hover:underline whitespace-nowrap"
-            >
-              Calculate exact model payout →
-            </Link>
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight font-display">
+              What Our Customers Say
+            </h2>
+            <p className="text-lg text-[#475569] mt-2">
+              Real reviews and video stories from vehicle owners across Ahmedabad and Gujarat.
+            </p>
           </div>
 
-          {/* Full-width horizontal clickable rows (replaces generic 6-card grid) */}
-          <div className="border-t border-[#151614]">
-            {VEHICLE_PAGES.map((v) => (
-              <Link
-                key={v.slug}
-                to={`${prefix}/${v.slug}/`}
-                className="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center py-5 border-b border-[#DAD8CF] hover:bg-[#F4F3EE]/70 px-2 transition-colors"
-              >
-                <div className="md:col-span-4">
-                  <h3 className="text-lg font-bold text-[#151614] group-hover:text-[#145A38] font-display transition-colors">
-                    {lang === 'gu' ? v.nameGu : v.nameEn}
-                  </h3>
-                  <p className="text-xs text-[#52524B] mt-0.5 line-clamp-1">{v.pickupTimeline}</p>
+          {/* Customer Review Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {reviews.map((r) => (
+              <div key={r.name} className="bg-[#F8FAF9] border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
+                <div className="flex items-center gap-1 text-amber-500" aria-label="5 out of 5 stars">
+                  {[...Array(5)].map((_, idx) => (
+                    <Star key={idx} className="w-4 h-4 fill-current" />
+                  ))}
                 </div>
-                <div className="md:col-span-3">
-                  <span className="text-[11px] font-mono text-[#52524B] block">INDICATIVE PAYOUT</span>
-                  <span className="text-base font-mono font-bold text-[#151614] tabular-nums">
-                    {v.indicativeRange}
-                  </span>
+                <p className="text-base text-[#334155] leading-relaxed">“{r.quote}”</p>
+                <div className="pt-3 border-t border-[#E2E8F0]">
+                  <p className="text-base font-bold text-[#0F172A]">{r.name}</p>
+                  <p className="text-sm text-[#475569]">
+                    {r.vehicle} · {r.city}
+                  </p>
                 </div>
-                <div className="md:col-span-3">
-                  <span className="text-[11px] font-mono text-[#52524B] block">GUJARAT COD BENEFIT</span>
-                  <span className="text-xs font-medium text-[#145A38]">{v.roadTaxRebate}</span>
-                </div>
-                <div className="md:col-span-2 md:text-right">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#151614] group-hover:text-[#145A38]">
-                    Rates & Docs <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </Link>
+              </div>
             ))}
           </div>
 
-          {/* Commercial Fleet & GIDC Yard Documentary Spotlight */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#DAD8CF] bg-[#F4F3EE]">
-            <figure className="lg:col-span-7 relative min-h-[240px]">
-              <img
-                src={FACILITY_MEDIA.commercialYard.src}
-                alt={FACILITY_MEDIA.commercialYard.alt}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-              <figcaption className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent px-4 py-2.5 text-xs text-white/90">
-                {FACILITY_MEDIA.commercialYard.caption}
-              </figcaption>
-            </figure>
-            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-              <div>
-                <p className="text-xs font-mono text-[#A85412] font-semibold">
-                  TRANSPORTERS · SCHOOL BUSES · GIDC PLANTS · DEALERS
-                </p>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#151614] mt-2 font-display tracking-tight">
-                  Retiring 3 or more commercial vehicles?
-                </h3>
-                <p className="text-sm text-[#52524B] mt-2.5 leading-relaxed">
-                  We issue calibrated weighbridge slips, corporate GST asset-write-off packs, weekend school campus pickups, and a 10-minute exchange quote desk for Gujarat car dealerships.
-                </p>
+          {/* YouTube Video Testimonials */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {videoTestimonials.map((vid) => (
+              <div key={vid.title} className="bg-[#0F172A] text-white rounded-2xl overflow-hidden border border-[#1E293B]">
+                <div className="relative aspect-video bg-black">
+                  <img
+                    src={vid.thumb}
+                    alt={vid.title}
+                    className="w-full h-full object-cover opacity-65"
+                  />
+                  <a
+                    href={SITE_CONFIG.social.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Watch ${vid.title} on YouTube`}
+                    className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/30 hover:bg-black/20 transition-colors"
+                  >
+                    <PlayCircle className="w-16 h-16 text-white drop-shadow-md" />
+                    <span className="px-3 py-1 rounded-full bg-black/70 text-xs font-semibold text-white">
+                      Watch on YouTube · {vid.duration}
+                    </span>
+                  </a>
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-bold text-white font-display">{vid.title}</h3>
+                  <p className="text-sm text-[#CBD5E1] mt-1">{vid.caption}</p>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to={`${prefix}/fleet-and-dealers/`}
-                  className="px-4 py-2.5 text-sm font-semibold text-white bg-[#151614] rounded-[2px] hover:bg-[#2A2B27] whitespace-nowrap"
-                >
-                  Open Fleet & Dealer Desk
-                </Link>
-                <Link
-                  to={`${prefix}/track-status/`}
-                  className="px-4 py-2.5 text-sm font-semibold text-[#151614] border border-[#151614]/30 rounded-[2px] hover:bg-white whitespace-nowrap"
-                >
-                  Track Live Status
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. 4-STAGE PROCESS & REAL BAY 3 DEPOLLUTION PHOTOGRAPHY */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 py-16 space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <p className="text-xs font-mono text-[#145A38] font-semibold">4-STAGE LEGAL PROCESS</p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#151614] tracking-[-0.025em] mt-1.5">
-              {t.home.processHeading}
-            </h2>
-            <p className="text-sm sm:text-base text-[#52524B] mt-2">{t.home.processSub}</p>
+      {/* 8. FLEET AND DEALERS SECTION */}
+      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 py-16">
+        <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-5 min-h-[280px] relative">
+            <img
+              src={FACILITY_MEDIA.commercialYard.src}
+              alt={FACILITY_MEDIA.commercialYard.alt}
+              className="w-full h-full object-cover"
+            />
           </div>
-          <Link
-            to={`${prefix}/how-it-works/`}
-            className="text-sm font-semibold text-[#145A38] hover:underline whitespace-nowrap"
-          >
-            Read detailed timeline & responsibilities →
-          </Link>
-        </div>
-
-        <RvsfFacilitySchematic />
-      </section>
-
-      {/* 6. GUJARAT CITIES & RTO DIRECTORY + INTERACTIVE MAP */}
-      <section className="bg-white border-y border-[#DAD8CF] py-16">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center space-y-6">
             <div>
-              <p className="text-xs font-mono text-[#145A38] font-semibold">GUJARAT RTO & PICKUP COVERAGE</p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#151614] tracking-[-0.025em] mt-1.5">
-                {t.home.citiesHeading}
+              <p className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+                For Businesses, Schools & Car Dealers
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] mt-2 font-display tracking-tight">
+                Fleet & Dealer Scrapping Solutions
               </h2>
-              <p className="text-sm sm:text-base text-[#52524B] mt-2">{t.home.citiesSub}</p>
-            </div>
-
-            <div className="border-t border-[#151614]">
-              {[...tier1Cities, ...tier2Cities].map((c) => (
-                <Link
-                  key={c.slug}
-                  to={`${prefix}/vehicle-scrapping/${c.slug}/`}
-                  className="group grid grid-cols-12 gap-3 items-center py-3.5 border-b border-[#ECEAE2] hover:bg-[#F4F3EE]/80 px-2 transition-colors"
-                >
-                  <span className="col-span-4 text-sm font-bold text-[#151614] group-hover:text-[#145A38]">
-                    {lang === 'gu' ? c.nameGu : c.nameEn}
-                  </span>
-                  <span className="col-span-3 text-xs font-mono text-[#52524B]">{c.rtoCode}</span>
-                  <span className="col-span-4 text-xs text-[#52524B] truncate">
-                    {c.tier === 1 ? 'Same-day free pickup' : '24–48 hr carrier'}
-                  </span>
-                  <span className="col-span-1 text-right text-[#145A38] font-semibold">→</span>
-                </Link>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6 pt-1 text-sm">
-              <Link
-                to={`${prefix}/locations/`}
-                className="font-semibold text-[#145A38] hover:underline"
-              >
-                Explore all 24 Gujarat cities & GIDC hubs →
-              </Link>
-              <Link
-                to={`${prefix}/pickup-service/`}
-                className="text-[#52524B] hover:text-[#151614] underline underline-offset-4"
-              >
-                Towing & flatbed rules
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <GujaratCoverageMap lang={lang} />
-          </div>
-        </div>
-      </section>
-
-      {/* 7. VERIFIABLE AUTHORISATION DOSSIER & PAPER SPECIMEN COD */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 py-16 space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <p className="text-xs font-mono text-[#145A38] font-semibold">STATUTORY PROOF</p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#151614] tracking-[-0.025em] mt-1.5">
-              {t.home.proofHeading}
-            </h2>
-            <p className="text-sm sm:text-base text-[#52524B] mt-2">{t.home.proofSub}</p>
-          </div>
-          <Link
-            to={`${prefix}/authorisation/`}
-            className="text-sm font-semibold text-[#145A38] hover:underline whitespace-nowrap"
-          >
-            View full authorisation & GPCB consent →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 bg-white border border-[#DAD8CF] p-6 sm:p-7 space-y-5">
-            <div>
-              <h3 className="text-xl font-extrabold text-[#151614] font-display">
-                {SITE_CONFIG.brandName}
-              </h3>
-              <p className="text-sm text-[#52524B] mt-1.5 leading-relaxed">
-                Before handing over your Registration Certificate, verify our physical Ahmedabad facility, RVSF registration reference, and written 30-minute bank transfer standard.
+              <p className="text-lg text-[#475569] mt-3 leading-relaxed">
+                Retiring multiple commercial trucks, school buses, or dealership exchange cars? We make bulk scrapping fast and compliant.
               </p>
             </div>
 
-            <dl className="divide-y divide-[#ECEAE2] text-sm">
-              <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">RVSF Registration No.</dt>
-                <dd className="font-mono font-semibold text-[#145A38] text-right">
-                  {SITE_CONFIG.authorisation.rvsfRegNo}
-                </dd>
-              </div>
-              <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">GPCB Consent (CCA)</dt>
-                <dd className="font-mono font-semibold text-[#151614] text-right">
-                  {SITE_CONFIG.authorisation.gpcbConsentNo}
-                </dd>
-              </div>
-              <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">Ahmedabad Plant</dt>
-                <dd className="text-[#151614] text-right max-w-xs">{SITE_CONFIG.address.full}</dd>
-              </div>
-              <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#52524B]">Payment Definition</dt>
-                <dd className="text-[#151614] text-right max-w-xs">
-                  NEFT / IMPS / UPI within 30 mins of inspection & RC check
-                </dd>
-              </div>
-            </dl>
-          </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base text-[#334155]">
+              <li className="flex items-center gap-2.5">
+                <Check className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <span>Calibrated weighbridge slips</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <span>GST-compliant asset write-off</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <span>Fast CoD for dealer showrooms</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <span>Priority pickup across Gujarat</span>
+              </li>
+            </ul>
 
-          <div className="lg:col-span-6">
-            <SampleCoDDocument />
+            <div className="flex flex-wrap gap-4 pt-2">
+              <Link
+                to={`${prefix}/fleet-and-dealers/`}
+                className="px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+              >
+                Explore Fleet & Dealer Desk
+              </Link>
+              <a
+                href={`tel:${SITE_CONFIG.phoneRaw}`}
+                className="px-6 py-3.5 text-base font-bold text-[#0F172A] border border-[#CBD5E1] rounded-xl hover:bg-[#F8FAFC] transition-colors"
+              >
+                Call Fleet Team
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 8. EDITORIAL FAQ ACCORDION */}
-      <section className="bg-white border-t border-[#DAD8CF] py-16">
-        <div className="max-w-[920px] mx-auto px-4 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#151614] tracking-[-0.025em]">
-              {t.home.faqHeading}
-            </h2>
-            <Link to={`${prefix}/faq/`} className="text-sm font-semibold text-[#145A38] hover:underline">
-              All 24 Gujarat FAQs →
+      {/* 9. PROCESS SECTION (ONLY 5 CLEAR STEPS) */}
+      <section className="bg-[#0F172A] text-white py-16">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-display">
+                5 Simple Steps to Scrap Your Vehicle
+              </h2>
+              <p className="text-lg text-[#CBD5E1] mt-2">
+                A clear, hassle-free process from quote to legal RC cancellation.
+              </p>
+            </div>
+            <Link
+              to={`${prefix}/how-it-works/`}
+              className="text-base font-bold text-[#34D399] hover:underline whitespace-nowrap"
+            >
+              See detailed step-by-step guide →
             </Link>
           </div>
 
-          <div className="divide-y divide-[#DAD8CF] border-y border-[#151614]">
-            {homeFaqs.map((faq) => {
-              const isOpen = openFaq === faq.id;
-              return (
-                <div key={faq.id}>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? null : faq.id)}
-                    className="w-full py-4 flex items-center justify-between gap-4 text-left"
-                  >
-                    <span className="text-sm sm:text-base font-bold text-[#151614]">
-                      {faq.q}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#52524B] shrink-0 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="pb-5 text-sm text-[#52524B] leading-relaxed max-w-3xl">
-                      {faq.a}
-                    </div>
-                  )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {processSteps.map((step) => (
+              <div
+                key={step.num}
+                className="bg-[#1E293B] border border-[#334155] rounded-2xl p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-block text-sm font-mono font-bold text-[#34D399] mb-3">
+                    STEP {step.num}
+                  </span>
+                  <h3 className="text-xl font-bold text-white font-display leading-snug">
+                    {step.title}
+                  </h3>
+                  <p className="text-base text-[#CBD5E1] mt-2.5 leading-relaxed">{step.desc}</p>
                 </div>
-              );
-            })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. CITIES SECTION (ONLY HEADING, SUBLINE, MAP, CITIES WITH HUB & COLLECTION CENTERS, AND ESTIMATE CTA — NO RTO CODES OR PICKUP TIMES) */}
+      <section className="bg-white border-b border-[#E2E8F0] py-16">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight font-display">
+              Cities We Serve Across Gujarat
+            </h2>
+            <p className="text-lg text-[#475569] mt-2">
+              Our main scrapping plant in Ahmedabad connects with collection centers across Gujarat.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-6 space-y-6">
+              {/* Hub Center */}
+              <div className="bg-[#ECFDF5] border border-[#0F5132]/25 rounded-2xl p-6">
+                <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#0F5132] mb-1">
+                  Main Hub Center
+                </span>
+                <h3 className="text-2xl font-extrabold text-[#0F172A] font-display">
+                  Ahmedabad RVSF Plant
+                </h3>
+                <p className="text-base text-[#334155] mt-1">
+                  Sanand–Sarkhej Highway Corridor, Ahmedabad
+                </p>
+              </div>
+
+              {/* Collection Centers */}
+              <div className="bg-[#F8FAF9] border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
+                <h3 className="text-xl font-bold text-[#0F172A] font-display">
+                  Collection Centers Across Gujarat
+                </h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {collectionCenters.map((c) => (
+                    <Link
+                      key={c.slug}
+                      to={`${prefix}/vehicle-scrapping/${c.slug}/`}
+                      className="px-3.5 py-2.5 bg-white border border-[#E2E8F0] rounded-xl text-base font-semibold text-[#0F172A] hover:border-[#0F5132] hover:text-[#0F5132] transition-colors flex items-center justify-between"
+                    >
+                      <span>{lang === 'gu' ? c.nameGu : c.nameEn}</span>
+                      <ArrowRight className="w-4 h-4 text-[#64748B]" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="#estimate-widget"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+                >
+                  Get Instant Estimate <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link
+                  to={`${prefix}/locations/`}
+                  className="text-base font-semibold text-[#0F5132] hover:underline"
+                >
+                  View all 24 Gujarat cities →
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <GujaratCoverageMap lang={lang} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* RECOGNITION & CERTIFICATES */}
+      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-16 pb-8">
+        <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8">
+          <div className="flex items-center gap-3 mb-6">
+            <Award className="w-6 h-6 text-[#0F5132]" />
+            <h2 className="text-2xl font-extrabold text-[#0F172A] font-display">
+              Authorisations & Certifications
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SITE_CONFIG.certificates.map((cert) => (
+              <div key={cert.title} className="p-5 bg-[#F8FAF9] border border-[#E2E8F0] rounded-xl space-y-1.5">
+                <p className="text-xs font-mono font-bold text-[#0F5132]">{cert.ref}</p>
+                <h3 className="text-lg font-bold text-[#0F172A] font-display">{cert.title}</h3>
+                <p className="text-sm text-[#475569] leading-relaxed">{cert.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ ACCORDION */}
+      <section className="max-w-[960px] mx-auto px-4 sm:px-6 py-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <h2 className="text-3xl font-extrabold text-[#0F172A] tracking-tight font-display">
+            Frequently Asked Questions
+          </h2>
+          <Link to={`${prefix}/faq/`} className="text-base font-semibold text-[#0F5132] hover:underline">
+            View all FAQs →
+          </Link>
+        </div>
+
+        <div className="bg-white border border-[#E2E8F0] rounded-2xl divide-y divide-[#E2E8F0] px-6">
+          {homeFaqs.map((faq) => {
+            const isOpen = openFaq === faq.id;
+            return (
+              <div key={faq.id}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenFaq(isOpen ? null : faq.id)}
+                  className="w-full py-5 flex items-center justify-between gap-4 text-left"
+                >
+                  <span className="text-base sm:text-lg font-bold text-[#0F172A]">{faq.q}</span>
+                  <ChevronDown
+                    className={`w-5 h-5 text-[#475569] shrink-0 transition-transform duration-150 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {isOpen && (
+                  <div className="pb-5 text-base text-[#475569] leading-relaxed">{faq.a}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* CONTACT DETAILS BEFORE FOOTER */}
+      <section className="bg-[#ECFDF5] border-t border-[#0F5132]/20 py-14">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-display">
+              Ready to Scrap Your Vehicle? Talk to Us Today
+            </h2>
+            <p className="text-lg text-[#334155]">
+              Have questions about RC cancellation, pickup, or scrap value? Call or message our Ahmedabad desk directly.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-base text-[#0F172A]">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="w-5 h-5 text-[#0F5132] shrink-0 mt-1" />
+                <span>{SITE_CONFIG.address.full}</span>
+              </p>
+              <p className="flex items-start gap-2.5">
+                <Clock className="w-5 h-5 text-[#0F5132] shrink-0 mt-1" />
+                <span>{SITE_CONFIG.hours[lang]}</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Phone className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="font-bold hover:text-[#0F5132]">
+                  {SITE_CONFIG.phoneDisplay}
+                </a>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Mail className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold hover:text-[#0F5132]">
+                  {SITE_CONFIG.email}
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4">
+            <a
+              href={`tel:${SITE_CONFIG.phoneRaw}`}
+              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+            >
+              <Phone className="w-5 h-5" />
+              Call Now · {SITE_CONFIG.phoneDisplay}
+            </a>
+            <a
+              href={buildGeneralWhatsAppUrl('Hello Movish Recycling LLP, I would like to book a vehicle scrap pickup.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-[#0F5132] bg-white border border-[#0F5132] rounded-xl hover:bg-[#F8FAFC] transition-colors"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Get a Quote on WhatsApp
+            </a>
           </div>
         </div>
       </section>

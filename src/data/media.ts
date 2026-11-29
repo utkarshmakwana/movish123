@@ -1,4 +1,8 @@
 export const FACILITY_MEDIA = {
+  logo: {
+    src: '/movish-logo.jpg',
+    alt: 'Movish Recycling LLP logo',
+  },
   heroFacility: {
     src: '/src/assets/images/hero_rvsf_facility_1795845996683.jpg',
     alt: 'Movish Recycling LLP Ahmedabad RVSF inspection bay and electronic weighbridge platform',

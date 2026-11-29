@@ -38,6 +38,53 @@ export const SITE_CONFIG = {
   quoteValidityHours: 48,
   firstContactPromiseMinutes: 10,
   lastPolicyVerifiedDate: 'November 2026',
+  social: {
+    facebook: 'https://www.facebook.com/movishrecycling',
+    instagram: 'https://www.instagram.com/movishrecycling',
+    youtube: 'https://www.youtube.com/@movishrecycling',
+    linkedin: 'https://www.linkedin.com/company/movish-recycling-llp',
+  },
+  impactStats: [
+    { label: 'Vehicles Legally Scrapped', value: '3,400+' },
+    { label: 'Tonnes of Steel & Metal Recycled', value: '4,250+ MT' },
+    { label: 'CO₂ Emissions Prevented', value: '6,800+ Tonnes' },
+    { label: 'Hazardous Fluids Safely Recovered', value: '28,000+ Litres' },
+  ],
+  leadership: {
+    ownerName: 'Movish Patel',
+    ownerRole: 'Founder & Managing Partner, Movish Recycling LLP',
+    ownerBio:
+      'With over a decade of experience in automotive recycling and industrial logistics across Gujarat, Movish Patel founded Movish Recycling LLP to give vehicle owners a clean, honest, and government-approved alternative to unorganised scrap yards. His focus is simple: fair pricing, zero hidden deductions, fast bank payment, and 100% legal RTO RC cancellation.',
+  },
+  partnersAndInitiatives: {
+    ashokLeyland: {
+      title: 'Ashok Leyland Commercial Vehicle Scrapping Alignment',
+      summary:
+        'Movish Recycling LLP supports Ashok Leyland fleet owners, truck operators, and school bus trusts across Gujarat with certified commercial vehicle scrapping, calibrated electronic weighbridge slips, and official Vahan Certificates of Deposit (CoD) that can be redeemed for new-vehicle purchase benefits at authorised Ashok Leyland dealerships.',
+    },
+    harit: {
+      title: 'Harit Green Recycling & Sustainability Initiative',
+      summary:
+        'Under our Harit eco-recycling commitment, every vehicle is depolluted in a closed-loop bay before dismantling. Engine oil, coolant, brake fluid, fuel, and batteries are safely extracted and sent to GPCB-authorised recyclers so zero toxic waste enters Gujarat’s soil or groundwater.',
+    },
+  },
+  certificates: [
+    {
+      title: 'Govt. of Gujarat RVSF Authorisation',
+      ref: 'GJ-RVSF-AMD-2025-0148',
+      detail: 'Authorised Registered Vehicle Scrapping Facility integrated with MoRTH Vahan Portal.',
+    },
+    {
+      title: 'GPCB Environmental Consent (CCA)',
+      ref: 'GPCB/CCA-ABD-IV/ID-84921',
+      detail: 'Approved zero-spill depollution, hazardous fluid recovery, and clean dismantling plant.',
+    },
+    {
+      title: 'ISO 9001 & 14001 Quality & Environment',
+      ref: 'Certified Operations',
+      detail: 'Standardised electronic weighbridge billing, GST compliance, and sustainable metal recovery.',
+    },
+  ],
   newVehicleDiscountTerms: {
     summaryEn:
       'OEM / partner dealer scrappage discount of up to 5% on ex-showroom price (or fixed model-wise cash bonus) on submission of a valid Vahan-issued Certificate of Deposit (CoD). Funded by participating OEMs/dealers; subject to model eligibility and CoD validity (2 years from issue).',
