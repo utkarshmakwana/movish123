@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-display: "Outfit", "Noto Sans Gujarati", system-ui, sans-serif;
   --font-sans: "Inter", "Noto Sans Gujarati", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-ink: #0F172A;

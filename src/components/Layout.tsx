@@ -112,7 +112,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                 </a>
                 <Link
                   to={`${prefix}/get-scrap-value/`}
-                  className="hidden sm:inline-flex items-center px-5 py-2.5 text-[15px] font-semibold text-white bg-[#D62828] rounded-lg hover:bg-[#B91C1C] transition-colors whitespace-nowrap shrink-0 shadow-sm"
+                  className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-[#D62828] rounded-lg hover:bg-[#B91C1C] transition-colors whitespace-nowrap shrink-0 shadow-sm"
                 >
                   {t.nav.cta}
                 </Link>
@@ -253,19 +253,19 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
       </main>
 
       {/* Modern Professional Footer */}
-      <footer className="bg-[#0F172A] text-[#CBD5E1] border-t border-[#1E293B] no-print">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <footer className="bg-[#0B1528] text-[#CBD5E1] border-t border-[#1E293B] no-print">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Column 1: Company Logo, Summary & Social Icons */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-5">
             <Link to={`${prefix}/`} className="inline-block">
               <BrandLogo dark />
             </Link>
-            <p className="text-sm text-[#94A3B8] leading-relaxed">
-              Government-approved Registered Vehicle Scrapping Facility (RVSF) serving Ahmedabad and all of Gujarat with instant bank payment, free doorstep pickup, and legal RC cancellation.
+            <p className="text-sm text-[#94A3B8] leading-relaxed max-w-sm">
+              Government-approved Registered Vehicle Scrapping Facility (RVSF) in Ahmedabad & Gujarat. Fast, legal, and eco-friendly vehicle recycling.
             </p>
-            <div className="space-y-2 text-sm">
-              <p className="flex items-start gap-2.5 text-[#CBD5E1]">
-                <MapPin className="w-4 h-4 text-[#60A5FA] shrink-0 mt-1" />
+            <div className="space-y-2 text-sm text-[#CBD5E1]">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#D62828] shrink-0 mt-1" />
                 <span>{SITE_CONFIG.address.full}</span>
               </p>
               <p className="flex items-center gap-2.5">
@@ -273,31 +273,28 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                 <a
                   href={`tel:${SITE_CONFIG.phoneRaw}`}
                   onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'footer' })}
-                  className="text-white font-semibold hover:text-[#60A5FA]"
+                  className="text-white font-semibold hover:text-[#93C5FD]"
                 >
                   {SITE_CONFIG.phoneDisplay}
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#60A5FA] shrink-0" />
-                <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#CBD5E1] hover:text-white">
+                <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white">
                   {SITE_CONFIG.email}
                 </a>
               </p>
             </div>
 
             {/* Social Media Icons & Links */}
-            <div className="pt-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-3">
-                Connect With Us
-              </p>
-              <div className="flex items-center gap-3">
+            <div className="pt-1">
+              <div className="flex items-center gap-2.5">
                 <a
                   href={SITE_CONFIG.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Movish Recycling on Facebook"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
+                  className="w-9 h-9 rounded-lg bg-[#162440] border border-[#243659] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white transition-colors"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
@@ -306,7 +303,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Movish Recycling on Instagram"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
+                  className="w-9 h-9 rounded-lg bg-[#162440] border border-[#243659] flex items-center justify-center text-[#CBD5E1] hover:bg-[#D62828] hover:text-white transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
@@ -315,7 +312,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Movish Recycling on YouTube"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
+                  className="w-9 h-9 rounded-lg bg-[#162440] border border-[#243659] flex items-center justify-center text-[#CBD5E1] hover:bg-[#D62828] hover:text-white transition-colors"
                 >
                   <Youtube className="w-4 h-4" />
                 </a>
@@ -324,7 +321,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Movish Recycling on LinkedIn"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
+                  className="w-9 h-9 rounded-lg bg-[#162440] border border-[#243659] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white transition-colors"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
@@ -333,7 +330,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Chat with Movish Recycling on WhatsApp"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#60A5FA] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
+                  className="w-9 h-9 rounded-lg bg-[#162440] border border-[#243659] flex items-center justify-center text-[#93C5FD] hover:bg-[#1B3B73] hover:text-white transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                 </a>
@@ -343,56 +340,58 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
 
           {/* Column 2: Company Main Pages */}
           <div className="lg:col-span-3">
-            <h3 className="text-base font-bold text-white mb-4 font-display">Company Pages</h3>
-            <ul className="space-y-2.5 text-sm">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4 font-display">
+              Company
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[#94A3B8]">
               <li><Link to={`${prefix}/`} className="hover:text-white transition-colors">Home</Link></li>
               <li><Link to={`${prefix}/about/`} className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link to={`${prefix}/how-it-works/`} className="hover:text-white transition-colors">How It Works</Link></li>
               <li><Link to={`${prefix}/scrappage-benefits/`} className="hover:text-white transition-colors">Scrappage Benefits</Link></li>
               <li><Link to={`${prefix}/fleet-and-dealers/`} className="hover:text-white transition-colors">Fleet & Dealers</Link></li>
-              <li><Link to={`${prefix}/locations/`} className="hover:text-white transition-colors">Gujarat Cities & Centers</Link></li>
-              <li><Link to={`${prefix}/reviews/`} className="hover:text-white transition-colors">Customer Reviews</Link></li>
+              <li><Link to={`${prefix}/locations/`} className="hover:text-white transition-colors">Gujarat Cities</Link></li>
               <li><Link to={`${prefix}/contact/`} className="hover:text-white transition-colors">Contact Us</Link></li>
             </ul>
           </div>
 
           {/* Column 3: Vehicle Scrapping Services */}
           <div className="lg:col-span-3">
-            <h3 className="text-base font-bold text-white mb-4 font-display">{t.footer.quickLinks}</h3>
-            <ul className="space-y-2.5 text-sm">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4 font-display">
+              {t.footer.quickLinks}
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[#94A3B8]">
               <li><Link to={`${prefix}/scrap-car/`} className="hover:text-white transition-colors">Car & SUV Scrapping</Link></li>
               <li><Link to={`${prefix}/scrap-bike-scooter/`} className="hover:text-white transition-colors">Bike & Scooter Scrapping</Link></li>
               <li><Link to={`${prefix}/scrap-auto-rickshaw/`} className="hover:text-white transition-colors">Auto Rickshaw Scrapping</Link></li>
               <li><Link to={`${prefix}/scrap-truck/`} className="hover:text-white transition-colors">Truck & LCV Scrapping</Link></li>
               <li><Link to={`${prefix}/scrap-bus/`} className="hover:text-white transition-colors">Bus & School Bus Scrapping</Link></li>
-              <li><Link to={`${prefix}/scrap-electric-vehicle/`} className="hover:text-white transition-colors">Electric Vehicle (EV) Scrapping</Link></li>
-              <li><Link to={`${prefix}/documents-required/`} className="hover:text-white transition-colors">Documents Required</Link></li>
-              <li><Link to={`${prefix}/pickup-service/`} className="hover:text-white transition-colors">Pickup & Towing Service</Link></li>
+              <li><Link to={`${prefix}/scrap-electric-vehicle/`} className="hover:text-white transition-colors">Electric Vehicle (EV)</Link></li>
             </ul>
           </div>
 
           {/* Column 4: Legal & Support */}
           <div className="lg:col-span-2">
-            <h3 className="text-base font-bold text-white mb-4 font-display">Legal & Help</h3>
-            <ul className="space-y-2.5 text-sm">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4 font-display">
+              Legal & Help
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[#94A3B8]">
               <li><Link to={`${prefix}/privacy-policy/`} className="hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link to={`${prefix}/terms/`} className="hover:text-white transition-colors">Terms & Conditions</Link></li>
               <li><Link to={`${prefix}/authorisation/`} className="hover:text-white transition-colors">RVSF Authorisation</Link></li>
               <li><Link to={`${prefix}/certificate-of-deposit/`} className="hover:text-white transition-colors">Certificate of Deposit</Link></li>
-              <li><Link to={`${prefix}/rc-deregistration/`} className="hover:text-white transition-colors">RC Cancellation</Link></li>
+              <li><Link to={`${prefix}/documents-required/`} className="hover:text-white transition-colors">Documents Required</Link></li>
               <li><Link to={`${prefix}/faq/`} className="hover:text-white transition-colors">FAQs</Link></li>
-              <li><Link to={`${prefix}/track-status/`} className="hover:text-white transition-colors">Track Status</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-[#1E293B]">
+        <div className="border-t border-[#162440]">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-sm text-[#94A3B8]">
             <p>© {new Date().getFullYear()} {t.footer.rights}</p>
             <div className="flex flex-wrap items-center gap-5">
               <Link to={`${prefix}/privacy-policy/`} className="hover:text-white">Privacy Policy</Link>
               <Link to={`${prefix}/terms/`} className="hover:text-white">Terms & Conditions</Link>
-              <Link to={switchLangPath} className="text-[#60A5FA] font-semibold hover:underline">
+              <Link to={switchLangPath} className="text-[#93C5FD] font-semibold hover:underline">
                 {t.langSwitch}
               </Link>
             </div>

@@ -126,15 +126,10 @@ export function EstimateFormWidget({
       {!submittedWhatsAppUrl ? (
         <>
           {!compactHeader && (
-            <div className="mb-6">
-              <h2 className="text-2xl font-extrabold text-[#0F172A] tracking-tight font-display">
+            <div className="mb-5">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight font-display">
                 {lang === 'gu' ? 'તાત્કાલિક સ્ક્રેપ મૂલ્ય અંદાજ મેળવો' : 'Get Instant Scrap Value Estimate'}
               </h2>
-              <p className="text-base text-[#475569] mt-1">
-                {lang === 'gu'
-                  ? 'ફક્ત 5 વિગતો ભરો — તમારી વિગતો સીધી અમારા WhatsApp પર જશે.'
-                  : 'Fill in 5 quick details — sent directly to our WhatsApp desk for an instant quote.'}
-              </p>
             </div>
           )}
 
@@ -267,22 +262,15 @@ export function EstimateFormWidget({
 
             <button
               type="submit"
-              className="w-full min-h-[52px] mt-2 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors shadow-sm cursor-pointer"
+              className="w-full min-h-[46px] mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 text-[15px] font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors shadow-sm cursor-pointer"
             >
-              <MessageCircle className="w-5 h-5" />
               <span>
                 {lang === 'gu'
-                  ? 'WhatsApp પર તાત્કાલિક અંદાજ મેળવો'
-                  : 'Get Instant Estimate on WhatsApp'}
+                  ? 'તાત્કાલિક અંદાજ મેળવો'
+                  : 'Get Instant Estimate'}
               </span>
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-4 h-4" />
             </button>
-
-            <p className="text-sm text-[#475569] text-center pt-1">
-              {lang === 'gu'
-                ? 'કોઈ OTP કે કેપ્ચા નહીં · સીધો WhatsApp ક્વોટ'
-                : 'No OTP · No CAPTCHA · Instant WhatsApp response'}
-            </p>
           </form>
         </>
       ) : (

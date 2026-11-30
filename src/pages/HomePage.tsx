@@ -177,14 +177,14 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
             </p>
 
             {/* Two Prominent CTA Buttons */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
                 onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'hero' })}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-[50px] text-base font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-[15px] font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shadow-sm"
               >
-                <Phone className="w-5 h-5 text-[#1B3B73]" />
-                <span>{t.hero.callNow} · {SITE_CONFIG.phoneDisplay}</span>
+                <Phone className="w-4 h-4 text-[#1B3B73]" />
+                <span>Call Now</span>
               </a>
               <a
                 href={buildGeneralWhatsAppUrl(
@@ -193,10 +193,10 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'hero' })}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-[50px] text-base font-bold text-white bg-[#1B3B73] border border-[#60A5FA]/40 rounded-xl hover:bg-[#132B54] transition-colors whitespace-nowrap shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-[15px] font-bold text-white bg-[#D62828] rounded-xl hover:bg-[#B91C1C] transition-colors whitespace-nowrap shadow-sm"
               >
-                <MessageCircle className="w-5 h-5 text-[#93C5FD]" />
-                <span>{t.hero.whatsappNow}</span>
+                <MessageCircle className="w-4 h-4 text-white" />
+                <span>Get a Quote</span>
               </a>
             </div>
 
@@ -248,54 +248,68 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
       </section>
 
       {/* 3. TRUST INDICATORS (BELOW THE FOLD) */}
-      <section className="bg-[#1B3B73] text-white border-b border-[#132B54]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-4">
-          <p className="text-center text-sm sm:text-base font-semibold tracking-wide text-white">
-            {t.hero.trustNote}
-          </p>
+      <section className="bg-white border-b border-[#E2E8F0]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            {[
+              'Govt. Approved RVSF',
+              'Instant Payment',
+              'Certificate of Deposit',
+              'Free Pickup',
+              'RC Deregistration Help',
+            ].map((item) => (
+              <div
+                key={item}
+                className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#EFF4FA] border border-[#1B3B73]/15 text-center"
+              >
+                <ShieldCheck className="w-4 h-4 text-[#1B3B73] shrink-0" />
+                <span className="text-xs sm:text-sm font-bold text-[#0F172A]">{item}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 4. WHAT WE SCRAP SECTION */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 py-16 space-y-8">
+      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight font-display">
               What We Scrap
             </h2>
-            <p className="text-lg text-[#475569] mt-2">
+            <p className="text-base sm:text-lg text-[#475569] mt-1.5">
               We legally scrap all types of personal, commercial, and electric vehicles across Gujarat.
             </p>
           </div>
           <a
             href="#estimate-widget"
-            className="inline-flex items-center gap-2 px-5 py-3 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
           >
             Get Instant Estimate <ArrowRight className="w-4 h-4" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {whatWeScrap.map((item) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.slug}
                 to={`${prefix}/${item.slug}/`}
-                className="group bg-white border border-[#E2E8F0] rounded-2xl p-6 hover:border-[#1B3B73] hover:shadow-md transition-all flex flex-col justify-between"
+                className="group bg-white border border-[#E2E8F0] border-t-4 border-t-[#1B3B73] rounded-2xl p-6 hover:shadow-md hover:border-t-[#D62828] transition-all flex items-start gap-4"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#EFF4FA] text-[#1B3B73] flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#1B3B73] font-display">
+                <div className="w-12 h-12 rounded-xl bg-[#EFF4FA] text-[#1B3B73] group-hover:bg-[#1B3B73] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-lg font-extrabold text-[#0F172A] group-hover:text-[#1B3B73] font-display">
                     {item.title}
                   </h3>
-                  <p className="text-base text-[#475569] mt-2 leading-relaxed">{item.desc}</p>
+                  <p className="text-sm sm:text-base text-[#475569] mt-1 leading-relaxed">{item.desc}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#D62828]">
+                    View details <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1B3B73]">
-                  Check rates & details <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </span>
               </Link>
             );
           })}
@@ -669,29 +683,8 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
         </div>
       </section>
 
-      {/* RECOGNITION & CERTIFICATES */}
-      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-16 pb-8">
-        <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <Award className="w-6 h-6 text-[#1B3B73]" />
-            <h2 className="text-2xl font-extrabold text-[#0F172A] font-display">
-              Authorisations & Certifications
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SITE_CONFIG.certificates.map((cert) => (
-              <div key={cert.title} className="p-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl space-y-1.5">
-                <p className="text-xs font-mono font-bold text-[#1B3B73]">{cert.ref}</p>
-                <h3 className="text-lg font-bold text-[#0F172A] font-display">{cert.title}</h3>
-                <p className="text-sm text-[#475569] leading-relaxed">{cert.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* FAQ ACCORDION */}
-      <section className="max-w-[960px] mx-auto px-4 sm:px-6 py-12">
+      <section className="max-w-[960px] mx-auto px-4 sm:px-6 py-14">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <h2 className="text-3xl font-extrabold text-[#0F172A] tracking-tight font-display">
             Frequently Asked Questions
@@ -728,56 +721,31 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
         </div>
       </section>
 
-      {/* CONTACT DETAILS BEFORE FOOTER */}
-      <section className="bg-[#EFF4FA] border-t border-[#1B3B73]/20 py-14">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-display">
-              Ready to Scrap Your Vehicle? Talk to Us Today
-            </h2>
-            <p className="text-lg text-[#334155]">
-              Have questions about RC cancellation, pickup, or scrap value? Call or message our Ahmedabad desk directly.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-base text-[#0F172A]">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="w-5 h-5 text-[#1B3B73] shrink-0 mt-1" />
-                <span>{SITE_CONFIG.address.full}</span>
-              </p>
-              <p className="flex items-start gap-2.5">
-                <Clock className="w-5 h-5 text-[#1B3B73] shrink-0 mt-1" />
-                <span>{SITE_CONFIG.hours[lang]}</span>
-              </p>
-              <p className="flex items-center gap-2.5">
-                <Phone className="w-5 h-5 text-[#1B3B73] shrink-0" />
-                <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="font-bold hover:text-[#1B3B73]">
-                  {SITE_CONFIG.phoneDisplay}
-                </a>
-              </p>
-              <p className="flex items-center gap-2.5">
-                <Mail className="w-5 h-5 text-[#1B3B73] shrink-0" />
-                <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold hover:text-[#1B3B73]">
-                  {SITE_CONFIG.email}
-                </a>
-              </p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4">
+      {/* PRE-FOOTER CTA SECTION (HEADING, SHORT LINE, CTA BUTTONS ONLY) */}
+      <section className="bg-[#1B3B73] text-white py-14">
+        <div className="max-w-[960px] mx-auto px-4 sm:px-6 text-center space-y-5">
+          <h2 className="text-3xl sm:text-4xl font-extrabold font-display">
+            Ready to Scrap Your Old Vehicle?
+          </h2>
+          <p className="text-base sm:text-lg text-[#DBEAFE] max-w-xl mx-auto">
+            Get a transparent quote in minutes with free doorstep pickup and instant bank payment.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <a
               href={`tel:${SITE_CONFIG.phoneRaw}`}
-              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-[15px] font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors"
             >
-              <Phone className="w-5 h-5" />
-              Call Now · {SITE_CONFIG.phoneDisplay}
+              <Phone className="w-4 h-4 text-[#1B3B73]" />
+              Call Now
             </a>
             <a
-              href={buildGeneralWhatsAppUrl('Hello Movish Recycling LLP, I would like to book a vehicle scrap pickup.')}
+              href={buildGeneralWhatsAppUrl('Hello Movish Recycling LLP, I would like a scrap quote.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-[#1B3B73] bg-white border border-[#1B3B73] rounded-xl hover:bg-[#F8FAFC] transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-[15px] font-bold text-white bg-[#D62828] rounded-xl hover:bg-[#B91C1C] transition-colors"
             >
-              <MessageCircle className="w-5 h-5" />
-              Get a Quote on WhatsApp
+              <MessageCircle className="w-4 h-4" />
+              Get a Quote
             </a>
           </div>
         </div>
