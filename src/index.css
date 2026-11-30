@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Outfit", "Noto Sans Gujarati", system-ui, sans-serif;
-  --font-sans: "Inter", "Noto Sans Gujarati", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Nunito Sans", "Inter", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-sans: "Inter", "Nunito Sans", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-mono: "Inter", "Nunito Sans", "Noto Sans Gujarati", system-ui, sans-serif;
   --color-ink: #0F172A;
   --color-ink-muted: #475569;
   --color-ground: #F8FAFC;
