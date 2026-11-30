@@ -159,7 +159,7 @@ export function EstimateFormWidget({
                 required
                 value={vehicleCategory}
                 onChange={(e) => setVehicleCategory(e.target.value)}
-                className="w-full min-h-[48px] px-4 py-2.5 text-base bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] focus:border-[#0F5132]"
+                className="w-full min-h-[48px] px-4 py-2.5 text-base bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] focus:border-[#1B3B73]"
               >
                 {VEHICLE_CATEGORIES.map((cat) => (
                   <option key={cat.value} value={cat.value}>
@@ -189,7 +189,7 @@ export function EstimateFormWidget({
                     ? 'દા.ત. Maruti Swift 2010 Petrol, ચાલુ સ્થિતિ'
                     : 'e.g. Maruti Swift 2010 Petrol, Running'
                 }
-                className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#0F5132]"
+                className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
               />
             </div>
 
@@ -211,7 +211,7 @@ export function EstimateFormWidget({
                   if (errorMsg) setErrorMsg(null);
                 }}
                 placeholder="e.g. Satellite, Ahmedabad"
-                className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#0F5132]"
+                className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
               />
               <datalist id="gujarat-cities-list">
                 {GUJARAT_CITIES.map((c) => (
@@ -238,7 +238,7 @@ export function EstimateFormWidget({
                     if (errorMsg) setErrorMsg(null);
                   }}
                   placeholder={lang === 'gu' ? 'તમારું પૂરું નામ' : 'Your full name'}
-                  className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#0F5132]"
+                  className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
                 />
               </div>
 
@@ -260,14 +260,14 @@ export function EstimateFormWidget({
                     if (errorMsg) setErrorMsg(null);
                   }}
                   placeholder="98250 12345"
-                  className="w-full min-h-[48px] px-4 py-2.5 text-base font-mono bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#0F5132]"
+                  className="w-full min-h-[48px] px-4 py-2.5 text-base font-mono bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="w-full min-h-[52px] mt-2 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors shadow-sm cursor-pointer"
+              className="w-full min-h-[52px] mt-2 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors shadow-sm cursor-pointer"
             >
               <MessageCircle className="w-5 h-5" />
               <span>
@@ -287,7 +287,7 @@ export function EstimateFormWidget({
         </>
       ) : (
         <div role="status" aria-live="polite" className="py-4 space-y-5 text-center">
-          <div className="w-14 h-14 rounded-full bg-[#ECFDF5] text-[#0F5132] flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-full bg-[#EFF4FA] text-[#1B3B73] flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <div className="space-y-2">
@@ -312,7 +312,7 @@ export function EstimateFormWidget({
               href={submittedWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+              className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
             >
               <MessageCircle className="w-5 h-5" />
               {lang === 'gu' ? 'WhatsApp પર મોકલો' : 'Send on WhatsApp Now'}

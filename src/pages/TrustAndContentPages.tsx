@@ -37,7 +37,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
         {/* Header */}
         <div className="max-w-3xl space-y-3">
           <Breadcrumbs items={breadcrumbs} />
-          <p className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+          <p className="text-sm font-bold uppercase tracking-wider text-[#1B3B73]">
             Government-Approved RVSF · Ahmedabad & Gujarat
           </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight font-display">
@@ -63,7 +63,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-2">
             {SITE_CONFIG.impactStats.map((stat) => (
               <div key={stat.label} className="bg-[#1E293B] border border-[#334155] rounded-xl p-5">
-                <p className="text-3xl sm:text-4xl font-extrabold text-[#34D399] font-display">
+                <p className="text-3xl sm:text-4xl font-extrabold text-[#93C5FD] font-display">
                   {stat.value}
                 </p>
                 <p className="text-sm sm:text-base text-[#E2E8F0] font-medium mt-2">{stat.label}</p>
@@ -75,7 +75,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
         {/* Mission & Vision */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-white border border-[#E2E8F0] rounded-2xl p-8 space-y-3">
-            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F5132] bg-[#ECFDF5] rounded-full">
+            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1B3B73] bg-[#EFF4FA] rounded-full">
               Our Mission
             </span>
             <h2 className="text-2xl font-extrabold text-[#0F172A] font-display">
@@ -86,7 +86,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
             </p>
           </div>
           <div className="bg-white border border-[#E2E8F0] rounded-2xl p-8 space-y-3">
-            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F5132] bg-[#ECFDF5] rounded-full">
+            <span className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1B3B73] bg-[#EFF4FA] rounded-full">
               Our Vision
             </span>
             <h2 className="text-2xl font-extrabold text-[#0F172A] font-display">
@@ -109,7 +109,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
             />
           </figure>
           <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-center space-y-4">
-            <span className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+            <span className="text-sm font-bold uppercase tracking-wider text-[#1B3B73]">
               Leadership & Team
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display">
@@ -135,7 +135,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
               {SITE_CONFIG.partnersAndInitiatives.ashokLeyland.summary}
             </p>
           </div>
-          <div className="bg-[#ECFDF5]/60 border border-[#0F5132]/20 rounded-2xl p-8 space-y-3">
+          <div className="bg-[#EFF4FA]/60 border border-[#1B3B73]/20 rounded-2xl p-8 space-y-3">
             <h2 className="text-xl font-extrabold text-[#0F172A] font-display">
               {SITE_CONFIG.partnersAndInitiatives.harit.title}
             </h2>
@@ -158,7 +158,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
               </div>
               <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                 <dt className="text-[#475569]">RVSF Registration No.</dt>
-                <dd className="font-mono font-semibold text-[#0F5132] sm:text-right">
+                <dd className="font-mono font-semibold text-[#1B3B73] sm:text-right">
                   {SITE_CONFIG.authorisation.rvsfRegNo}
                 </dd>
               </div>
@@ -181,12 +181,12 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
         </div>
 
         {/* Estimated CTA */}
-        <div className="bg-[#0F5132] text-white rounded-2xl p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+        <div className="bg-[#1B3B73] text-white rounded-2xl p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
           <div className="max-w-xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold font-display">
               Ready to Check Your Vehicle’s Scrap Value?
             </h2>
-            <p className="text-base text-[#D1FAE5]">
+            <p className="text-base text-[#DBEAFE]">
               Get an instant quote on WhatsApp with free doorstep pickup and legal RC cancellation.
             </p>
           </div>
@@ -255,7 +255,7 @@ export function ReviewsPage({ lang = 'en' }: { lang?: Lang }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {caseLogs.map((c) => (
             <div key={c.vehicle} className="bg-white border border-slate-200 rounded-xl p-6 space-y-2">
-              <p className="text-xs font-mono text-[#0D6E52] font-semibold">{c.city}</p>
+              <p className="text-xs font-mono text-[#1B3B73] font-semibold">{c.city}</p>
               <h2 className="text-base font-bold text-slate-900">{c.vehicle}</h2>
               <p className="text-sm text-slate-600 leading-relaxed">{c.outcome}</p>
             </div>
@@ -271,7 +271,7 @@ export function ReviewsPage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <Link
             to={`${prefix}/get-scrap-value/`}
-            className="px-5 py-2.5 text-sm font-semibold bg-[#0D6E52] rounded-lg hover:bg-[#09543E]"
+            className="px-5 py-2.5 text-sm font-semibold bg-[#1B3B73] rounded-lg hover:bg-[#132B54]"
           >
             Get Your Own Estimate
           </Link>
@@ -328,7 +328,7 @@ export function FaqPage({ lang = 'en' }: { lang?: Lang }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search questions (e.g. lost RC, road tax, loan, Surat)..."
-              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#0D6E52]"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1B3B73]"
             />
           </div>
 
@@ -414,7 +414,7 @@ export function BlogIndexPage({ lang = 'en' }: { lang?: Lang }) {
             <Link
               key={post.slug}
               to={`${prefix}/blog/${post.slug}/`}
-              className="group bg-white border border-slate-200 rounded-xl p-6 hover:border-[#0D6E52] transition-colors flex flex-col justify-between"
+              className="group bg-white border border-slate-200 rounded-xl p-6 hover:border-[#1B3B73] transition-colors flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-2 text-xs text-slate-500">
@@ -424,12 +424,12 @@ export function BlogIndexPage({ lang = 'en' }: { lang?: Lang }) {
                   <span aria-hidden="true">·</span>
                   <span>{post.readTime}</span>
                 </div>
-                <h2 className="text-lg font-bold text-slate-900 group-hover:text-[#0D6E52] mt-2 leading-snug">
+                <h2 className="text-lg font-bold text-slate-900 group-hover:text-[#1B3B73] mt-2 leading-snug">
                   {post.title}
                 </h2>
                 <p className="text-sm text-slate-600 mt-2 leading-relaxed">{post.excerpt}</p>
               </div>
-              <span className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1 text-xs font-semibold text-[#0D6E52]">
+              <span className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1 text-xs font-semibold text-[#1B3B73]">
                 Read guide & worked example <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
@@ -498,7 +498,7 @@ export function BlogPostPage({ lang = 'en' }: { lang?: Lang }) {
                 </dd>
               </div>
             ))}
-            <div className="px-5 py-3.5 bg-[#ECFDF5] flex justify-between gap-4 font-bold text-[#0D6E52]">
+            <div className="px-5 py-3.5 bg-[#EFF4FA] flex justify-between gap-4 font-bold text-[#1B3B73]">
               <dt>{post.workedExample.totalLabel}</dt>
               <dd className="font-mono tabular-nums text-right shrink-0">{post.workedExample.totalValue}</dd>
             </div>
@@ -537,7 +537,7 @@ export function BlogPostPage({ lang = 'en' }: { lang?: Lang }) {
           <div className="flex flex-wrap gap-2.5">
             <Link
               to={`${prefix}/get-scrap-value/`}
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E]"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54]"
             >
               Calculate Scrap Value
             </Link>
@@ -586,7 +586,7 @@ export function ContactPage({ lang = 'en' }: { lang?: Lang }) {
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 space-y-12">
         <div className="max-w-3xl space-y-3">
           <Breadcrumbs items={breadcrumbs} />
-          <p className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+          <p className="text-sm font-bold uppercase tracking-wider text-[#1B3B73]">
             Ahmedabad RVSF Desk
           </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight font-display">
@@ -600,36 +600,36 @@ export function ContactPage({ lang = 'en' }: { lang?: Lang }) {
         {/* 4 Quick Contact Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-2">
-            <Phone className="w-6 h-6 text-[#0F5132]" />
+            <Phone className="w-6 h-6 text-[#1B3B73]" />
             <h2 className="text-base font-bold text-[#0F172A] font-display">Call Us Directly</h2>
             <a
               href={`tel:${SITE_CONFIG.phoneRaw}`}
               onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'contact_page' })}
-              className="block text-lg font-mono font-bold text-[#0F5132] hover:underline"
+              className="block text-lg font-mono font-bold text-[#1B3B73] hover:underline"
             >
               {SITE_CONFIG.phoneDisplay}
             </a>
           </div>
           <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-2">
-            <MessageCircle className="w-6 h-6 text-[#0F5132]" />
+            <MessageCircle className="w-6 h-6 text-[#1B3B73]" />
             <h2 className="text-base font-bold text-[#0F172A] font-display">WhatsApp Desk</h2>
             <a
               href={buildGeneralWhatsAppUrl('Hello Movish Recycling LLP, I would like to visit or book a pickup.')}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'contact_page' })}
-              className="inline-block text-base font-bold text-[#0F5132] hover:underline"
+              className="inline-block text-base font-bold text-[#1B3B73] hover:underline"
             >
               Chat on WhatsApp →
             </a>
           </div>
           <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-2">
-            <MapPin className="w-6 h-6 text-[#0F5132]" />
+            <MapPin className="w-6 h-6 text-[#1B3B73]" />
             <h2 className="text-base font-bold text-[#0F172A] font-display">Ahmedabad Plant</h2>
             <p className="text-sm text-[#475569] leading-relaxed">{SITE_CONFIG.address.full}</p>
           </div>
           <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-2">
-            <CheckCircle2 className="w-6 h-6 text-[#0F5132]" />
+            <CheckCircle2 className="w-6 h-6 text-[#1B3B73]" />
             <h2 className="text-base font-bold text-[#0F172A] font-display">Working Hours</h2>
             <p className="text-sm text-[#475569] leading-relaxed">{SITE_CONFIG.hours[lang]}</p>
           </div>
@@ -645,10 +645,10 @@ export function ContactPage({ lang = 'en' }: { lang?: Lang }) {
               Leave your details and our team will call you back within 10 minutes during working hours.
             </p>
             {sent ? (
-              <div role="status" aria-live="polite" className="p-5 rounded-xl bg-[#ECFDF5] border border-[#0F5132]/30 text-base text-[#0F172A] flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-[#0F5132] shrink-0 mt-0.5" />
+              <div role="status" aria-live="polite" className="p-5 rounded-xl bg-[#EFF4FA] border border-[#1B3B73]/30 text-base text-[#0F172A] flex items-start gap-3">
+                <CheckCircle2 className="w-6 h-6 text-[#1B3B73] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#0F5132]">Message Sent Successfully</p>
+                  <p className="font-bold text-[#1B3B73]">Message Sent Successfully</p>
                   <p className="text-sm text-[#334155] mt-1">
                     Our Ahmedabad desk will call or WhatsApp you within 10 minutes.
                   </p>
@@ -669,7 +669,7 @@ export function ContactPage({ lang = 'en' }: { lang?: Lang }) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#0F5132]"
+                    className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#1B3B73]"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -688,7 +688,7 @@ export function ContactPage({ lang = 'en' }: { lang?: Lang }) {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                       placeholder="98250 12345"
-                      className="w-full min-h-[48px] px-4 py-2.5 text-base font-mono bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#0F5132]"
+                      className="w-full min-h-[48px] px-4 py-2.5 text-base font-mono bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#1B3B73]"
                     />
                   </div>
                   <div>
@@ -702,7 +702,7 @@ export function ContactPage({ lang = 'en' }: { lang?: Lang }) {
                       autoComplete="address-level2"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#0F5132]"
+                      className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#1B3B73]"
                     />
                   </div>
                 </div>
@@ -718,12 +718,12 @@ export function ContactPage({ lang = 'en' }: { lang?: Lang }) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share vehicle model, year, location, or any question..."
-                    className="w-full px-4 py-3 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#0F5132]"
+                    className="w-full px-4 py-3 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:bg-white focus:border-[#1B3B73]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full min-h-[52px] px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors cursor-pointer"
+                  className="w-full min-h-[52px] px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors cursor-pointer"
                 >
                   Send Message
                 </button>
@@ -786,7 +786,7 @@ export function PrivacyPolicyPage({ lang = 'en' }: { lang?: Lang }) {
         <h2 className="text-lg font-bold text-slate-900 pt-2">3. Document security & statutory retention</h2>
         <p>
           Copies of RC, PAN, Aadhaar, and bank details are used strictly for Vahan RVSF portal verification, NEFT/IMPS/UPI disbursement, and MoRTH audit compliance. We never sell or rent customer contact data to third-party telemarketers. To request correction or erasure of non-statutory marketing records, email{' '}
-          <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#0D6E52] underline">
+          <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#1B3B73] underline">
             {SITE_CONFIG.email}
           </a>
           .

@@ -48,7 +48,7 @@ export function VehiclePage({ vehicle, lang = 'en' }: VehiclePageProps) {
           <Breadcrumbs items={breadcrumbs} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-5">
-              <p className="text-xs font-mono text-[#145A38] font-semibold">
+              <p className="text-xs font-mono text-[#1B3B73] font-semibold">
                 AUTHORISED GUJARAT RVSF · INDICATIVE RANGE: {vehicle.indicativeRange}
               </p>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-[#151614] leading-[1.1] tracking-[-0.025em]">
@@ -65,7 +65,7 @@ export function VehiclePage({ vehicle, lang = 'en' }: VehiclePageProps) {
                 </div>
                 <div className="py-3 flex justify-between gap-4">
                   <dt className="text-[#52524B]">Gujarat Tax Rebate (Indicative)</dt>
-                  <dd className="font-semibold text-[#145A38] text-right">{vehicle.roadTaxRebate}</dd>
+                  <dd className="font-semibold text-[#1B3B73] text-right">{vehicle.roadTaxRebate}</dd>
                 </div>
               </dl>
 
@@ -80,7 +80,7 @@ export function VehiclePage({ vehicle, lang = 'en' }: VehiclePageProps) {
               </figure>
 
               {vehicle.linkToFleet && (
-                <div className="p-4 bg-[#EAF3EE] border border-[#145A38]/25 flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 bg-[#EFF4FA] border border-[#1B3B73]/25 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-bold text-[#151614]">Scrapping 3+ commercial vehicles?</p>
                     <p className="text-xs text-[#52524B] mt-0.5">
@@ -89,7 +89,7 @@ export function VehiclePage({ vehicle, lang = 'en' }: VehiclePageProps) {
                   </div>
                   <Link
                     to={`${prefix}/fleet-and-dealers/`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#145A38] hover:underline whitespace-nowrap"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#1B3B73] hover:underline whitespace-nowrap"
                   >
                     Fleet Enquiry <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -157,7 +157,7 @@ export function VehiclePage({ vehicle, lang = 'en' }: VehiclePageProps) {
                 ))}
               </ul>
             </div>
-            <div className="mt-6 pt-4 border-t border-[#ECEAE2] flex flex-wrap gap-5 text-xs font-semibold text-[#145A38]">
+            <div className="mt-6 pt-4 border-t border-[#ECEAE2] flex flex-wrap gap-5 text-xs font-semibold text-[#1B3B73]">
               <Link to={`${prefix}/documents-required/`} className="hover:underline">
                 Lost RC or Active Loan? Check Eligibility →
               </Link>
@@ -174,7 +174,7 @@ export function VehiclePage({ vehicle, lang = 'en' }: VehiclePageProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#DAD8CF] border border-[#DAD8CF]">
             {vehicle.timelineSteps.map((step) => (
               <div key={step.step} className="bg-white p-5">
-                <span className="text-xs font-mono text-[#145A38] font-semibold">{step.duration}</span>
+                <span className="text-xs font-mono text-[#1B3B73] font-semibold">{step.duration}</span>
                 <h3 className="text-sm font-bold text-[#151614] mt-1.5">{step.step}</h3>
                 <p className="text-xs text-[#52524B] mt-1.5 leading-relaxed">{step.detail}</p>
               </div>
@@ -193,7 +193,7 @@ export function VehiclePage({ vehicle, lang = 'en' }: VehiclePageProps) {
                 <Link
                   key={c.slug}
                   to={`${prefix}/vehicle-scrapping/${c.slug}/`}
-                  className="px-3 py-1.5 text-xs font-medium text-[#151614] bg-[#F4F3EE] border border-[#DAD8CF] hover:border-[#145A38] hover:text-[#145A38]"
+                  className="px-3 py-1.5 text-xs font-medium text-[#151614] bg-[#F4F3EE] border border-[#DAD8CF] hover:border-[#1B3B73] hover:text-[#1B3B73]"
                 >
                   {c.nameEn} ({c.rtoCode})
                 </Link>
@@ -208,7 +208,7 @@ export function VehiclePage({ vehicle, lang = 'en' }: VehiclePageProps) {
                 <Link
                   key={rv.slug}
                   to={`${prefix}/${rv.slug}/`}
-                  className="px-3 py-1.5 text-xs font-medium text-[#151614] bg-[#F4F3EE] border border-[#DAD8CF] hover:border-[#145A38] hover:text-[#145A38]"
+                  className="px-3 py-1.5 text-xs font-medium text-[#151614] bg-[#F4F3EE] border border-[#DAD8CF] hover:border-[#1B3B73] hover:text-[#1B3B73]"
                 >
                   {rv.nameEn}
                 </Link>

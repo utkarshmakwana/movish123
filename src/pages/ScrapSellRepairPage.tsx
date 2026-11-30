@@ -67,7 +67,7 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
       <section className="max-w-[1100px] mx-auto px-4 sm:px-6 py-10 space-y-10">
         <div>
           <Breadcrumbs items={breadcrumbs} />
-          <p className="text-xs font-mono text-[#0D6E52] font-semibold">
+          <p className="text-xs font-mono text-[#1B3B73] font-semibold">
             OWNER DECISION GUIDE · 12–20 YEAR OLD VEHICLES
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mt-1.5">
@@ -94,7 +94,7 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
                 max={22}
                 value={vehicleAge}
                 onChange={(e) => setVehicleAge(Number(e.target.value))}
-                className="w-full accent-[#0D6E52]"
+                className="w-full accent-[#1B3B73]"
               />
             </div>
 
@@ -110,7 +110,7 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
                 step={2500}
                 value={annualRepairCost}
                 onChange={(e) => setAnnualRepairCost(Number(e.target.value))}
-                className="w-full accent-[#0D6E52]"
+                className="w-full accent-[#1B3B73]"
               />
             </div>
 
@@ -126,7 +126,7 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
                 step={5000}
                 value={usedMarketOffer}
                 onChange={(e) => setUsedMarketOffer(Number(e.target.value))}
-                className="w-full accent-[#0D6E52]"
+                className="w-full accent-[#1B3B73]"
               />
             </div>
 
@@ -135,7 +135,7 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
                 type="checkbox"
                 checked={buyingNewCar}
                 onChange={(e) => setBuyingNewCar(e.target.checked)}
-                className="h-4 w-4 accent-[#0D6E52]"
+                className="h-4 w-4 accent-[#1B3B73]"
               />
               Planning to buy a new vehicle within 2 years (uses CoD rebate)
             </label>
@@ -153,7 +153,7 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
                   step={50000}
                   value={newCarBudget}
                   onChange={(e) => setNewCarBudget(Number(e.target.value))}
-                  className="w-full accent-[#0D6E52]"
+                  className="w-full accent-[#1B3B73]"
                 />
               </div>
             )}
@@ -192,7 +192,7 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
                   <dt className="text-slate-600">
                     Option C: Movish RVSF Scrap + CoD Benefits (Indicative)
                   </dt>
-                  <dd className="font-mono font-bold text-[#0D6E52] tabular-nums">
+                  <dd className="font-mono font-bold text-[#1B3B73] tabular-nums">
                     {formatInr(totalScrapBenefit)}
                   </dd>
                 </div>
@@ -201,7 +201,7 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
                 <span className="text-xs text-slate-500">Want an exact model-wise breakdown?</span>
                 <Link
                   to={`${prefix}/get-scrap-value/`}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E]"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54]"
                 >
                   Get Model-Specific Estimate →
                 </Link>

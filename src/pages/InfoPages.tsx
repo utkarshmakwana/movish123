@@ -61,7 +61,7 @@ export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
       <section className="max-w-[1160px] mx-auto px-4 sm:px-6 py-12 space-y-12">
         <div className="max-w-3xl space-y-3">
           <Breadcrumbs items={breadcrumbs} />
-          <p className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+          <p className="text-sm font-bold uppercase tracking-wider text-[#1B3B73]">
             5-Step Scrapping Process
           </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight font-display">
@@ -79,7 +79,7 @@ export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
               key={s.num}
               className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 items-start"
             >
-              <span className="w-12 h-12 rounded-xl bg-[#ECFDF5] text-[#0F5132] font-mono font-extrabold text-lg flex items-center justify-center shrink-0">
+              <span className="w-12 h-12 rounded-xl bg-[#EFF4FA] text-[#1B3B73] font-mono font-extrabold text-lg flex items-center justify-center shrink-0">
                 {s.num}
               </span>
               <div className="space-y-2">
@@ -112,7 +112,7 @@ export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
             </a>
           </div>
           <div className="lg:col-span-5 p-8 flex flex-col justify-center space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#34D399]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
               Plant Walkthrough Video
             </span>
             <h2 className="text-2xl font-extrabold text-white font-display">
@@ -125,7 +125,7 @@ export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
         </div>
 
         {/* Estimated CTA */}
-        <div className="bg-[#ECFDF5] border border-[#0F5132]/25 rounded-2xl p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+        <div className="bg-[#EFF4FA] border border-[#1B3B73]/25 rounded-2xl p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
           <div className="max-w-xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display">
               Start Step 1: Get Your Scrap Value Estimate
@@ -136,7 +136,7 @@ export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <Link
             to={`${prefix}/get-scrap-value/`}
-            className="inline-flex items-center gap-2 px-6 py-4 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-6 py-4 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors whitespace-nowrap"
           >
             Get Instant Scrap Estimate <ArrowRight className="w-5 h-5" />
           </Link>
@@ -165,7 +165,7 @@ export function ScrappageBenefitsPage({ lang = 'en' }: { lang?: Lang }) {
       <section className="max-w-[1100px] mx-auto px-4 sm:px-6 py-10 space-y-10">
         <div>
           <Breadcrumbs items={breadcrumbs} />
-          <p className="text-xs font-mono text-[#0D6E52] font-semibold">
+          <p className="text-xs font-mono text-[#1B3B73] font-semibold">
             LAST VERIFIED: {SITE_CONFIG.lastPolicyVerifiedDate.toUpperCase()} · GUJARAT TRANSPORT POLICY
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mt-1.5">
@@ -178,28 +178,28 @@ export function ScrappageBenefitsPage({ lang = 'en' }: { lang?: Lang }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <span className="text-xs font-mono text-[#0D6E52] font-semibold">BENEFIT 01 · DIRECT PAYOUT</span>
+            <span className="text-xs font-mono text-[#1B3B73] font-semibold">BENEFIT 01 · DIRECT PAYOUT</span>
             <h2 className="text-lg font-bold text-slate-900 mt-1">Transparent 3-line scrap value</h2>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               Typically 4%–6% of ex-showroom equivalent or calculated directly from recoverable ferrous/aluminium weight + usable components. Paid via NEFT/IMPS/UPI within 30 minutes of inspection & RC verification.
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <span className="text-xs font-mono text-[#0D6E52] font-semibold">BENEFIT 02 · GUJARAT ROAD TAX</span>
+            <span className="text-xs font-mono text-[#1B3B73] font-semibold">BENEFIT 02 · GUJARAT ROAD TAX</span>
             <h2 className="text-lg font-bold text-slate-900 mt-1">Up to 25% road-tax rebate (Indicative)</h2>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               Up to 25% concession on Gujarat motor vehicle road tax when registering a new non-transport (personal) vehicle, and up to 15% for transport (commercial) vehicles against a valid CoD.
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <span className="text-xs font-mono text-[#0D6E52] font-semibold">BENEFIT 03 · MORTH WAIVER</span>
+            <span className="text-xs font-mono text-[#1B3B73] font-semibold">BENEFIT 03 · MORTH WAIVER</span>
             <h2 className="text-lg font-bold text-slate-900 mt-1">Zero new vehicle registration fee</h2>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               100% waiver on central new-vehicle registration fees (₹1,500–₹15,000 depending on category) when your dealer enters the CoD code on Vahan before tax payment.
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-xl p-6">
-            <span className="text-xs font-mono text-[#0D6E52] font-semibold">BENEFIT 04 · OEM / DEALER OFFER</span>
+            <span className="text-xs font-mono text-[#1B3B73] font-semibold">BENEFIT 04 · OEM / DEALER OFFER</span>
             <h2 className="text-lg font-bold text-slate-900 mt-1">Participating OEM / Dealer Discount (T&C apply)</h2>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               {SITE_CONFIG.newVehicleDiscountTerms.summaryEn}
@@ -219,7 +219,7 @@ export function ScrappageBenefitsPage({ lang = 'en' }: { lang?: Lang }) {
               </span>
             ))}
           </div>
-          <div className="mt-5 flex flex-wrap gap-4 text-xs font-semibold text-[#0D6E52]">
+          <div className="mt-5 flex flex-wrap gap-4 text-xs font-semibold text-[#1B3B73]">
             <Link to={`${prefix}/get-scrap-value/`} className="hover:underline">
               Calculate your combined scrap + rebate value →
             </Link>
@@ -275,7 +275,7 @@ export function CertificateOfDepositPage({ lang = 'en' }: { lang?: Lang }) {
             <div className="pt-3 border-t border-slate-100">
               <Link
                 to={`${prefix}/get-scrap-value/`}
-                className="inline-block px-4 py-2.5 text-sm font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E]"
+                className="inline-block px-4 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54]"
               >
                 Estimate Scrap Value + CoD Savings
               </Link>
@@ -322,7 +322,7 @@ export function RcDeregistrationPage({ lang = 'en' }: { lang?: Lang }) {
           <p>
             <strong>Expected timeline:</strong> 5 to 10 working days for permanent "Scrapped / Deregistered" status to reflect on Parivahan / mParivahan.
           </p>
-          <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-4 text-xs font-semibold text-[#0D6E52]">
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-4 text-xs font-semibold text-[#1B3B73]">
             <Link to={`${prefix}/documents-required/`} className="hover:underline">
               Check RC & Hypothecation Eligibility →
             </Link>
@@ -385,7 +385,7 @@ export function PickupServicePage({ lang = 'en' }: { lang?: Lang }) {
             </div>
             <Link
               to={`${prefix}/get-scrap-value/`}
-              className="inline-block px-5 py-2.5 text-sm font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E]"
+              className="inline-block px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54]"
             >
               Check Pickup & Scrap Value for Your Pincode
             </Link>
@@ -418,7 +418,7 @@ export function PolicyGuidePage({ lang = 'en' }: { lang?: Lang }) {
       <section className="max-w-[1000px] mx-auto px-4 sm:px-6 py-10 space-y-8">
         <div>
           <Breadcrumbs items={breadcrumbs} />
-          <p className="text-xs font-mono text-[#0D6E52] font-semibold">
+          <p className="text-xs font-mono text-[#1B3B73] font-semibold">
             LAST VERIFIED: {SITE_CONFIG.lastPolicyVerifiedDate.toUpperCase()} · GUJARAT & MORTH V-VMP
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mt-1.5">
@@ -439,12 +439,12 @@ export function PolicyGuidePage({ lang = 'en' }: { lang?: Lang }) {
               <tr>
                 <td className="py-3.5 px-5 font-semibold text-slate-900">Private Cars & Two-Wheelers</td>
                 <td className="py-3.5 px-5 text-slate-700">Fitness/re-registration renewal at 15 years (higher fee + green tax); mandatory scrapping if failed at 20 years.</td>
-                <td className="py-3.5 px-5 font-semibold text-[#0D6E52]">Up to 25% + Zero Reg Fee</td>
+                <td className="py-3.5 px-5 font-semibold text-[#1B3B73]">Up to 25% + Zero Reg Fee</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-5 font-semibold text-slate-900">Commercial Trucks, Buses & Autos</td>
                 <td className="py-3.5 px-5 text-slate-700">Annual Automated Testing Station (ATS) fitness mandatory after 8 years; steep renewal fees post 15 years.</td>
-                <td className="py-3.5 px-5 font-semibold text-[#0D6E52]">Up to 15% + Zero Reg Fee</td>
+                <td className="py-3.5 px-5 font-semibold text-[#1B3B73]">Up to 15% + Zero Reg Fee</td>
               </tr>
               <tr>
                 <td className="py-3.5 px-5 font-semibold text-slate-900">Government & PSU Vehicles</td>
@@ -464,7 +464,7 @@ export function PolicyGuidePage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <Link
             to={`${prefix}/scrap-sell-or-repair/`}
-            className="px-4 py-2 text-xs font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E]"
+            className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54]"
           >
             Open Scrap vs Sell Calculator →
           </Link>

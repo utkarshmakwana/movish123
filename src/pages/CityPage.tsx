@@ -43,7 +43,7 @@ export function CityPage({ lang = 'en' }: { lang?: Lang }) {
           <Breadcrumbs items={breadcrumbs} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-5">
-              <p className="text-xs font-mono text-[#145A38] font-semibold">
+              <p className="text-xs font-mono text-[#1B3B73] font-semibold">
                 {city.tierLabel} · RTO {city.rtoCode}
               </p>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-[#151614] leading-[1.1] tracking-[-0.025em]">
@@ -60,7 +60,7 @@ export function CityPage({ lang = 'en' }: { lang?: Lang }) {
                 </div>
                 <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
                   <dt className="text-[#52524B]">Pickup Timing</dt>
-                  <dd className="font-semibold text-[#145A38] sm:text-right">{city.pickupTiming}</dd>
+                  <dd className="font-semibold text-[#1B3B73] sm:text-right">{city.pickupTiming}</dd>
                 </div>
                 <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
                   <dt className="text-[#52524B]">City Dispatch Desk</dt>
@@ -71,19 +71,19 @@ export function CityPage({ lang = 'en' }: { lang?: Lang }) {
               <div className="flex flex-wrap gap-2.5 text-xs font-semibold">
                 <Link
                   to={`${prefix}/scrap-car/`}
-                  className="px-3.5 py-2 bg-[#F4F3EE] border border-[#DAD8CF] text-[#151614] hover:border-[#145A38]"
+                  className="px-3.5 py-2 bg-[#F4F3EE] border border-[#DAD8CF] text-[#151614] hover:border-[#1B3B73]"
                 >
                   Car Scrapping in {city.nameEn}
                 </Link>
                 <Link
                   to={`${prefix}/scrap-bike-scooter/`}
-                  className="px-3.5 py-2 bg-[#F4F3EE] border border-[#DAD8CF] text-[#151614] hover:border-[#145A38]"
+                  className="px-3.5 py-2 bg-[#F4F3EE] border border-[#DAD8CF] text-[#151614] hover:border-[#1B3B73]"
                 >
                   Two-Wheeler Scrapping
                 </Link>
                 <Link
                   to={`${prefix}/scrap-truck/`}
-                  className="px-3.5 py-2 bg-[#F4F3EE] border border-[#DAD8CF] text-[#151614] hover:border-[#145A38]"
+                  className="px-3.5 py-2 bg-[#F4F3EE] border border-[#DAD8CF] text-[#151614] hover:border-[#1B3B73]"
                 >
                   Truck & Fleet Scrapping
                 </Link>
@@ -139,7 +139,7 @@ export function CityPage({ lang = 'en' }: { lang?: Lang }) {
               </p>
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#145A38] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3B73] hover:underline"
               >
                 <Phone className="w-4 h-4" /> Call {city.contactDesk}
               </a>

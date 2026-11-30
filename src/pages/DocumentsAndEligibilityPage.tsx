@@ -138,7 +138,7 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                     key={item.key}
                     className={`flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition-colors ${
                       checked
-                        ? 'border-[#0D6E52] bg-[#ECFDF5]/70'
+                        ? 'border-[#1B3B73] bg-[#EFF4FA]/70'
                         : 'border-slate-200 hover:border-slate-300 bg-white'
                     }`}
                   >
@@ -146,7 +146,7 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleCase(item.key)}
-                      className="mt-1 h-4 w-4 accent-[#0D6E52]"
+                      className="mt-1 h-4 w-4 accent-[#1B3B73]"
                     />
                     <div>
                       <p className="text-sm font-semibold text-slate-900">{item.title}</p>
@@ -162,7 +162,7 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
           <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
             <div className="flex items-start gap-2.5">
               {activeItems.length === 0 ? (
-                <CheckCircle2 className="w-5 h-5 text-[#0D6E52] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-[#1B3B73] shrink-0 mt-0.5" />
               ) : (
                 <AlertTriangle className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
               )}
@@ -227,18 +227,18 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                       value={phoneInput}
                       onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, '').slice(0, 10))}
                       placeholder="10-digit mobile"
-                      className="flex-1 px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:border-[#0D6E52]"
+                      className="flex-1 px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:border-[#1B3B73]"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E] whitespace-nowrap shrink-0"
+                      className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54] whitespace-nowrap shrink-0"
                     >
                       Request Call
                     </button>
                   </div>
                 </form>
               ) : (
-                <p className="text-xs font-semibold text-[#0D6E52] bg-[#ECFDF5] p-3 rounded-lg border border-[#0D6E52]/25">
+                <p className="text-xs font-semibold text-[#1B3B73] bg-[#EFF4FA] p-3 rounded-lg border border-[#1B3B73]/25">
                   Request received. Our Gujarat RTO compliance desk will call you within 10 minutes with your document checklist.
                 </p>
               )}
@@ -249,7 +249,7 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'eligibility_checker' })}
-                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-[#0D6E52] bg-[#ECFDF5] border border-[#0D6E52]/25 rounded-lg"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-[#1B3B73] bg-[#EFF4FA] border border-[#1B3B73]/25 rounded-lg"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   Send on WhatsApp
@@ -276,7 +276,7 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <Link
             to={`${prefix}/get-scrap-value/`}
-            className="px-5 py-2.5 text-sm font-semibold bg-[#0D6E52] text-white rounded-lg hover:bg-[#09543E] whitespace-nowrap"
+            className="px-5 py-2.5 text-sm font-semibold bg-[#1B3B73] text-white rounded-lg hover:bg-[#132B54] whitespace-nowrap"
           >
             Calculate Scrap Value
           </Link>

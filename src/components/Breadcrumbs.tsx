@@ -22,7 +22,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
               ) : (
                 <Link
                   to={item.path}
-                  className="hover:text-[#145A38] transition-colors underline-offset-2 hover:underline"
+                  className="hover:text-[#1B3B73] transition-colors underline-offset-2 hover:underline"
                 >
                   {item.name}
                 </Link>

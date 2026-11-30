@@ -32,7 +32,7 @@ export function SampleCoDDocument() {
         </div>
         <div className="py-2.5 flex justify-between gap-4">
           <dt className="text-[#52524B]">Authorised RVSF Code</dt>
-          <dd className="font-mono font-semibold text-[#145A38]">
+          <dd className="font-mono font-semibold text-[#1B3B73]">
             {SITE_CONFIG.authorisation.rvsfRegNo}
           </dd>
         </div>
@@ -71,7 +71,7 @@ export function SampleCoDDocument() {
           <rect x="38" y="8" width="6" height="6" fill="currentColor" />
           <rect x="4" y="34" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" />
           <rect x="8" y="38" width="6" height="6" fill="currentColor" />
-          <rect x="23" y="23" width="6" height="6" fill="#145A38" />
+          <rect x="23" y="23" width="6" height="6" fill="#1B3B73" />
           <rect x="34" y="24" width="5" height="5" fill="currentColor" />
           <rect x="24" y="36" width="8" height="4" fill="currentColor" />
           <rect x="38" y="35" width="8" height="8" fill="currentColor" />
@@ -98,7 +98,7 @@ export function GujaratCoverageMap({ activeCitySlug, lang = 'en' }: { activeCity
         </div>
         <div className="flex items-center gap-4 text-xs font-semibold text-[#334155]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#0F5132] inline-block" /> Hub Center
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1B3B73] inline-block" /> Hub Center
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#0F172A] inline-block" /> Collection Center
@@ -137,7 +137,7 @@ export function GujaratCoverageMap({ activeCitySlug, lang = 'en' }: { activeCity
         {mapCities.map((city) => {
           const isHub = city.slug === 'ahmedabad';
           const isActive = city.slug === activeCitySlug;
-          const fill = isHub || city.tier === 1 ? '#145A38' : city.tier === 2 ? '#151614' : '#737269';
+          const fill = isHub || city.tier === 1 ? '#1B3B73' : city.tier === 2 ? '#151614' : '#737269';
           return (
             <g
               key={city.slug}
@@ -149,7 +149,7 @@ export function GujaratCoverageMap({ activeCitySlug, lang = 'en' }: { activeCity
                   cx={city.mapCoords.x}
                   cy={city.mapCoords.y}
                   r={isHub ? 11 : 9}
-                  fill="#145A38"
+                  fill="#1B3B73"
                   fillOpacity="0.16"
                 />
               )}
@@ -207,7 +207,7 @@ export function RvsfFacilitySchematic() {
       </figure>
 
       <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-        <p className="text-xs font-mono text-[#5DC28C]">AHMEDABAD RVSF · SANAND–SARKHEJ CORRIDOR</p>
+        <p className="text-xs font-mono text-[#93C5FD]">AHMEDABAD RVSF · SANAND–SARKHEJ CORRIDOR</p>
         <h3 className="text-2xl font-extrabold mt-1.5 font-display tracking-tight">
           Four-bay GPCB & MoRTH compliant recycling line
         </h3>
@@ -215,7 +215,7 @@ export function RvsfFacilitySchematic() {
         <div className="mt-6 divide-y divide-white/15 border-t border-white/15">
           {bays.map((b) => (
             <div key={b.num} className="py-3.5 grid grid-cols-12 gap-3 items-baseline">
-              <span className="col-span-2 sm:col-span-1 text-xs font-mono text-[#5DC28C] font-semibold">
+              <span className="col-span-2 sm:col-span-1 text-xs font-mono text-[#93C5FD] font-semibold">
                 {b.num}
               </span>
               <h4 className="col-span-10 sm:col-span-5 text-sm font-bold text-white">{b.name}</h4>

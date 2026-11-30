@@ -67,10 +67,10 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAF9] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0F5132] focus:text-white focus:rounded-md focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#1B3B73] focus:text-white focus:rounded-md focus:text-sm focus:font-semibold"
       >
         Skip to main content
       </a>
@@ -91,7 +91,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="hover:text-[#0F5132] transition-colors whitespace-nowrap shrink-0 py-1"
+                  className="hover:text-[#1B3B73] transition-colors whitespace-nowrap shrink-0 py-1"
                 >
                   {item.label}
                 </Link>
@@ -107,12 +107,12 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'top_bar' })}
                   className="hidden xl:inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-semibold text-[#0F172A] border border-[#CBD5E1] rounded-lg hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shrink-0"
                 >
-                  <Phone className="w-4 h-4 text-[#0F5132]" />
+                  <Phone className="w-4 h-4 text-[#1B3B73]" />
                   {SITE_CONFIG.phoneDisplay}
                 </a>
                 <Link
                   to={`${prefix}/get-scrap-value/`}
-                  className="hidden sm:inline-flex items-center px-5 py-2.5 text-[15px] font-semibold text-white bg-[#0F5132] rounded-lg hover:bg-[#0A3B24] transition-colors whitespace-nowrap shrink-0"
+                  className="hidden sm:inline-flex items-center px-5 py-2.5 text-[15px] font-semibold text-white bg-[#D62828] rounded-lg hover:bg-[#B91C1C] transition-colors whitespace-nowrap shrink-0 shadow-sm"
                 >
                   {t.nav.cta}
                 </Link>
@@ -121,7 +121,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
                 onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'minimal_header' })}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F5132] rounded-lg hover:bg-[#0A3B24] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54] transition-colors whitespace-nowrap shrink-0"
               >
                 <Phone className="w-4 h-4" />
                 {SITE_CONFIG.phoneDisplay}
@@ -189,7 +189,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
               <Link
                 to={switchLangPath}
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F5132]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3B73]"
               >
                 <Languages className="w-4 h-4" />
                 {t.langSwitch}
@@ -197,7 +197,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
               <Link
                 to={`${prefix}/get-scrap-value/`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 text-sm font-semibold text-white bg-[#0F5132] rounded-lg"
+                className="px-4 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-lg"
               >
                 {t.nav.cta}
               </Link>
@@ -231,13 +231,13 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
                 onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'utility_bar' })}
-                className="font-mono font-semibold text-[#0F172A] hover:text-[#0F5132] hidden sm:inline"
+                className="font-mono font-semibold text-[#0F172A] hover:text-[#1B3B73] hidden sm:inline"
               >
                 {SITE_CONFIG.phoneDisplay}
               </a>
               <Link
                 to={switchLangPath}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#0F5132] hover:underline whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#1B3B73] hover:underline whitespace-nowrap"
               >
                 <Languages className="w-4 h-4" />
                 {t.langSwitch}
@@ -265,21 +265,21 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
             </p>
             <div className="space-y-2 text-sm">
               <p className="flex items-start gap-2.5 text-[#CBD5E1]">
-                <MapPin className="w-4 h-4 text-[#10B981] shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-[#60A5FA] shrink-0 mt-1" />
                 <span>{SITE_CONFIG.address.full}</span>
               </p>
               <p className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#10B981] shrink-0" />
+                <Phone className="w-4 h-4 text-[#60A5FA] shrink-0" />
                 <a
                   href={`tel:${SITE_CONFIG.phoneRaw}`}
                   onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'footer' })}
-                  className="text-white font-semibold hover:text-[#10B981]"
+                  className="text-white font-semibold hover:text-[#60A5FA]"
                 >
                   {SITE_CONFIG.phoneDisplay}
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#10B981] shrink-0" />
+                <Mail className="w-4 h-4 text-[#60A5FA] shrink-0" />
                 <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#CBD5E1] hover:text-white">
                   {SITE_CONFIG.email}
                 </a>
@@ -297,7 +297,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Movish Recycling on Facebook"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#0F5132] hover:text-white hover:border-[#0F5132] transition-colors"
+                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
@@ -306,7 +306,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Movish Recycling on Instagram"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#0F5132] hover:text-white hover:border-[#0F5132] transition-colors"
+                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
@@ -315,7 +315,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Movish Recycling on YouTube"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#0F5132] hover:text-white hover:border-[#0F5132] transition-colors"
+                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
                 >
                   <Youtube className="w-4 h-4" />
                 </a>
@@ -324,7 +324,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Movish Recycling on LinkedIn"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#0F5132] hover:text-white hover:border-[#0F5132] transition-colors"
+                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#CBD5E1] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
@@ -333,7 +333,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Chat with Movish Recycling on WhatsApp"
-                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#10B981] hover:bg-[#0F5132] hover:text-white hover:border-[#0F5132] transition-colors"
+                  className="w-10 h-10 rounded-lg bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#60A5FA] hover:bg-[#1B3B73] hover:text-white hover:border-[#1B3B73] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                 </a>
@@ -392,7 +392,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
             <div className="flex flex-wrap items-center gap-5">
               <Link to={`${prefix}/privacy-policy/`} className="hover:text-white">Privacy Policy</Link>
               <Link to={`${prefix}/terms/`} className="hover:text-white">Terms & Conditions</Link>
-              <Link to={switchLangPath} className="text-[#10B981] font-semibold hover:underline">
+              <Link to={switchLangPath} className="text-[#60A5FA] font-semibold hover:underline">
                 {t.langSwitch}
               </Link>
             </div>
@@ -404,7 +404,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E2E8F0] px-3 py-2.5 grid grid-cols-3 gap-2 shadow-lg no-print">
         <Link
           to={`${prefix}/get-scrap-value/`}
-          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 text-sm font-semibold text-white bg-[#0F5132] rounded-lg whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 text-sm font-semibold text-white bg-[#1B3B73] rounded-lg whitespace-nowrap"
         >
           <Calculator className="w-4 h-4 shrink-0" />
           <span>{lang === 'gu' ? 'અંદાજ' : 'Estimate'}</span>
@@ -414,7 +414,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'mobile_sticky' })}
-          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 text-sm font-semibold text-[#0F5132] bg-[#ECFDF5] border border-[#0F5132]/30 rounded-lg whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 text-sm font-semibold text-[#1B3B73] bg-[#EFF4FA] border border-[#1B3B73]/30 rounded-lg whitespace-nowrap"
         >
           <MessageCircle className="w-4 h-4 shrink-0" />
           <span>WhatsApp</span>

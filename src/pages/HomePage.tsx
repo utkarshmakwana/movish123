@@ -183,7 +183,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                 onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'hero' })}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-[50px] text-base font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shadow-sm"
               >
-                <Phone className="w-5 h-5 text-[#0F5132]" />
+                <Phone className="w-5 h-5 text-[#1B3B73]" />
                 <span>{t.hero.callNow} · {SITE_CONFIG.phoneDisplay}</span>
               </a>
               <a
@@ -193,9 +193,9 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'hero' })}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-[50px] text-base font-bold text-white bg-[#0F5132] border border-[#10B981]/40 rounded-xl hover:bg-[#0A3B24] transition-colors whitespace-nowrap shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-[50px] text-base font-bold text-white bg-[#1B3B73] border border-[#60A5FA]/40 rounded-xl hover:bg-[#132B54] transition-colors whitespace-nowrap shadow-sm"
               >
-                <MessageCircle className="w-5 h-5 text-[#34D399]" />
+                <MessageCircle className="w-5 h-5 text-[#93C5FD]" />
                 <span>{t.hero.whatsappNow}</span>
               </a>
             </div>
@@ -248,7 +248,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
       </section>
 
       {/* 3. TRUST INDICATORS (BELOW THE FOLD) */}
-      <section className="bg-[#0F5132] text-white border-b border-[#0A3B24]">
+      <section className="bg-[#1B3B73] text-white border-b border-[#132B54]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-4">
           <p className="text-center text-sm sm:text-base font-semibold tracking-wide text-white">
             {t.hero.trustNote}
@@ -269,7 +269,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <a
             href="#estimate-widget"
-            className="inline-flex items-center gap-2 px-5 py-3 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-3 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
           >
             Get Instant Estimate <ArrowRight className="w-4 h-4" />
           </a>
@@ -282,18 +282,18 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               <Link
                 key={item.slug}
                 to={`${prefix}/${item.slug}/`}
-                className="group bg-white border border-[#E2E8F0] rounded-2xl p-6 hover:border-[#0F5132] hover:shadow-md transition-all flex flex-col justify-between"
+                className="group bg-white border border-[#E2E8F0] rounded-2xl p-6 hover:border-[#1B3B73] hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] text-[#0F5132] flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#EFF4FA] text-[#1B3B73] flex items-center justify-center mb-4">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#0F5132] font-display">
+                  <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#1B3B73] font-display">
                     {item.title}
                   </h3>
                   <p className="text-base text-[#475569] mt-2 leading-relaxed">{item.desc}</p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#0F5132]">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1B3B73]">
                   Check rates & details <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -323,7 +323,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                   </th>
                   <th
                     scope="col"
-                    className="py-3.5 px-2.5 sm:py-4 sm:px-6 text-xs sm:text-base font-extrabold text-white bg-[#0F5132] text-center w-24 sm:w-52"
+                    className="py-3.5 px-2.5 sm:py-4 sm:px-6 text-xs sm:text-base font-extrabold text-white bg-[#1B3B73] text-center w-24 sm:w-52"
                   >
                     MOVISH
                   </th>
@@ -336,8 +336,8 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                 {comparisonRows.map((row) => (
                   <tr key={row.feature} className="hover:bg-[#F8FAFC]/80">
                     <td className="py-3.5 px-3 sm:py-4 sm:px-6 font-semibold text-[#0F172A]">{row.feature}</td>
-                    <td className="py-3.5 px-2.5 sm:py-4 sm:px-6 bg-[#ECFDF5]/70 text-center">
-                      <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0F5132] text-white">
+                    <td className="py-3.5 px-2.5 sm:py-4 sm:px-6 bg-[#EFF4FA]/70 text-center">
+                      <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-600 text-white">
                         <Check className="w-4 h-4 sm:w-5 sm:h-5" aria-label="Yes" />
                       </span>
                     </td>
@@ -367,7 +367,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <a
             href="#estimate-widget"
-            className="inline-flex items-center gap-2 px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
           >
             Get Exact Estimate <ArrowRight className="w-4 h-4" />
           </a>
@@ -381,14 +381,14 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                 <Link to={`${prefix}/${v.slug}/`} className="text-lg font-extrabold text-[#0F172A] font-display">
                   {lang === 'gu' ? v.nameGu : v.nameEn}
                 </Link>
-                <span className="font-mono font-bold text-sm text-[#0F5132] bg-[#ECFDF5] px-2.5 py-1 rounded-md shrink-0">
+                <span className="font-mono font-bold text-sm text-[#1B3B73] bg-[#EFF4FA] px-2.5 py-1 rounded-md shrink-0">
                   {v.indicativeRange}
                 </span>
               </div>
               <p className="text-sm text-[#475569]">{v.roadTaxRebate}</p>
               <a
                 href="#estimate-widget"
-                className="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-[#0F5132] bg-[#ECFDF5] rounded-xl hover:bg-[#0F5132] hover:text-white transition-colors"
+                className="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-[#1B3B73] bg-[#EFF4FA] rounded-xl hover:bg-[#1B3B73] hover:text-white transition-colors"
               >
                 Get Estimate
               </a>
@@ -411,18 +411,18 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               {VEHICLE_PAGES.map((v) => (
                 <tr key={v.slug} className="hover:bg-[#F8FAFC]">
                   <td className="py-4 px-6 font-bold text-[#0F172A]">
-                    <Link to={`${prefix}/${v.slug}/`} className="hover:text-[#0F5132]">
+                    <Link to={`${prefix}/${v.slug}/`} className="hover:text-[#1B3B73]">
                       {lang === 'gu' ? v.nameGu : v.nameEn}
                     </Link>
                   </td>
-                  <td className="py-4 px-6 font-mono font-bold text-[#0F5132]">
+                  <td className="py-4 px-6 font-mono font-bold text-[#1B3B73]">
                     {v.indicativeRange}
                   </td>
                   <td className="py-4 px-6 text-[#334155]">{v.roadTaxRebate}</td>
                   <td className="py-4 px-6 text-right">
                     <a
                       href="#estimate-widget"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-[#0F5132] bg-[#ECFDF5] rounded-lg hover:bg-[#0F5132] hover:text-white transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-[#1B3B73] bg-[#EFF4FA] rounded-lg hover:bg-[#1B3B73] hover:text-white transition-colors whitespace-nowrap"
                     >
                       Get Estimate
                     </a>
@@ -449,7 +449,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           {/* Customer Review Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {reviews.map((r) => (
-              <div key={r.name} className="bg-[#F8FAF9] border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
+              <div key={r.name} className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
                 <div className="flex items-center gap-1 text-amber-500" aria-label="5 out of 5 stars">
                   {[...Array(5)].map((_, idx) => (
                     <Star key={idx} className="w-4 h-4 fill-current" />
@@ -511,7 +511,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center space-y-6">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-[#0F5132]">
+              <p className="text-sm font-bold uppercase tracking-wider text-[#1B3B73]">
                 For Businesses, Schools & Car Dealers
               </p>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] mt-2 font-display tracking-tight">
@@ -524,19 +524,19 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
 
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base text-[#334155]">
               <li className="flex items-center gap-2.5">
-                <Check className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <Check className="w-5 h-5 text-[#1B3B73] shrink-0" />
                 <span>Calibrated weighbridge slips</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Check className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <Check className="w-5 h-5 text-[#1B3B73] shrink-0" />
                 <span>GST-compliant asset write-off</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Check className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <Check className="w-5 h-5 text-[#1B3B73] shrink-0" />
                 <span>Fast CoD for dealer showrooms</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Check className="w-5 h-5 text-[#0F5132] shrink-0" />
+                <Check className="w-5 h-5 text-[#1B3B73] shrink-0" />
                 <span>Priority pickup across Gujarat</span>
               </li>
             </ul>
@@ -544,7 +544,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 to={`${prefix}/fleet-and-dealers/`}
-                className="px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+                className="px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
               >
                 Explore Fleet & Dealer Desk
               </Link>
@@ -573,7 +573,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
             </div>
             <Link
               to={`${prefix}/how-it-works/`}
-              className="text-base font-bold text-[#34D399] hover:underline whitespace-nowrap"
+              className="text-base font-bold text-[#93C5FD] hover:underline whitespace-nowrap"
             >
               See detailed step-by-step guide →
             </Link>
@@ -586,7 +586,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                 className="bg-[#1E293B] border border-[#334155] rounded-2xl p-6 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block text-sm font-mono font-bold text-[#34D399] mb-3">
+                  <span className="inline-block text-sm font-mono font-bold text-[#93C5FD] mb-3">
                     STEP {step.num}
                   </span>
                   <h3 className="text-xl font-bold text-white font-display leading-snug">
@@ -615,8 +615,8 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-6">
               {/* Hub Center */}
-              <div className="bg-[#ECFDF5] border border-[#0F5132]/25 rounded-2xl p-6">
-                <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#0F5132] mb-1">
+              <div className="bg-[#EFF4FA] border border-[#1B3B73]/25 rounded-2xl p-6">
+                <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#D62828] mb-1">
                   Main Hub Center
                 </span>
                 <h3 className="text-2xl font-extrabold text-[#0F172A] font-display">
@@ -628,7 +628,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               </div>
 
               {/* Collection Centers */}
-              <div className="bg-[#F8FAF9] border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
+              <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
                 <h3 className="text-xl font-bold text-[#0F172A] font-display">
                   Collection Centers Across Gujarat
                 </h3>
@@ -637,7 +637,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                     <Link
                       key={c.slug}
                       to={`${prefix}/vehicle-scrapping/${c.slug}/`}
-                      className="px-3.5 py-2.5 bg-white border border-[#E2E8F0] rounded-xl text-base font-semibold text-[#0F172A] hover:border-[#0F5132] hover:text-[#0F5132] transition-colors flex items-center justify-between"
+                      className="px-3.5 py-2.5 bg-white border border-[#E2E8F0] rounded-xl text-base font-semibold text-[#0F172A] hover:border-[#1B3B73] hover:text-[#1B3B73] transition-colors flex items-center justify-between"
                     >
                       <span>{lang === 'gu' ? c.nameGu : c.nameEn}</span>
                       <ArrowRight className="w-4 h-4 text-[#64748B]" />
@@ -649,13 +649,13 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="#estimate-widget"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
                 >
                   Get Instant Estimate <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
                   to={`${prefix}/locations/`}
-                  className="text-base font-semibold text-[#0F5132] hover:underline"
+                  className="text-base font-semibold text-[#1B3B73] hover:underline"
                 >
                   View all 24 Gujarat cities →
                 </Link>
@@ -673,15 +673,15 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
       <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-16 pb-8">
         <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-6">
-            <Award className="w-6 h-6 text-[#0F5132]" />
+            <Award className="w-6 h-6 text-[#1B3B73]" />
             <h2 className="text-2xl font-extrabold text-[#0F172A] font-display">
               Authorisations & Certifications
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {SITE_CONFIG.certificates.map((cert) => (
-              <div key={cert.title} className="p-5 bg-[#F8FAF9] border border-[#E2E8F0] rounded-xl space-y-1.5">
-                <p className="text-xs font-mono font-bold text-[#0F5132]">{cert.ref}</p>
+              <div key={cert.title} className="p-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl space-y-1.5">
+                <p className="text-xs font-mono font-bold text-[#1B3B73]">{cert.ref}</p>
                 <h3 className="text-lg font-bold text-[#0F172A] font-display">{cert.title}</h3>
                 <p className="text-sm text-[#475569] leading-relaxed">{cert.detail}</p>
               </div>
@@ -696,7 +696,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           <h2 className="text-3xl font-extrabold text-[#0F172A] tracking-tight font-display">
             Frequently Asked Questions
           </h2>
-          <Link to={`${prefix}/faq/`} className="text-base font-semibold text-[#0F5132] hover:underline">
+          <Link to={`${prefix}/faq/`} className="text-base font-semibold text-[#1B3B73] hover:underline">
             View all FAQs →
           </Link>
         </div>
@@ -729,7 +729,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
       </section>
 
       {/* CONTACT DETAILS BEFORE FOOTER */}
-      <section className="bg-[#ECFDF5] border-t border-[#0F5132]/20 py-14">
+      <section className="bg-[#EFF4FA] border-t border-[#1B3B73]/20 py-14">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-display">
@@ -740,22 +740,22 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-base text-[#0F172A]">
               <p className="flex items-start gap-2.5">
-                <MapPin className="w-5 h-5 text-[#0F5132] shrink-0 mt-1" />
+                <MapPin className="w-5 h-5 text-[#1B3B73] shrink-0 mt-1" />
                 <span>{SITE_CONFIG.address.full}</span>
               </p>
               <p className="flex items-start gap-2.5">
-                <Clock className="w-5 h-5 text-[#0F5132] shrink-0 mt-1" />
+                <Clock className="w-5 h-5 text-[#1B3B73] shrink-0 mt-1" />
                 <span>{SITE_CONFIG.hours[lang]}</span>
               </p>
               <p className="flex items-center gap-2.5">
-                <Phone className="w-5 h-5 text-[#0F5132] shrink-0" />
-                <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="font-bold hover:text-[#0F5132]">
+                <Phone className="w-5 h-5 text-[#1B3B73] shrink-0" />
+                <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="font-bold hover:text-[#1B3B73]">
                   {SITE_CONFIG.phoneDisplay}
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
-                <Mail className="w-5 h-5 text-[#0F5132] shrink-0" />
-                <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold hover:text-[#0F5132]">
+                <Mail className="w-5 h-5 text-[#1B3B73] shrink-0" />
+                <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold hover:text-[#1B3B73]">
                   {SITE_CONFIG.email}
                 </a>
               </p>
@@ -765,7 +765,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4">
             <a
               href={`tel:${SITE_CONFIG.phoneRaw}`}
-              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-[#0F5132] rounded-xl hover:bg-[#0A3B24] transition-colors"
+              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
             >
               <Phone className="w-5 h-5" />
               Call Now · {SITE_CONFIG.phoneDisplay}
@@ -774,7 +774,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               href={buildGeneralWhatsAppUrl('Hello Movish Recycling LLP, I would like to book a vehicle scrap pickup.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-[#0F5132] bg-white border border-[#0F5132] rounded-xl hover:bg-[#F8FAFC] transition-colors"
+              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-[#1B3B73] bg-white border border-[#1B3B73] rounded-xl hover:bg-[#F8FAFC] transition-colors"
             >
               <MessageCircle className="w-5 h-5" />
               Get a Quote on WhatsApp

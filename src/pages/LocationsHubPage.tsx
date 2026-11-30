@@ -80,7 +80,7 @@ export function LocationsHubPage({ lang = 'en' }: { lang?: Lang }) {
                     <h2 className="text-base font-bold text-[#151614]">
                       {lang === 'gu' ? `${city.nameGu} (${city.nameEn})` : city.nameEn}
                     </h2>
-                    <span className="text-xs font-mono text-[#145A38] font-semibold shrink-0">
+                    <span className="text-xs font-mono text-[#1B3B73] font-semibold shrink-0">
                       {city.rtoCode}
                     </span>
                   </div>

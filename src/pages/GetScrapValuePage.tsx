@@ -22,7 +22,7 @@ export function GetScrapValuePage({ lang = 'en' }: { lang?: Lang }) {
 
       <section className="max-w-[740px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="mb-6">
-          <p className="text-xs font-mono text-[#145A38] font-semibold">
+          <p className="text-xs font-mono text-[#1B3B73] font-semibold">
             MOVISH RECYCLING LLP · AHMEDABAD RVSF · {SITE_CONFIG.authorisation.rvsfRegNo}
           </p>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#151614] tracking-[-0.025em] mt-1.5">

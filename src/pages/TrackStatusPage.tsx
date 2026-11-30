@@ -225,11 +225,11 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="e.g. MV-AMD-4821 or GJ-01-KL-4821"
-              className="flex-1 px-4 py-2.5 text-sm font-mono uppercase border border-slate-300 rounded-lg focus:outline-none focus:border-[#0D6E52]"
+              className="flex-1 px-4 py-2.5 text-sm font-mono uppercase border border-slate-300 rounded-lg focus:outline-none focus:border-[#1B3B73]"
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0D6E52] rounded-lg hover:bg-[#09543E] whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54] whitespace-nowrap shrink-0"
             >
               <Search className="w-4 h-4" />
               Track Status
@@ -246,7 +246,7 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
                   setActiveOrder(SAMPLE_ORDERS[id]);
                   setNotFound(false);
                 }}
-                className="font-mono text-[#0D6E52] underline hover:text-[#09543E]"
+                className="font-mono text-[#1B3B73] underline hover:text-[#132B54]"
               >
                 {id}
               </button>
@@ -264,7 +264,7 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
               href={buildGeneralWhatsAppUrl(`Hello Movish Recycling LLP, please share the status update for vehicle/ID: ${query}`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0D6E52] bg-[#ECFDF5] border border-[#0D6E52]/25 rounded-lg"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#1B3B73] bg-[#EFF4FA] border border-[#1B3B73]/25 rounded-lg"
             >
               <MessageCircle className="w-4 h-4" />
               Check via WhatsApp
@@ -276,7 +276,7 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
           <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
             <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200">
               <div>
-                <p className="text-xs font-mono text-[#0D6E52] font-semibold">
+                <p className="text-xs font-mono text-[#1B3B73] font-semibold">
                   ID: {activeOrder.id} · {activeOrder.regNo}
                 </p>
                 <h2 className="text-xl font-bold text-slate-900 mt-1">{activeOrder.vehicle}</h2>
@@ -298,7 +298,7 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
                     key={st.stageNum}
                     className={`p-4 rounded-lg border ${
                       isDone
-                        ? 'border-[#0D6E52]/30 bg-[#ECFDF5]/40'
+                        ? 'border-[#1B3B73]/30 bg-[#EFF4FA]/40'
                         : isProgress
                         ? 'border-amber-300 bg-amber-50/40'
                         : 'border-slate-200 bg-slate-50/50'
@@ -307,7 +307,7 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         {isDone ? (
-                          <CheckCircle2 className="w-4 h-4 text-[#0D6E52] shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-[#1B3B73] shrink-0" />
                         ) : (
                           <Clock className="w-4 h-4 text-slate-500 shrink-0" />
                         )}
@@ -325,7 +325,7 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
 
             <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <span>Need a duplicate copy of your CoD or CVS?</span>
-              <Link to={`${prefix}/contact/`} className="font-semibold text-[#0D6E52] hover:underline">
+              <Link to={`${prefix}/contact/`} className="font-semibold text-[#1B3B73] hover:underline">
                 Contact Ahmedabad RVSF Desk →
               </Link>
             </div>

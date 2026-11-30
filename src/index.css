@@ -6,13 +6,14 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-ink: #0F172A;
   --color-ink-muted: #475569;
-  --color-ground: #F8FAF9;
+  --color-ground: #F8FAFC;
   --color-paper: #FFFFFF;
   --color-rule: #E2E8F0;
-  --color-brand: #0F5132;
-  --color-brand-hover: #0A3B24;
-  --color-brand-tint: #ECFDF5;
-  --color-ochre: #B45309;
+  --color-brand: #1B3B73;
+  --color-brand-hover: #132B54;
+  --color-brand-tint: #EFF4FA;
+  --color-accent: #D62828;
+  --color-ochre: #D62828;
 }
 
 @layer base {
@@ -21,7 +22,7 @@
     font-size: 16px;
     scroll-behavior: smooth;
     color: #0F172A;
-    background-color: #F8FAF9;
+    background-color: #F8FAFC;
     overflow-x: clip;
   }
 
@@ -39,7 +40,7 @@
   }
 
   :where(a, button, input, select, textarea):focus-visible {
-    outline: 2px solid #0F5132;
+    outline: 2px solid #1B3B73;
     outline-offset: 2px;
   }
 }
