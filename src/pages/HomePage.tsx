@@ -194,7 +194,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
                 onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'hero' })}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-[15px] font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[15px] font-bold text-[#0F172A] bg-white rounded-full hover:bg-[#F1F5F9] transition-all whitespace-nowrap shadow-md"
               >
                 <Phone className="w-4 h-4 text-[#1B3B73]" />
                 <span>Call Now</span>
@@ -206,7 +206,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'hero' })}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-[15px] font-bold text-white bg-[#D62828] rounded-xl hover:bg-[#B91C1C] transition-colors whitespace-nowrap shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[15px] font-bold text-white bg-[#D62828] rounded-full hover:bg-[#B91C1C] transition-all whitespace-nowrap shadow-md"
               >
                 <MessageCircle className="w-4 h-4 text-white" />
                 <span>Get a Quote</span>
@@ -300,7 +300,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <a
             href="#estimate-widget"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#1B3B73] rounded-full hover:bg-[#132B54] transition-colors shadow-xs"
           >
             Get Instant Estimate <ArrowRight className="w-4 h-4" />
           </a>
@@ -404,7 +404,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <a
             href="#estimate-widget"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#D62828] rounded-xl hover:bg-[#B91C1C] transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#D62828] rounded-full hover:bg-[#B91C1C] transition-colors shadow-xs"
           >
             Get Exact Estimate <ArrowRight className="w-4 h-4" />
           </a>
@@ -599,13 +599,13 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 to={`${prefix}/fleet-and-dealers/`}
-                className="px-5 py-3 text-[15px] font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors"
+                className="px-6 py-3 text-[15px] font-bold text-white bg-[#1B3B73] rounded-full hover:bg-[#132B54] transition-colors shadow-xs"
               >
                 Explore Fleet & Dealer Desk
               </Link>
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
-                className="px-5 py-3 text-[15px] font-bold text-[#0F172A] border border-[#CBD5E1] rounded-xl hover:bg-[#F8FAFC] transition-colors"
+                className="px-6 py-3 text-[15px] font-bold text-[#0F172A] border border-[#CBD5E1] rounded-full hover:bg-[#F8FAFC] transition-colors"
               >
                 Call Fleet Team
               </a>
@@ -614,46 +614,60 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
         </div>
       </section>
 
-      {/* 9. PROCESS SECTION (ONLY 5 CLEAR STEPS) */}
-      <section className="bg-[#0B1B3A] text-white py-14 sm:py-16">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10">
+      {/* 9. PROCESS SECTION (TATA RE.WI.RE STYLE CONNECTED 5-STEP TIMELINE) */}
+      <section className="bg-[#F4F7FB] border-y border-[#E2E8F0] py-16 sm:py-20">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
-                Simple & Transparent
+              <span className="text-xs font-bold uppercase tracking-wider text-[#D62828]">
+                How Movish Works
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-display mt-1">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight font-display mt-1">
                 5 Simple Steps to Scrap Your Vehicle
               </h2>
-              <p className="text-base sm:text-lg text-[#DBEAFE] mt-2">
+              <p className="text-base sm:text-lg text-[#475569] mt-2">
                 A clear, hassle-free process from quote to legal RC cancellation.
               </p>
             </div>
             <Link
               to={`${prefix}/how-it-works/`}
-              className="text-[15px] font-bold text-[#93C5FD] hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold text-[#1B3B73] bg-white border border-[#CBD5E1] rounded-full hover:bg-[#EFF4FA] transition-colors whitespace-nowrap"
             >
-              See detailed step-by-step guide →
+              Detailed Step Guide <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {processSteps.map((step) => (
-              <div
-                key={step.num}
-                className="bg-[#132B54] border border-[#243B6B] rounded-2xl p-5 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-[#D62828] text-xs font-bold text-white mb-3">
-                    STEP {step.num}
+          <div className="relative">
+            {/* Desktop Connector Line */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute top-8 left-[10%] right-[10%] h-0.5 bg-[#CBD5E1]"
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 relative">
+              {processSteps.map((step, idx) => (
+                <div
+                  key={step.num}
+                  className="bg-white border border-[#E2E8F0] rounded-2xl p-6 shadow-[0_8px_30px_rgba(15,23,42,0.05)] hover:-translate-y-1 hover:shadow-lg transition-all flex flex-col items-start"
+                >
+                  <span
+                    className={`w-12 h-12 rounded-full font-extrabold text-base flex items-center justify-center mb-4 shadow-sm ${
+                      idx === 0 || idx === 4
+                        ? 'bg-[#D62828] text-white'
+                        : 'bg-[#1B3B73] text-white'
+                    }`}
+                  >
+                    {step.num}
                   </span>
-                  <h3 className="text-lg font-bold text-white font-display leading-snug">
+                  <h3 className="text-lg font-extrabold text-[#0F172A] font-display leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#CBD5E1] mt-2 leading-relaxed">{step.desc}</p>
+                  <p className="text-sm sm:text-base text-[#475569] mt-2 leading-relaxed">
+                    {step.desc}
+                  </p>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -710,7 +724,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="#estimate-widget"
-                  className="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-bold text-white bg-[#D62828] rounded-xl hover:bg-[#B91C1C] transition-colors shadow-xs"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-[15px] font-bold text-white bg-[#D62828] rounded-full hover:bg-[#B91C1C] transition-colors shadow-xs"
                 >
                   Get Instant Estimate <ArrowRight className="w-4 h-4" />
                 </a>
@@ -780,7 +794,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <a
               href={`tel:${SITE_CONFIG.phoneRaw}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-[15px] font-bold text-[#0F172A] bg-white rounded-xl hover:bg-[#F1F5F9] transition-colors shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[15px] font-bold text-[#0F172A] bg-white rounded-full hover:bg-[#F1F5F9] transition-all shadow-md"
             >
               <Phone className="w-4 h-4 text-[#1B3B73]" />
               Call Now
@@ -789,7 +803,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               href={buildGeneralWhatsAppUrl('Hello Movish Recycling LLP, I would like a scrap quote.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-[15px] font-bold text-white bg-[#D62828] rounded-xl hover:bg-[#B91C1C] transition-colors shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[15px] font-bold text-white bg-[#D62828] rounded-full hover:bg-[#B91C1C] transition-all shadow-md"
             >
               <MessageCircle className="w-4 h-4" />
               Get a Quote

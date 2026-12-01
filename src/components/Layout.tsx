@@ -112,7 +112,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
                 </a>
                 <Link
                   to={`${prefix}/get-scrap-value/`}
-                  className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-[#D62828] rounded-lg hover:bg-[#B91C1C] transition-colors whitespace-nowrap shrink-0 shadow-sm"
+                  className="hidden sm:inline-flex items-center px-5 py-2.5 text-sm font-bold text-white bg-[#D62828] rounded-full hover:bg-[#B91C1C] transition-colors whitespace-nowrap shrink-0 shadow-sm"
                 >
                   {t.nav.cta}
                 </Link>

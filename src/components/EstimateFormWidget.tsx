@@ -121,7 +121,7 @@ export function EstimateFormWidget({
   return (
     <div
       id="estimate-widget"
-      className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#D62828] rounded-2xl p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(11,27,58,0.35)] text-[#0F172A]"
+      className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#D62828] rounded-3xl p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(11,27,58,0.35)] text-[#0F172A]"
     >
       {!submittedWhatsAppUrl ? (
         <>
@@ -262,7 +262,7 @@ export function EstimateFormWidget({
 
             <button
               type="submit"
-              className="w-full min-h-[46px] mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 text-[15px] font-bold text-white bg-[#D62828] rounded-xl hover:bg-[#B91C1C] transition-colors shadow-sm cursor-pointer"
+              className="w-full min-h-[48px] mt-2 inline-flex items-center justify-center gap-2 px-6 py-3 text-[15px] font-bold text-white bg-[#D62828] rounded-full hover:bg-[#B91C1C] transition-all shadow-md hover:shadow-lg cursor-pointer"
             >
               <span>
                 {lang === 'gu'
