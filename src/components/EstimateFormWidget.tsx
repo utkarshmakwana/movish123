@@ -35,7 +35,6 @@ export function EstimateFormWidget({
     GUJARAT_CITIES.find((c) => c.slug === defaultCitySlug)?.nameEn ?? 'Ahmedabad';
 
   const [vehicleCategory, setVehicleCategory] = useState(initialCategory);
-  const [vehicleDetails, setVehicleDetails] = useState('');
   const [vehicleLocation, setVehicleLocation] = useState(initialCity);
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -46,8 +45,8 @@ export function EstimateFormWidget({
   const buildDirectWhatsAppUrl = () => {
     const message =
       lang === 'gu'
-        ? `નમસ્તે Movish Recycling LLP,\nમારે વાહન સ્ક્રેપ અંદાજ જોઈએ છે:\n\n1. વાહનની શ્રેણી: ${vehicleCategory}\n2. મોડેલ અને વિગતો: ${vehicleDetails.trim()}\n3. સ્થળ: ${vehicleLocation.trim()}\n4. નામ: ${name.trim()}\n5. મોબાઇલ નંબર: ${mobile.trim()}`
-        : `Hello Movish Recycling LLP,\nI would like an instant vehicle scrap quote:\n\n1. Vehicle Category: ${vehicleCategory}\n2. Vehicle Model & Details: ${vehicleDetails.trim()}\n3. Vehicle Location: ${vehicleLocation.trim()}\n4. Name: ${name.trim()}\n5. Mobile Number: ${mobile.trim()}`;
+        ? `નમસ્તે Movish Recycling LLP,\nમારે વાહન સ્ક્રેપ અંદાજ જોઈએ છે:\n\n1. વાહનની શ્રેણી: ${vehicleCategory}\n2. સ્થળ: ${vehicleLocation.trim()}\n3. નામ: ${name.trim()}\n4. મોબાઇલ નંબર: ${mobile.trim()}`
+        : `Hello Movish Recycling LLP,\nI would like an instant vehicle scrap quote:\n\n1. Vehicle Category: ${vehicleCategory}\n2. Vehicle Location: ${vehicleLocation.trim()}\n3. Name: ${name.trim()}\n4. Mobile Number: ${mobile.trim()}`;
 
     return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
   };
@@ -56,14 +55,6 @@ export function EstimateFormWidget({
     e.preventDefault();
     const cleanMobile = mobile.replace(/\D/g, '');
 
-    if (!vehicleDetails.trim() || vehicleDetails.trim().length < 2) {
-      setErrorMsg(
-        lang === 'gu'
-          ? 'કૃપા કરીને વાહનનું મોડેલ અને વિગતો દાખલ કરો.'
-          : 'Please enter your vehicle model and details (e.g. Swift 2010 Petrol).'
-      );
-      return;
-    }
     if (!vehicleLocation.trim() || vehicleLocation.trim().length < 2) {
       setErrorMsg(
         lang === 'gu'
@@ -100,7 +91,6 @@ export function EstimateFormWidget({
 
     await submitLeadToCRM({
       vehicleCategory,
-      vehicleDetails: vehicleDetails.trim(),
       vehicleLocation: vehicleLocation.trim(),
       customerName: name.trim(),
       mobile: cleanMobile,
@@ -112,7 +102,6 @@ export function EstimateFormWidget({
 
   const handleReset = () => {
     setSubmittedWhatsAppUrl(null);
-    setVehicleDetails('');
     setName('');
     setMobile('');
     setErrorMsg(null);
@@ -164,34 +153,10 @@ export function EstimateFormWidget({
               </select>
             </div>
 
-            {/* 2. Vehicle Model & Details */}
-            <div>
-              <label htmlFor="est-details" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
-                {lang === 'gu' ? '2. વાહનનું મોડેલ અને વિગતો *' : 'Vehicle Model & Details *'}
-              </label>
-              <input
-                id="est-details"
-                name="vehicleDetails"
-                type="text"
-                required
-                value={vehicleDetails}
-                onChange={(e) => {
-                  setVehicleDetails(e.target.value);
-                  if (errorMsg) setErrorMsg(null);
-                }}
-                placeholder={
-                  lang === 'gu'
-                    ? 'દા.ત. Maruti Swift 2010 Petrol, ચાલુ સ્થિતિ'
-                    : 'e.g. Maruti Swift 2010 Petrol, Running'
-                }
-                className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
-              />
-            </div>
-
-            {/* 3. Vehicle Location */}
+            {/* 2. Vehicle Location */}
             <div>
               <label htmlFor="est-location" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
-                {lang === 'gu' ? '3. વાહનનું સ્થળ (શહેર / વિસ્તાર) *' : 'Vehicle Location *'}
+                {lang === 'gu' ? '2. વાહનનું સ્થળ (શહેર / વિસ્તાર) *' : 'Vehicle Location *'}
               </label>
               <input
                 id="est-location"
@@ -215,11 +180,11 @@ export function EstimateFormWidget({
               </datalist>
             </div>
 
-            {/* 4. Name & 5. Mobile Number */}
+            {/* 3. Name & 4. Mobile Number */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="est-name" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
-                  {lang === 'gu' ? '4. તમારું નામ *' : 'Name *'}
+                  {lang === 'gu' ? '3. તમારું નામ *' : 'Name *'}
                 </label>
                 <input
                   id="est-name"
@@ -239,7 +204,7 @@ export function EstimateFormWidget({
 
               <div>
                 <label htmlFor="est-mobile" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
-                  {lang === 'gu' ? '5. મોબાઇલ નંબર *' : 'Mobile Number *'}
+                  {lang === 'gu' ? '4. મોબાઇલ નંબર *' : 'Mobile Number *'}
                 </label>
                 <input
                   id="est-mobile"
@@ -290,7 +255,7 @@ export function EstimateFormWidget({
           </div>
 
           <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 text-left text-sm space-y-1.5">
-            <p><strong className="text-[#0F172A]">Vehicle:</strong> {vehicleCategory} — {vehicleDetails}</p>
+            <p><strong className="text-[#0F172A]">Vehicle:</strong> {vehicleCategory}</p>
             <p><strong className="text-[#0F172A]">Location:</strong> {vehicleLocation}</p>
             <p><strong className="text-[#0F172A]">Contact:</strong> {name} ({mobile})</p>
           </div>
