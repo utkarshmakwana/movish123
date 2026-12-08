@@ -7,6 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { EstimateFormWidget } from '../components/EstimateFormWidget';
 import { GujaratCoverageMap } from '../components/ProofVisuals';
 import { getCityBySlug, GUJARAT_CITIES } from '../data/cities';
+import { VEHICLE_PAGES } from '../data/vehicles';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { FACILITY_MEDIA } from '../data/media';
 import { Lang } from '../data/i18n';
@@ -69,24 +70,15 @@ export function CityPage({ lang = 'en' }: { lang?: Lang }) {
               </dl>
 
               <div className="flex flex-wrap gap-2.5 text-xs font-semibold">
-                <Link
-                  to={`${prefix}/scrap-car/`}
-                  className="px-3.5 py-2 bg-[#F4F3EE] border border-[#DAD8CF] text-[#151614] hover:border-[#1B3B73]"
-                >
-                  Car Scrapping in {city.nameEn}
-                </Link>
-                <Link
-                  to={`${prefix}/scrap-bike-scooter/`}
-                  className="px-3.5 py-2 bg-[#F4F3EE] border border-[#DAD8CF] text-[#151614] hover:border-[#1B3B73]"
-                >
-                  Two-Wheeler Scrapping
-                </Link>
-                <Link
-                  to={`${prefix}/scrap-truck/`}
-                  className="px-3.5 py-2 bg-[#F4F3EE] border border-[#DAD8CF] text-[#151614] hover:border-[#1B3B73]"
-                >
-                  Truck & Fleet Scrapping
-                </Link>
+                {VEHICLE_PAGES.slice(0, 3).map((v) => (
+                  <Link
+                    key={v.slug}
+                    to={`${prefix}/vehicle-scrapping/${city.slug}/${v.slug}/`}
+                    className="px-3.5 py-2 bg-[#EFF4FA] border border-[#1B3B73]/25 rounded-lg text-[#0F172A] hover:border-[#1B3B73] hover:text-[#1B3B73]"
+                  >
+                    {v.nameEn} in {city.nameEn}
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -98,6 +90,37 @@ export function CityPage({ lang = 'en' }: { lang?: Lang }) {
       </section>
 
       <section className="max-w-[1240px] mx-auto px-4 sm:px-6 py-14 space-y-12">
+        {/* Vehicles We Scrap in This City */}
+        <div className="space-y-5">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display">
+              Vehicles We Scrap in {city.nameEn}
+            </h2>
+            <p className="text-base text-[#475569] mt-1">
+              Select a vehicle type below to view {city.nameEn}-specific scrap payouts, pickup timelines, and documents.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {VEHICLE_PAGES.map((v) => (
+              <Link
+                key={v.slug}
+                to={`${prefix}/vehicle-scrapping/${city.slug}/${v.slug}/`}
+                className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#1B3B73] rounded-2xl p-5 hover:border-t-[#D62828] hover:shadow-md transition-all flex flex-col justify-between gap-2"
+              >
+                <div>
+                  <h3 className="text-lg font-bold text-[#0F172A] font-display">
+                    {v.nameEn} in {city.nameEn}
+                  </h3>
+                  <p className="text-sm font-mono font-bold text-[#1B3B73] mt-1">{v.indicativeRange}</p>
+                </div>
+                <span className="text-xs font-bold text-[#D62828] pt-2">
+                  View {city.nameEn} rates & details →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-white border border-[#DAD8CF] p-6">

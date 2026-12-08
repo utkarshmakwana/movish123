@@ -5,13 +5,14 @@ import { GetScrapValuePage } from './pages/GetScrapValuePage';
 import { VehiclePage } from './pages/VehiclePage';
 import { LocationsHubPage } from './pages/LocationsHubPage';
 import { CityPage } from './pages/CityPage';
+import { CityVehiclePage } from './pages/CityVehiclePage';
+import { BuySparesPage } from './pages/BuySparesPage';
 import { DocumentsAndEligibilityPage } from './pages/DocumentsAndEligibilityPage';
 import { TrackStatusPage } from './pages/TrackStatusPage';
 import { FleetAndDealersPage } from './pages/FleetAndDealersPage';
 import { ScrapSellRepairPage } from './pages/ScrapSellRepairPage';
 import {
   HowItWorksPage,
-  ScrappageBenefitsPage,
   CertificateOfDepositPage,
   RcDeregistrationPage,
   PickupServicePage,
@@ -79,17 +80,19 @@ function renderLangRoutes(lang: Lang, base: string) {
         <Route key={`${lang}-${v.slug}-slash`} path={p(`/${v.slug}/`)} element={<VehiclePage vehicle={v} lang={lang} />} />
       ))}
 
-      {/* Process, Benefits, Documents & Tools */}
+      {/* Process, Spares, Documents & Tools */}
       <Route path={p('/how-it-works')} element={<HowItWorksPage lang={lang} />} />
       <Route path={p('/how-it-works/')} element={<HowItWorksPage lang={lang} />} />
-      <Route path={p('/scrappage-benefits')} element={<ScrappageBenefitsPage lang={lang} />} />
-      <Route path={p('/scrappage-benefits/')} element={<ScrappageBenefitsPage lang={lang} />} />
+      <Route path={p('/buy-spares')} element={<BuySparesPage lang={lang} />} />
+      <Route path={p('/buy-spares/')} element={<BuySparesPage lang={lang} />} />
       <Route path={p('/certificate-of-deposit')} element={<CertificateOfDepositPage lang={lang} />} />
       <Route path={p('/certificate-of-deposit/')} element={<CertificateOfDepositPage lang={lang} />} />
       <Route path={p('/rc-deregistration')} element={<RcDeregistrationPage lang={lang} />} />
       <Route path={p('/rc-deregistration/')} element={<RcDeregistrationPage lang={lang} />} />
       <Route path={p('/documents-required')} element={<DocumentsAndEligibilityPage lang={lang} />} />
       <Route path={p('/documents-required/')} element={<DocumentsAndEligibilityPage lang={lang} />} />
+      <Route path={p('/document-requirements')} element={<DocumentsAndEligibilityPage lang={lang} />} />
+      <Route path={p('/document-requirements/')} element={<DocumentsAndEligibilityPage lang={lang} />} />
       <Route path={p('/pickup-service')} element={<PickupServicePage lang={lang} />} />
       <Route path={p('/pickup-service/')} element={<PickupServicePage lang={lang} />} />
       <Route path={p('/vehicle-scrapping-policy-gujarat')} element={<PolicyGuidePage lang={lang} />} />
@@ -103,11 +106,15 @@ function renderLangRoutes(lang: Lang, base: string) {
       <Route path={p('/fleet-and-dealers')} element={<FleetAndDealersPage lang={lang} />} />
       <Route path={p('/fleet-and-dealers/')} element={<FleetAndDealersPage lang={lang} />} />
 
-      {/* Gujarat Locations Hub & 24 City Pages */}
+      {/* Gujarat Locations Hub, 24 City Pages & City+Vehicle Pages */}
       <Route path={p('/locations')} element={<LocationsHubPage lang={lang} />} />
       <Route path={p('/locations/')} element={<LocationsHubPage lang={lang} />} />
+      <Route path={p('/cities')} element={<LocationsHubPage lang={lang} />} />
+      <Route path={p('/cities/')} element={<LocationsHubPage lang={lang} />} />
       <Route path={p('/vehicle-scrapping/:citySlug')} element={<CityPage lang={lang} />} />
       <Route path={p('/vehicle-scrapping/:citySlug/')} element={<CityPage lang={lang} />} />
+      <Route path={p('/vehicle-scrapping/:citySlug/:vehicleSlug')} element={<CityVehiclePage lang={lang} />} />
+      <Route path={p('/vehicle-scrapping/:citySlug/:vehicleSlug/')} element={<CityVehiclePage lang={lang} />} />
 
       {/* Trust, Reviews, FAQ, Blog, Contact & Legal */}
       <Route path={p('/about')} element={<AboutAndAuthorisationPage lang={lang} mode="about" />} />
@@ -124,10 +131,14 @@ function renderLangRoutes(lang: Lang, base: string) {
       <Route path={p('/blog/:slug/')} element={<BlogPostPage lang={lang} />} />
       <Route path={p('/contact')} element={<ContactPage lang={lang} />} />
       <Route path={p('/contact/')} element={<ContactPage lang={lang} />} />
+      <Route path={p('/contact-support')} element={<ContactPage lang={lang} />} />
+      <Route path={p('/contact-support/')} element={<ContactPage lang={lang} />} />
       <Route path={p('/privacy-policy')} element={<PrivacyPolicyPage lang={lang} />} />
       <Route path={p('/privacy-policy/')} element={<PrivacyPolicyPage lang={lang} />} />
       <Route path={p('/terms')} element={<TermsPage lang={lang} />} />
       <Route path={p('/terms/')} element={<TermsPage lang={lang} />} />
+      <Route path={p('/terms-and-conditions')} element={<TermsPage lang={lang} />} />
+      <Route path={p('/terms-and-conditions/')} element={<TermsPage lang={lang} />} />
     </>
   );
 }

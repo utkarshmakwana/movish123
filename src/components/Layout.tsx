@@ -60,7 +60,7 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
   const primaryNavLinks = [
     { label: t.nav.vehicles, to: `${prefix}/scrap-car/` },
     { label: t.nav.howItWorks, to: `${prefix}/how-it-works/` },
-    { label: t.nav.benefits, to: `${prefix}/scrappage-benefits/` },
+    { label: 'Buy Spares', to: `${prefix}/buy-spares/` },
     { label: t.nav.cities, to: `${prefix}/locations/` },
     { label: t.nav.about, to: `${prefix}/about/` },
     { label: t.nav.contact, to: `${prefix}/contact/` },
@@ -347,10 +347,11 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
               <li><Link to={`${prefix}/`} className="hover:text-white transition-colors">Home</Link></li>
               <li><Link to={`${prefix}/about/`} className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link to={`${prefix}/how-it-works/`} className="hover:text-white transition-colors">How It Works</Link></li>
-              <li><Link to={`${prefix}/scrappage-benefits/`} className="hover:text-white transition-colors">Scrappage Benefits</Link></li>
+              <li><Link to={`${prefix}/buy-spares/`} className="hover:text-white transition-colors">Buy Spares</Link></li>
               <li><Link to={`${prefix}/fleet-and-dealers/`} className="hover:text-white transition-colors">Fleet & Dealers</Link></li>
               <li><Link to={`${prefix}/locations/`} className="hover:text-white transition-colors">Gujarat Cities</Link></li>
-              <li><Link to={`${prefix}/contact/`} className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link to={`${prefix}/track-status/`} className="hover:text-white transition-colors">Track Status</Link></li>
+              <li><Link to={`${prefix}/contact/`} className="hover:text-white transition-colors">Contact Support</Link></li>
             </ul>
           </div>
 
