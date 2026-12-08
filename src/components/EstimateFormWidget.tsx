@@ -11,6 +11,7 @@ interface EstimateFormWidgetProps {
   defaultCategory?: VehicleCategoryId;
   defaultCitySlug?: string;
   compactHeader?: boolean;
+  variant?: 'card' | 'horizontal';
 }
 
 const VEHICLE_CATEGORIES = [
@@ -28,6 +29,7 @@ export function EstimateFormWidget({
   defaultCategory,
   defaultCitySlug = 'ahmedabad',
   compactHeader = false,
+  variant = 'card',
 }: EstimateFormWidgetProps) {
   const initialCategory =
     VEHICLE_CATEGORIES.find((c) => c.id === defaultCategory)?.value ?? 'Car / SUV';
@@ -107,16 +109,22 @@ export function EstimateFormWidget({
     setErrorMsg(null);
   };
 
+  const isHorizontal = variant === 'horizontal';
+
   return (
     <div
       id="estimate-widget"
-      className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#D62828] rounded-3xl p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(11,27,58,0.35)] text-[#0F172A]"
+      className={`bg-white border border-[#E2E8F0] text-[#0F172A] ${
+        isHorizontal
+          ? 'rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:px-8 lg:py-6 shadow-[0_24px_60px_-15px_rgba(11,27,58,0.35)] border-t-4 border-t-[#D62828]'
+          : 'rounded-3xl p-6 sm:p-8 shadow-[0_24px_60px_-15px_rgba(11,27,58,0.35)] border-t-4 border-t-[#D62828]'
+      }`}
     >
       {!submittedWhatsAppUrl ? (
         <>
           {!compactHeader && (
-            <div className="mb-5">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight font-display">
+            <div className={isHorizontal ? 'mb-4' : 'mb-5'}>
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#0F172A] tracking-tight font-display">
                 {lang === 'gu' ? 'તાત્કાલિક સ્ક્રેપ મૂલ્ય અંદાજ મેળવો' : 'Get Instant Scrap Value Estimate'}
               </h2>
             </div>
@@ -125,16 +133,24 @@ export function EstimateFormWidget({
           {errorMsg && (
             <div
               role="alert"
-              className="mb-5 px-4 py-3 text-sm font-medium text-red-900 bg-red-50 border border-red-200 rounded-lg"
+              className="mb-4 px-4 py-3 text-sm font-medium text-red-900 bg-red-50 border border-red-200 rounded-lg"
             >
               {errorMsg}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <form
+            onSubmit={handleSubmit}
+            className={
+              isHorizontal
+                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end'
+                : 'space-y-4'
+            }
+            noValidate
+          >
             {/* 1. Vehicle Category */}
-            <div>
-              <label htmlFor="est-category" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+            <div className={isHorizontal ? 'lg:col-span-3' : ''}>
+              <label htmlFor="est-category" className="block text-xs sm:text-sm font-semibold text-[#0F172A] mb-1.5">
                 {lang === 'gu' ? '1. વાહનની શ્રેણી *' : 'Vehicle Category *'}
               </label>
               <select
@@ -143,7 +159,7 @@ export function EstimateFormWidget({
                 required
                 value={vehicleCategory}
                 onChange={(e) => setVehicleCategory(e.target.value)}
-                className="w-full min-h-[48px] px-4 py-2.5 text-base bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] focus:border-[#1B3B73]"
+                className="w-full min-h-[46px] px-3.5 py-2 text-sm sm:text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-[#0F172A] focus:bg-white focus:border-[#1B3B73]"
               >
                 {VEHICLE_CATEGORIES.map((cat) => (
                   <option key={cat.value} value={cat.value}>
@@ -154,9 +170,9 @@ export function EstimateFormWidget({
             </div>
 
             {/* 2. Vehicle Location */}
-            <div>
-              <label htmlFor="est-location" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
-                {lang === 'gu' ? '2. વાહનનું સ્થળ (શહેર / વિસ્તાર) *' : 'Vehicle Location *'}
+            <div className={isHorizontal ? 'lg:col-span-2' : ''}>
+              <label htmlFor="est-location" className="block text-xs sm:text-sm font-semibold text-[#0F172A] mb-1.5">
+                {lang === 'gu' ? '2. વાહનનું સ્થળ *' : 'Vehicle Location *'}
               </label>
               <input
                 id="est-location"
@@ -170,8 +186,8 @@ export function EstimateFormWidget({
                   setVehicleLocation(e.target.value);
                   if (errorMsg) setErrorMsg(null);
                 }}
-                placeholder="e.g. Satellite, Ahmedabad"
-                className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
+                placeholder="e.g. Ahmedabad"
+                className="w-full min-h-[46px] px-3.5 py-2 text-sm sm:text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
               />
               <datalist id="gujarat-cities-list">
                 {GUJARAT_CITIES.map((c) => (
@@ -181,9 +197,15 @@ export function EstimateFormWidget({
             </div>
 
             {/* 3. Name & 4. Mobile Number */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div
+              className={
+                isHorizontal
+                  ? 'sm:col-span-2 lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5'
+                  : 'grid grid-cols-1 sm:grid-cols-2 gap-4'
+              }
+            >
               <div>
-                <label htmlFor="est-name" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                <label htmlFor="est-name" className="block text-xs sm:text-sm font-semibold text-[#0F172A] mb-1.5">
                   {lang === 'gu' ? '3. તમારું નામ *' : 'Name *'}
                 </label>
                 <input
@@ -198,12 +220,12 @@ export function EstimateFormWidget({
                     if (errorMsg) setErrorMsg(null);
                   }}
                   placeholder={lang === 'gu' ? 'તમારું પૂરું નામ' : 'Your full name'}
-                  className="w-full min-h-[48px] px-4 py-2.5 text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
+                  className="w-full min-h-[46px] px-3.5 py-2 text-sm sm:text-base bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
                 />
               </div>
 
               <div>
-                <label htmlFor="est-mobile" className="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                <label htmlFor="est-mobile" className="block text-xs sm:text-sm font-semibold text-[#0F172A] mb-1.5">
                   {lang === 'gu' ? '4. મોબાઇલ નંબર *' : 'Mobile Number *'}
                 </label>
                 <input
@@ -219,23 +241,25 @@ export function EstimateFormWidget({
                     setMobile(e.target.value.replace(/\D/g, '').slice(0, 10));
                     if (errorMsg) setErrorMsg(null);
                   }}
-                  placeholder="98250 12345"
-                  className="w-full min-h-[48px] px-4 py-2.5 text-base font-mono bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
+                  placeholder="95120 72087"
+                  className="w-full min-h-[46px] px-3.5 py-2 text-sm sm:text-base font-mono bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:border-[#1B3B73]"
                 />
               </div>
             </div>
 
-            <button
-              type="submit"
-              className="w-full min-h-[48px] mt-2 inline-flex items-center justify-center gap-2 px-6 py-3 text-[15px] font-bold text-white bg-[#D62828] rounded-full hover:bg-[#B91C1C] transition-all shadow-md hover:shadow-lg cursor-pointer"
-            >
-              <span>
-                {lang === 'gu'
-                  ? 'તાત્કાલિક અંદાજ મેળવો'
-                  : 'Get Instant Estimate'}
-              </span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className={isHorizontal ? 'sm:col-span-2 lg:col-span-3' : ''}>
+              <button
+                type="submit"
+                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[15px] font-bold text-white bg-[#D62828] rounded-full hover:bg-[#B91C1C] transition-all shadow-md hover:shadow-lg cursor-pointer whitespace-nowrap"
+              >
+                <span>
+                  {lang === 'gu'
+                    ? 'તાત્કાલિક અંદાજ મેળવો'
+                    : 'Get Instant Estimate'}
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </form>
         </>
       ) : (

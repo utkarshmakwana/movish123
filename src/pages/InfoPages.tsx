@@ -58,41 +58,47 @@ export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
         breadcrumbs={breadcrumbs}
       />
 
-      <section className="max-w-[1160px] mx-auto px-4 sm:px-6 py-12 space-y-12">
-        <div className="max-w-3xl space-y-3">
+      <section className="bg-gradient-to-b from-[#EFF4FA] to-[#F8FAFC] border-b border-[#E2E8F0] py-10 sm:py-14">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-4">
           <Breadcrumbs items={breadcrumbs} />
-          <p className="text-sm font-bold uppercase tracking-wider text-[#1B3B73]">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#1B3B73]/10 text-xs font-bold uppercase tracking-wider text-[#D62828]">
             5-Step Scrapping Process
-          </p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight font-display">
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight font-display max-w-3xl">
             How Vehicle Scrapping Works at Movish
           </h1>
-          <p className="text-lg text-[#475569] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl">
             From getting your first quote to permanent RTO RC cancellation, our 5-step process is simple, fast, and 100% transparent.
           </p>
         </div>
+      </section>
 
+      <section className="max-w-[1160px] mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
         {/* 5 Detailed Steps */}
-        <div className="space-y-5">
-          {steps.map((s) => (
+        <div className="space-y-4 sm:space-y-5">
+          {steps.map((s, idx) => (
             <div
               key={s.num}
-              className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 items-start"
+              className="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-8 shadow-xs hover:shadow-md hover:border-[#1B3B73]/40 transition-all flex flex-col sm:flex-row gap-4 sm:gap-6 items-start"
             >
-              <span className="w-12 h-12 rounded-xl bg-[#EFF4FA] text-[#1B3B73] font-mono font-extrabold text-lg flex items-center justify-center shrink-0">
+              <span
+                className={`w-12 h-12 rounded-full font-extrabold text-base flex items-center justify-center shrink-0 shadow-sm ${
+                  idx === 0 || idx === 4 ? 'bg-[#D62828] text-white' : 'bg-[#1B3B73] text-white'
+                }`}
+              >
                 {s.num}
               </span>
-              <div className="space-y-2">
-                <h2 className="text-2xl font-extrabold text-[#0F172A] font-display">{s.title}</h2>
-                <p className="text-base sm:text-lg text-[#475569] leading-relaxed">{s.detail}</p>
+              <div className="space-y-1.5 sm:space-y-2">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] font-display">{s.title}</h2>
+                <p className="text-sm sm:text-base lg:text-lg text-[#475569] leading-relaxed">{s.detail}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Step-by-Step Company & Scrapping Process Video */}
-        <div className="bg-[#0F172A] text-white rounded-2xl overflow-hidden border border-[#1E293B] grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-7 relative min-h-[280px] bg-black">
+        <div className="bg-[#0B1B3A] text-white rounded-3xl overflow-hidden border border-[#1E293B] grid grid-cols-1 lg:grid-cols-12 shadow-lg">
+          <div className="lg:col-span-7 relative aspect-video lg:aspect-auto lg:min-h-[300px] bg-black">
             <img
               src={FACILITY_MEDIA.heroFacility.src}
               alt="Movish Recycling LLP step-by-step vehicle scrapping plant walkthrough"
@@ -103,42 +109,44 @@ export function HowItWorksPage({ lang = 'en' }: { lang?: Lang }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Watch step-by-step vehicle scrapping process video on YouTube"
-              className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/30 hover:bg-black/20 transition-colors"
+              className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/30 hover:bg-black/20 transition-colors p-4 text-center"
             >
-              <PlayCircle className="w-16 h-16 text-white drop-shadow-md" />
-              <span className="px-4 py-1.5 rounded-full bg-black/75 text-sm font-semibold text-white">
+              <span className="w-16 h-16 rounded-full bg-[#D62828] text-white flex items-center justify-center shadow-lg">
+                <PlayCircle className="w-9 h-9" />
+              </span>
+              <span className="px-4 py-1.5 rounded-full bg-black/75 text-xs sm:text-sm font-semibold text-white">
                 Watch Step-by-Step Plant Video on YouTube
               </span>
             </a>
           </div>
-          <div className="lg:col-span-5 p-8 flex flex-col justify-center space-y-4">
+          <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
               Plant Walkthrough Video
             </span>
             <h2 className="text-2xl font-extrabold text-white font-display">
               See How Your Vehicle Is Scrapped Step by Step
             </h2>
-            <p className="text-base text-[#CBD5E1] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
               Watch our Ahmedabad RVSF facility in action — from electronic weighbridge check-in and safe fluid draining to clean dismantling and digital RC cancellation.
             </p>
           </div>
         </div>
 
         {/* Estimated CTA */}
-        <div className="bg-[#EFF4FA] border border-[#1B3B73]/25 rounded-2xl p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+        <div className="bg-[#EFF4FA] border border-[#1B3B73]/20 rounded-3xl p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="max-w-xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display">
               Start Step 1: Get Your Scrap Value Estimate
             </h2>
-            <p className="text-base text-[#334155]">
-              Fill out our quick 5-field form and receive your quote directly on WhatsApp.
+            <p className="text-sm sm:text-base text-[#334155]">
+              Fill out our quick form and receive your quote directly on WhatsApp.
             </p>
           </div>
           <Link
             to={`${prefix}/get-scrap-value/`}
-            className="inline-flex items-center gap-2 px-6 py-4 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[15px] font-bold text-white bg-[#D62828] rounded-full hover:bg-[#B91C1C] transition-colors whitespace-nowrap shadow-md"
           >
-            Get Instant Scrap Estimate <ArrowRight className="w-5 h-5" />
+            Get Instant Scrap Estimate <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

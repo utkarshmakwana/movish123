@@ -166,28 +166,28 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
         faqs={homeFaqs}
       />
 
-      {/* 1. HERO SECTION (ABOVE THE FOLD) */}
-      <section className="relative bg-[#0B1B3A] text-white overflow-hidden">
+      {/* 1. HERO SECTION (TATA RE.WI.RE INSPIRED FULL-BLEED + FLOATING HORIZONTAL FORM BAR) */}
+      <section className="relative bg-[#0B1B3A] text-white pb-16 sm:pb-24">
         <img
           src={FACILITY_MEDIA.heroFacility.src}
           alt={FACILITY_MEDIA.heroFacility.alt}
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover opacity-25"
+          className="absolute inset-0 w-full h-full object-cover opacity-30"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-[#0B1B3A]/95 via-[#132B54]/90 to-[#1B3B73]/80"
+          className="absolute inset-0 bg-gradient-to-r from-[#0B1B3A]/95 via-[#132B54]/85 to-[#1B3B73]/75"
         />
 
-        <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left: Headline, Subheadline, CTAs & Plant/Service Images */}
-          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+        <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 pt-10 pb-8 lg:pt-14 lg:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left: Headline, Subheadline, 3 Icon Highlights, CTAs */}
+          <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-semibold text-[#E2E8F0]">
               <span className="w-2 h-2 rounded-full bg-[#D62828]" aria-hidden="true" />
               <span>{t.hero.kicker}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.15rem] font-extrabold text-white leading-[1.1] tracking-tight font-display">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-white leading-[1.08] tracking-tight font-display">
               {t.hero.h1}
             </h1>
 
@@ -195,8 +195,27 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               {t.hero.subtitle}
             </p>
 
+            {/* 3 Inline Icon Highlights (Tata Re.Wi.Re style) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { icon: Truck, label: 'Free Doorstep Pickup' },
+                { icon: Banknote, label: 'Instant Bank Payment' },
+                { icon: FileCheck2, label: 'Legal RC Cancellation' },
+              ].map((h) => {
+                const Icon = h.icon;
+                return (
+                  <div key={h.label} className="flex items-center gap-2.5 text-sm font-semibold text-white">
+                    <span className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-[#93C5FD]" />
+                    </span>
+                    <span>{h.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+
             {/* Two Prominent CTA Buttons */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
               <a
                 href={`tel:${SITE_CONFIG.phoneRaw}`}
                 onClick={() => trackEvent({ event: 'call_click', language: lang, label: 'hero' })}
@@ -218,53 +237,51 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                 <span>Get a Quote</span>
               </a>
             </div>
-
-            {/* 3 High-Quality Images: Actual Scrapping Plant + Flatbed Pickup + Depollution Bay */}
-            <div className="pt-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#93C5FD] mb-2.5">
-                Our Ahmedabad Scrapping Plant & Pickup Fleet
-              </p>
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-                <figure className="rounded-xl overflow-hidden border border-white/20 bg-[#0B1B3A] shadow-md">
-                  <img
-                    src={FACILITY_MEDIA.heroFacility.src}
-                    alt={FACILITY_MEDIA.heroFacility.alt}
-                    className="w-full h-20 sm:h-24 object-cover"
-                  />
-                  <figcaption className="px-2 py-1.5 text-[11px] sm:text-xs font-medium text-[#E2E8F0] truncate">
-                    Ahmedabad Plant
-                  </figcaption>
-                </figure>
-                <figure className="rounded-xl overflow-hidden border border-white/20 bg-[#0B1B3A] shadow-md">
-                  <img
-                    src={FACILITY_MEDIA.flatbedPickup.src}
-                    alt={FACILITY_MEDIA.flatbedPickup.alt}
-                    className="w-full h-20 sm:h-24 object-cover"
-                  />
-                  <figcaption className="px-2 py-1.5 text-[11px] sm:text-xs font-medium text-[#E2E8F0] truncate">
-                    Free Pickup
-                  </figcaption>
-                </figure>
-                <figure className="rounded-xl overflow-hidden border border-white/20 bg-[#0B1B3A] shadow-md">
-                  <img
-                    src={FACILITY_MEDIA.depollutionBay.src}
-                    alt={FACILITY_MEDIA.depollutionBay.alt}
-                    className="w-full h-20 sm:h-24 object-cover"
-                  />
-                  <figcaption className="px-2 py-1.5 text-[11px] sm:text-xs font-medium text-[#E2E8F0] truncate">
-                    Safe Depollution
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
           </div>
 
-          {/* Right: 5-Field Instant Scrap Value Estimate Form */}
-          <div className="lg:col-span-6">
-            <EstimateFormWidget lang={lang} />
+          {/* Right: Plant & Service Gallery */}
+          <div className="lg:col-span-5 space-y-3">
+            <figure className="rounded-2xl overflow-hidden border border-white/20 bg-[#0B1B3A] shadow-xl">
+              <img
+                src={FACILITY_MEDIA.heroFacility.src}
+                alt={FACILITY_MEDIA.heroFacility.alt}
+                className="w-full h-44 sm:h-52 object-cover"
+              />
+              <figcaption className="px-4 py-2 text-xs font-semibold text-[#E2E8F0] flex items-center justify-between">
+                <span>Movish Ahmedabad RVSF Plant</span>
+                <span className="text-[#93C5FD]">Govt. Approved</span>
+              </figcaption>
+            </figure>
+            <div className="grid grid-cols-2 gap-3">
+              <figure className="rounded-xl overflow-hidden border border-white/20 bg-[#0B1B3A] shadow-md">
+                <img
+                  src={FACILITY_MEDIA.flatbedPickup.src}
+                  alt={FACILITY_MEDIA.flatbedPickup.alt}
+                  className="w-full h-24 object-cover"
+                />
+                <figcaption className="px-2.5 py-1.5 text-xs font-medium text-[#E2E8F0] truncate">
+                  Free Flatbed Pickup
+                </figcaption>
+              </figure>
+              <figure className="rounded-xl overflow-hidden border border-white/20 bg-[#0B1B3A] shadow-md">
+                <img
+                  src={FACILITY_MEDIA.depollutionBay.src}
+                  alt={FACILITY_MEDIA.depollutionBay.alt}
+                  className="w-full h-24 object-cover"
+                />
+                <figcaption className="px-2.5 py-1.5 text-xs font-medium text-[#E2E8F0] truncate">
+                  Safe Depollution Bay
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* FLOATING HORIZONTAL ESTIMATE BAR OVERLAPPING HERO */}
+      <div className="relative z-20 max-w-[1240px] mx-auto px-4 sm:px-6 -mt-12 sm:-mt-16 mb-8">
+        <EstimateFormWidget lang={lang} variant="horizontal" />
+      </div>
 
       {/* 3. TRUST INDICATORS (BELOW THE FOLD) */}
       <section className="bg-white border-b border-[#E2E8F0] shadow-xs">
@@ -337,27 +354,79 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
         </div>
       </section>
 
-      {/* 5. BENEFITS SECTION (CLEAN COMPARISON TABLE ONLY — NO DUPLICATE CARDS) */}
-      <section className="bg-white border-y border-[#E2E8F0] py-14 sm:py-16">
-        <div className="max-w-[1040px] mx-auto px-4 sm:px-6 space-y-8">
+      {/* 5. BENEFITS & MAXIMIZE YOUR SAVINGS (UP TO 3.9X MORE VALUE HIGHLIGHT + COMPARISON) */}
+      <section className="bg-white border-y border-[#E2E8F0] py-14 sm:py-20">
+        <div className="max-w-[1060px] mx-auto px-4 sm:px-6 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-[#D62828]">
-              Authorised vs Unorganised
+              Maximize Your Savings
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight font-display">
               Why Choose Movish RVSF?
             </h2>
             <p className="text-base sm:text-lg text-[#475569]">
-              See how a government-approved scrapping centre protects you compared to local scrap yards.
+              Get up to 3.9X more total value with legal road-tax rebates, registration waivers, and OEM discounts.
             </p>
           </div>
 
+          {/* Highlighted 3.9X Value Comparison Card (Tata Re.Wi.Re style) */}
+          <div className="relative bg-white border border-[#E2E8F0] rounded-3xl shadow-[0_12px_40px_rgba(15,23,42,0.06)] p-4 sm:p-8">
+            <div className="grid grid-cols-3 items-stretch text-sm sm:text-base">
+              {/* Column 1: Labels */}
+              <div className="divide-y divide-[#E2E8F0] flex flex-col justify-end pt-16 sm:pt-20 pr-2 sm:pr-4">
+                <div className="py-4 font-bold text-[#0F172A] text-base sm:text-lg">Benefits</div>
+                <div className="py-4 text-[#334155]">Fair Scrappage Value</div>
+                <div className="py-4 text-[#334155]">Road Tax Rebate</div>
+                <div className="py-4 text-[#334155]">Registration Fee Waiver</div>
+                <div className="py-4 text-[#334155]">Additional OEM Benefits</div>
+                <div className="py-4 font-extrabold text-[#0F172A]">Total Potential Value</div>
+              </div>
+
+              {/* Column 2: Highlighted MOVISH RVSF Card */}
+              <div className="relative -my-6 sm:-my-10 bg-white border-[3px] border-[#1B3B73] rounded-2xl shadow-xl overflow-hidden flex flex-col">
+                <div className="bg-[#1B3B73] text-white text-center py-2.5 px-2 text-xs sm:text-sm font-extrabold tracking-wide">
+                  Up to <span className="text-[#FCA5A5]">3.9X</span> More Value
+                </div>
+                <div className="py-3 px-2 flex items-center justify-center border-b border-[#E2E8F0] bg-[#EFF4FA]/60">
+                  <img
+                    src="/movish-logo.jpg"
+                    alt="Movish Recycling"
+                    className="h-9 sm:h-12 w-auto object-contain"
+                  />
+                </div>
+                <div className="divide-y divide-[#E2E8F0] text-center font-mono font-bold text-[#0F172A] flex-1 flex flex-col justify-between px-2">
+                  <div className="py-4">₹30,000</div>
+                  <div className="py-4 text-[#1B3B73]">₹60,000</div>
+                  <div className="py-4 text-[#1B3B73]">₹600+</div>
+                  <div className="py-4 text-[#1B3B73]">₹45,000</div>
+                  <div className="py-4 text-lg sm:text-2xl font-extrabold text-[#D62828] bg-[#EFF4FA]/70">
+                    ₹1,35,600
+                  </div>
+                </div>
+              </div>
+
+              {/* Column 3: Unorganised Local Yard */}
+              <div className="divide-y divide-[#E2E8F0] flex flex-col justify-end pt-16 sm:pt-20 pl-2 sm:pl-4 text-center">
+                <div className="py-4 font-bold text-[#64748B] text-sm sm:text-lg">Local Yard</div>
+                <div className="py-4 font-mono font-bold text-[#0F172A]">₹35,000</div>
+                <div className="py-4 text-[#94A3B8]">—</div>
+                <div className="py-4 text-[#94A3B8]">—</div>
+                <div className="py-4 text-[#94A3B8]">—</div>
+                <div className="py-4 font-mono font-extrabold text-[#475569]">₹35,000</div>
+              </div>
+            </div>
+            <p className="text-xs text-[#64748B] text-center mt-8 sm:mt-12 italic">
+              Figures shown are indicative estimates for illustration. Final value depends on vehicle weight, condition, and Gujarat government policy.
+            </p>
+          </div>
+
+          {/* 6-Row Legal & Safety Checkmark Comparison */}
           <div className="bg-white border border-[#CBD5E1] rounded-2xl overflow-hidden shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
                   <th scope="col" className="py-3.5 px-3 sm:py-4 sm:px-6 text-sm sm:text-base font-bold text-[#0F172A]">
-                    Key Benefits
+                    Legal & Safety Protection
                   </th>
                   <th
                     scope="col"
@@ -449,21 +518,28 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E2E8F0] text-base">
-              {VEHICLE_PAGES.map((v) => (
-                <tr key={v.slug} className="hover:bg-[#EFF4FA]/50 transition-colors">
+              {VEHICLE_PAGES.map((v, idx) => (
+                <tr key={v.slug} className="hover:bg-[#EFF4FA]/60 transition-colors">
                   <td className="py-4 px-6 font-bold text-[#0F172A]">
-                    <Link to={`${prefix}/${v.slug}/`} className="hover:text-[#1B3B73]">
-                      {lang === 'gu' ? v.nameGu : v.nameEn}
+                    <Link to={`${prefix}/${v.slug}/`} className="inline-flex items-center gap-3 hover:text-[#1B3B73]">
+                      <img
+                        src={whatWeScrap[idx]?.image ?? '/vehicles/car.jpg'}
+                        alt={v.nameEn}
+                        className="w-12 h-8 object-contain shrink-0"
+                      />
+                      <span>{lang === 'gu' ? v.nameGu : v.nameEn}</span>
                     </Link>
                   </td>
-                  <td className="py-4 px-6 font-mono font-bold text-[#1B3B73]">
-                    {v.indicativeRange}
+                  <td className="py-4 px-6">
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#EFF4FA] text-[#1B3B73] font-mono font-extrabold text-sm">
+                      {v.indicativeRange}
+                    </span>
                   </td>
-                  <td className="py-4 px-6 text-[#334155]">{v.roadTaxRebate}</td>
+                  <td className="py-4 px-6 text-[#334155] font-medium">{v.roadTaxRebate}</td>
                   <td className="py-4 px-6 text-right">
                     <a
                       href="#estimate-widget"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-[#1B3B73] bg-[#EFF4FA] rounded-lg hover:bg-[#D62828] hover:text-white transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-white bg-[#1B3B73] rounded-full hover:bg-[#D62828] transition-colors whitespace-nowrap shadow-xs"
                     >
                       Get Estimate
                     </a>
