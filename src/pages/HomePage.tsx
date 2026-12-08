@@ -49,40 +49,46 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
 
   const whatWeScrap = [
     {
-      title: 'Cars & SUVs',
-      desc: 'Old petrol or diesel hatchbacks, sedans, and SUVs.',
+      title: 'Car',
+      desc: 'Hatchback, Sedan, SUV & MPV',
       slug: 'scrap-car',
-      icon: Car,
+      image: '/vehicles/car.jpg',
+      alt: 'Car scrapping in Ahmedabad & Gujarat',
     },
     {
-      title: 'Bikes & Scooters',
-      desc: 'Two-wheelers, mopeds, and commuter motorcycles.',
+      title: 'Two-Wheeler',
+      desc: 'Motorcycles, Scooters, Mopeds',
       slug: 'scrap-bike-scooter',
-      icon: Bike,
+      image: '/vehicles/two-wheeler.jpg',
+      alt: 'Two-wheeler and scooter scrapping',
     },
     {
-      title: 'Auto Rickshaws',
-      desc: 'Passenger CNG autos and 3-wheeler cargo vehicles.',
+      title: 'Three-Wheeler',
+      desc: 'Auto-rickshaws, E-rickshaws',
       slug: 'scrap-auto-rickshaw',
-      icon: ShieldCheck,
+      image: '/vehicles/three-wheeler.jpg',
+      alt: 'Three-wheeler auto rickshaw scrapping',
     },
     {
-      title: 'Trucks & LCVs',
-      desc: 'Light commercial vehicles, tempos, and heavy trucks.',
-      slug: 'scrap-truck',
-      icon: Truck,
-    },
-    {
-      title: 'Buses & School Buses',
-      desc: 'School buses, staff coaches, and passenger buses.',
+      title: 'Bus',
+      desc: 'Private, School, Staff and Tourist buses',
       slug: 'scrap-bus',
-      icon: Bus,
+      image: '/vehicles/bus.jpg',
+      alt: 'Bus and school bus scrapping',
     },
     {
-      title: 'Electric Vehicles (EV)',
-      desc: 'E-cars, e-scooters, and e-autos with safe battery recycling.',
+      title: 'Truck',
+      desc: 'Light, Medium & Heavy commercial vehicles',
+      slug: 'scrap-truck',
+      image: '/vehicles/truck.jpg',
+      alt: 'Commercial truck and LCV scrapping',
+    },
+    {
+      title: 'Electric Vehicle',
+      desc: 'Cars, Scooters, Commercial EVs',
       slug: 'scrap-electric-vehicle',
-      icon: Zap,
+      image: '/vehicles/electric-vehicle.jpg',
+      alt: 'Electric vehicle scrapping and battery recycling',
     },
   ];
 
@@ -306,30 +312,28 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {whatWeScrap.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.slug}
-                to={`${prefix}/${item.slug}/`}
-                className="group bg-white border border-[#E2E8F0] border-t-4 border-t-[#1B3B73] rounded-2xl p-6 hover:-translate-y-0.5 hover:shadow-lg hover:border-t-[#D62828] transition-all flex items-start gap-4"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[#EFF4FA] text-[#1B3B73] group-hover:bg-[#1B3B73] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-extrabold text-[#0F172A] group-hover:text-[#1B3B73] font-display">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#475569] mt-1 leading-relaxed">{item.desc}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#D62828]">
-                    View details <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          {whatWeScrap.map((item) => (
+            <Link
+              key={item.slug}
+              to={`${prefix}/${item.slug}/`}
+              className="group bg-white border border-[#E2E8F0] rounded-2xl p-5 hover:-translate-y-1 hover:shadow-lg hover:border-[#1B3B73] transition-all flex flex-col items-center text-center"
+            >
+              <div className="h-24 w-full flex items-center justify-center mb-3">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  className="max-h-20 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                />
+              </div>
+              <h3 className="text-lg font-extrabold text-[#0F172A] group-hover:text-[#1B3B73] font-display">
+                {item.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#475569] mt-1.5 leading-snug">
+                {item.desc}
+              </p>
+            </Link>
+          ))}
         </div>
       </section>
 
