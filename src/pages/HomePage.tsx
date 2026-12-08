@@ -698,7 +698,7 @@ export function HomePage({ lang = 'en' }: { lang?: Lang }) {
                   Ahmedabad RVSF Plant
                 </h3>
                 <p className="text-base text-[#334155] mt-1">
-                  Sanand–Sarkhej Highway Corridor, Ahmedabad
+                  54/P2, Bakrol Circle SP Ring Road, Daskroi, Ahmedabad
                 </p>
               </div>
 

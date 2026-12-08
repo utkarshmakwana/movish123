@@ -120,7 +120,7 @@ export function AboutAndAuthorisationPage({ lang = 'en', mode = 'authorisation' 
               {SITE_CONFIG.leadership.ownerBio}
             </p>
             <p className="text-sm text-[#64748B] pt-2 border-t border-[#E2E8F0]">
-              Our trained plant technicians, flatbed drivers, and RTO documentation specialists operate from our Sanand–Sarkhej facility in Ahmedabad.
+              Our trained plant technicians, flatbed drivers, and RTO documentation specialists operate from our Bakrol Circle, SP Ring Road facility in Ahmedabad.
             </p>
           </div>
         </div>

@@ -6,7 +6,7 @@ export const FACILITY_MEDIA = {
   heroFacility: {
     src: '/src/assets/images/hero_rvsf_facility_1795845996683.jpg',
     alt: 'Movish Recycling LLP Ahmedabad RVSF inspection bay and electronic weighbridge platform',
-    caption: 'Electronic weighbridge & intake bay · Sanand–Sarkhej RVSF, Ahmedabad',
+    caption: 'Electronic weighbridge & intake bay · Bakrol Circle, SP Ring Road RVSF, Ahmedabad',
   },
   flatbedPickup: {
     src: '/src/assets/images/flatbed_pickup_gujarat_1795845999348.jpg',
