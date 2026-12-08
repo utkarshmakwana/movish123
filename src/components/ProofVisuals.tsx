@@ -8,53 +8,53 @@ import { FACILITY_MEDIA } from '../data/media';
  */
 export function SampleCoDDocument() {
   return (
-    <div className="bg-[#FAF9F5] border border-[#C8C5BA] p-6 sm:p-7 relative">
-      <div className="flex items-start justify-between gap-4 pb-4 border-b-2 border-[#151614]">
+    <div className="bg-[#F8FAFC] border border-[#CBD5E1] p-6 sm:p-7 relative">
+      <div className="flex items-start justify-between gap-4 pb-4 border-b-2 border-[#0F172A]">
         <div>
-          <p className="text-[11px] font-mono tracking-wider text-[#52524B]">
+          <p className="text-[11px] font-mono tracking-wider text-[#475569]">
             MINISTRY OF ROAD TRANSPORT & HIGHWAYS · VAHAN RVSF PORTAL
           </p>
-          <h3 className="text-lg font-extrabold text-[#151614] mt-1 font-display">
+          <h3 className="text-lg font-extrabold text-[#0F172A] mt-1 font-display">
             Certificate of Deposit (Form 2)
           </h3>
         </div>
-        <span className="text-[11px] font-mono font-semibold text-[#A85412] border border-[#A85412]/50 px-2 py-0.5 shrink-0">
+        <span className="text-[11px] font-mono font-semibold text-[#D62828] border border-[#D62828]/50 px-2 py-0.5 shrink-0">
           REDACTED SPECIMEN
         </span>
       </div>
 
-      <dl className="mt-4 divide-y divide-[#E2DFD5] text-xs">
+      <dl className="mt-4 divide-y divide-[#E2E8F0] text-xs">
         <div className="py-2.5 flex justify-between gap-4">
-          <dt className="text-[#52524B]">CoD Reference Number</dt>
-          <dd className="font-mono font-semibold text-[#151614]">
+          <dt className="text-[#475569]">CoD Reference Number</dt>
+          <dd className="font-mono font-semibold text-[#0F172A]">
             GJ-COD-2026-<span className="blur-[3.5px] select-none">8849201</span>
           </dd>
         </div>
         <div className="py-2.5 flex justify-between gap-4">
-          <dt className="text-[#52524B]">Authorised RVSF Code</dt>
+          <dt className="text-[#475569]">Authorised RVSF Code</dt>
           <dd className="font-mono font-semibold text-[#1B3B73]">
             {SITE_CONFIG.authorisation.rvsfRegNo}
           </dd>
         </div>
         <div className="py-2.5 flex justify-between gap-4">
-          <dt className="text-[#52524B]">Registered Owner & Reg. No.</dt>
-          <dd className="font-mono font-semibold text-[#151614]">
+          <dt className="text-[#475569]">Registered Owner & Reg. No.</dt>
+          <dd className="font-mono font-semibold text-[#0F172A]">
             <span className="blur-[3.5px] select-none">R. M. PATEL · GJ-01-KL-4920</span>
           </dd>
         </div>
         <div className="py-2.5 flex justify-between gap-4">
-          <dt className="text-[#52524B]">Archived Chassis Number</dt>
-          <dd className="font-mono font-semibold text-[#151614]">
+          <dt className="text-[#475569]">Archived Chassis Number</dt>
+          <dd className="font-mono font-semibold text-[#0F172A]">
             MA3EHKD1S00<span className="blur-[3.5px] select-none">748291</span>
           </dd>
         </div>
         <div className="py-2.5 flex justify-between gap-4">
-          <dt className="text-[#52524B]">Validity & Tradability</dt>
-          <dd className="font-medium text-[#151614]">2 Years · Tradable on Vahan DigiELV</dd>
+          <dt className="text-[#475569]">Validity & Tradability</dt>
+          <dd className="font-medium text-[#0F172A]">2 Years · Tradable on Vahan DigiELV</dd>
         </div>
       </dl>
 
-      <div className="mt-5 pt-4 border-t border-[#DAD8CF] flex items-center justify-between gap-4 text-xs text-[#52524B]">
+      <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-4 text-xs text-[#475569]">
         <p className="leading-relaxed">
           Customer identifiers redacted for privacy. Original PDF & Vahan SMS issued within 24–48 hours of vehicle handover.
         </p>
@@ -63,7 +63,7 @@ export function SampleCoDDocument() {
           height="54"
           viewBox="0 0 52 52"
           aria-label="Sample Vahan QR verification matrix"
-          className="shrink-0 text-[#151614] border border-[#C8C5BA] bg-white p-1"
+          className="shrink-0 text-[#0F172A] border border-[#CBD5E1] bg-white p-1"
         >
           <rect x="4" y="4" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" />
           <rect x="8" y="8" width="6" height="6" fill="currentColor" />
@@ -108,14 +108,14 @@ export function GujaratCoverageMap({ activeCitySlug, lang = 'en' }: { activeCity
 
       <svg
         viewBox="0 0 320 330"
-        className="w-full h-auto max-h-[340px] bg-[#F4F3EE]"
+        className="w-full h-auto max-h-[340px] bg-[#F8FAFC]"
         role="img"
         aria-label="Map of Gujarat cities served by Movish Recycling LLP Ahmedabad RVSF"
       >
         <path
           d="M42 125 L82 95 L138 96 L172 62 L222 58 L266 95 L278 158 L262 214 L256 308 L230 306 L220 245 L198 205 L182 238 L128 258 L78 228 L52 184 L88 164 L44 150 Z"
           fill="#FFFFFF"
-          stroke="#C8C5BA"
+          stroke="#CBD5E1"
           strokeWidth="1.5"
         />
 
@@ -128,7 +128,7 @@ export function GujaratCoverageMap({ activeCitySlug, lang = 'en' }: { activeCity
               y1={158}
               x2={c.mapCoords.x}
               y2={c.mapCoords.y}
-              stroke="#DAD8CF"
+              stroke="#E2E8F0"
               strokeWidth={c.tier <= 2 ? 1.4 : 0.9}
               strokeDasharray={c.tier === 3 ? '3 3' : undefined}
             />
@@ -137,7 +137,7 @@ export function GujaratCoverageMap({ activeCitySlug, lang = 'en' }: { activeCity
         {mapCities.map((city) => {
           const isHub = city.slug === 'ahmedabad';
           const isActive = city.slug === activeCitySlug;
-          const fill = isHub || city.tier === 1 ? '#1B3B73' : city.tier === 2 ? '#151614' : '#737269';
+          const fill = isHub || city.tier === 1 ? '#1B3B73' : city.tier === 2 ? '#0F172A' : '#737269';
           return (
             <g
               key={city.slug}
@@ -157,7 +157,7 @@ export function GujaratCoverageMap({ activeCitySlug, lang = 'en' }: { activeCity
                 cx={city.mapCoords.x}
                 cy={city.mapCoords.y}
                 r={isHub ? 5.5 : city.tier === 2 ? 4.5 : 3.5}
-                fill={isActive ? '#A85412' : fill}
+                fill={isActive ? '#D62828' : fill}
                 stroke="#FFFFFF"
                 strokeWidth="1.5"
               />
@@ -167,7 +167,7 @@ export function GujaratCoverageMap({ activeCitySlug, lang = 'en' }: { activeCity
                   y={city.mapCoords.y + 3}
                   fontSize={isHub ? '10' : '8.5'}
                   fontWeight={isHub || isActive ? '700' : '500'}
-                  fill="#151614"
+                  fill="#0F172A"
                   fontFamily="DM Sans, sans-serif"
                 >
                   {city.nameEn}
@@ -193,7 +193,7 @@ export function RvsfFacilitySchematic() {
   ];
 
   return (
-    <div className="bg-[#151614] text-white border border-[#2A2B27] grid grid-cols-1 lg:grid-cols-12">
+    <div className="bg-[#0F172A] text-white border border-[#1E293B] grid grid-cols-1 lg:grid-cols-12">
       <figure className="lg:col-span-5 relative min-h-[260px] bg-[#222320]">
         <img
           src={FACILITY_MEDIA.depollutionBay.src}

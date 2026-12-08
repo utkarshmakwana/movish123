@@ -205,7 +205,7 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
               ? 'વાહન સ્ક્રેપિંગ લાઇવ સ્ટેટસ ટ્રેકર'
               : 'Live 4-stage vehicle scrapping status tracker'}
           </h1>
-          <p className="text-base text-slate-600 mt-2">
+          <p className="text-base text-[#475569] mt-2">
             Track pickup, bank payment, Certificate of Deposit (CoD), and RTO RC deregistration. Every milestone is also sent automatically by SMS and WhatsApp.
           </p>
         </div>
@@ -213,9 +213,9 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
         {/* Search Box */}
         <form
           onSubmit={handleLookup}
-          className="bg-white border border-slate-200 rounded-xl p-5 space-y-3"
+          className="bg-white border border-[#E2E8F0] rounded-2xl p-5 space-y-3"
         >
-          <label htmlFor="track-id" className="block text-xs font-semibold text-slate-700">
+          <label htmlFor="track-id" className="block text-xs font-semibold text-[#334155]">
             Enter your Movish Quote / Pickup ID or Vehicle Registration Number
           </label>
           <div className="flex flex-col sm:flex-row gap-2.5">
@@ -225,17 +225,17 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="e.g. MV-AMD-4821 or GJ-01-KL-4821"
-              className="flex-1 px-4 py-2.5 text-sm font-mono uppercase border border-slate-300 rounded-lg focus:outline-none focus:border-[#1B3B73]"
+              className="flex-1 px-4 py-2.5 text-sm font-mono uppercase border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1B3B73]"
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54] whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-full hover:bg-[#132B54] whitespace-nowrap shrink-0"
             >
               <Search className="w-4 h-4" />
               Track Status
             </button>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
             <span>Try sample records:</span>
             {Object.keys(SAMPLE_ORDERS).map((id) => (
               <button
@@ -255,9 +255,9 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
         </form>
 
         {notFound && (
-          <div className="bg-white border border-slate-200 rounded-xl p-6 text-sm text-slate-700 space-y-3">
-            <p className="font-semibold text-slate-900">No record found for “{query}”.</p>
-            <p className="text-slate-600">
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 text-sm text-[#334155] space-y-3">
+            <p className="font-semibold text-[#0F172A]">No record found for “{query}”.</p>
+            <p className="text-[#475569]">
               If your vehicle was picked up recently, message our desk on WhatsApp with your registration number for an instant status link.
             </p>
             <a
@@ -273,18 +273,18 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
         )}
 
         {activeOrder && (
-          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
-            <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200">
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
               <div>
                 <p className="text-xs font-mono text-[#1B3B73] font-semibold">
                   ID: {activeOrder.id} · {activeOrder.regNo}
                 </p>
-                <h2 className="text-xl font-bold text-slate-900 mt-1">{activeOrder.vehicle}</h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h2 className="text-xl font-bold text-[#0F172A] mt-1">{activeOrder.vehicle}</h2>
+                <p className="text-xs text-[#64748B] mt-0.5">
                   {activeOrder.city} · {activeOrder.rtoCode}
                 </p>
               </div>
-              <div className="text-right text-xs font-mono text-slate-600">
+              <div className="text-right text-xs font-mono text-[#475569]">
                 Stage {activeOrder.currentStage} of 4
               </div>
             </div>
@@ -301,7 +301,7 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
                         ? 'border-[#1B3B73]/30 bg-[#EFF4FA]/40'
                         : isProgress
                         ? 'border-amber-300 bg-amber-50/40'
-                        : 'border-slate-200 bg-slate-50/50'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC]/50'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -309,21 +309,21 @@ export function TrackStatusPage({ lang = 'en' }: { lang?: Lang }) {
                         {isDone ? (
                           <CheckCircle2 className="w-4 h-4 text-[#1B3B73] shrink-0" />
                         ) : (
-                          <Clock className="w-4 h-4 text-slate-500 shrink-0" />
+                          <Clock className="w-4 h-4 text-[#64748B] shrink-0" />
                         )}
-                        <h3 className="text-sm font-bold text-slate-900">{st.title}</h3>
+                        <h3 className="text-sm font-bold text-[#0F172A]">{st.title}</h3>
                       </div>
-                      <span className="text-xs font-mono text-slate-600">
+                      <span className="text-xs font-mono text-[#475569]">
                         {isDone ? 'Completed' : isProgress ? 'In Progress' : 'Scheduled'} · {st.timestamp}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 mt-1.5 pl-6 leading-relaxed">{st.detail}</p>
+                    <p className="text-xs text-[#475569] mt-1.5 pl-6 leading-relaxed">{st.detail}</p>
                   </div>
                 );
               })}
             </div>
 
-            <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+            <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569]">
               <span>Need a duplicate copy of your CoD or CVS?</span>
               <Link to={`${prefix}/contact/`} className="font-semibold text-[#1B3B73] hover:underline">
                 Contact Ahmedabad RVSF Desk →

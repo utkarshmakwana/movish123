@@ -20,42 +20,42 @@ export function GetScrapValuePage({ lang = 'en' }: { lang?: Lang }) {
         ]}
       />
 
-      <section className="max-w-[740px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="mb-6">
-          <p className="text-xs font-mono text-[#1B3B73] font-semibold">
-            MOVISH RECYCLING LLP · AHMEDABAD RVSF · {SITE_CONFIG.authorisation.rvsfRegNo}
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#151614] tracking-[-0.025em] mt-1.5">
+      <section className="max-w-[780px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div className="mb-8 text-center sm:text-left">
+          <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#D62828]">
+            Movish Recycling LLP · Ahmedabad RVSF
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight font-display mt-1.5">
             {lang === 'gu'
               ? 'તમારા વાહનનું તાત્કાલિક સ્ક્રેપ મૂલ્ય ગણો'
-              : 'Calculate your instant vehicle scrap value in Gujarat'}
+              : 'Get Your Instant Vehicle Scrap Quote'}
           </h1>
-          <p className="text-sm text-[#52524B] mt-1.5">
+          <p className="text-base text-[#475569] mt-2">
             {lang === 'gu'
-              ? '4 સરળ પગલાં · 3-લાઇન ભાવ વિગત · ગુજરાત રોડ-ટેક્સ રિબેટ અને CoD અંદાજ.'
-              : '4 quick steps · Transparent 3-line price breakdown · Indicative Gujarat road-tax rebate & CoD benefits.'}
+              ? '4 સરળ વિગતો · સીધો WhatsApp ક્વોટ · મફત ડોરસ્ટેપ પિકઅપ.'
+              : '4 quick fields · Instant WhatsApp quote · Free doorstep pickup & legal RC cancellation.'}
           </p>
         </div>
 
         <EstimateFormWidget lang={lang} compactHeader />
 
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#DAD8CF] border border-[#DAD8CF] text-xs text-[#52524B]">
-          <div className="bg-white p-4">
-            <p className="font-bold text-[#151614]">10-Minute Desk Response</p>
-            <p className="mt-0.5">Our Gujarat scrapping desk calls or messages within 10 minutes.</p>
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-[#475569]">
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5">
+            <p className="font-bold text-[#0F172A] font-display">10-Minute Desk Response</p>
+            <p className="mt-1">Our Gujarat scrapping desk calls or messages within 10 minutes.</p>
           </div>
-          <div className="bg-white p-4">
-            <p className="font-bold text-[#151614]">Verified Bank Payout</p>
-            <p className="mt-0.5">NEFT/IMPS/UPI within 30 minutes of inspection & RC check.</p>
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5">
+            <p className="font-bold text-[#0F172A] font-display">Instant Bank Payout</p>
+            <p className="mt-1">NEFT/IMPS/UPI within 30 minutes of inspection & RC check.</p>
           </div>
-          <div className="bg-white p-4">
-            <p className="font-bold text-[#151614]">Vahan RC Cancellation</p>
-            <p className="mt-0.5">Official CoD & CVS filed digitally with Gujarat RTO.</p>
+          <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5">
+            <p className="font-bold text-[#0F172A] font-display">Vahan RC Cancellation</p>
+            <p className="mt-1">Official CoD & CVS filed digitally with Gujarat RTO.</p>
           </div>
         </div>
 
-        <p className="text-center text-xs text-[#52524B] mt-6">
-          <Link to={`${prefix}/`} className="underline hover:text-[#151614]">
+        <p className="text-center text-sm text-[#475569] mt-8">
+          <Link to={`${prefix}/`} className="font-semibold text-[#1B3B73] hover:underline">
             ← Return to Movish Recycling LLP Homepage
           </Link>
         </p>

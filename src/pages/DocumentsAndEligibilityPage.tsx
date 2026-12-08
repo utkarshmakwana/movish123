@@ -115,18 +115,18 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
               ? 'વાહન સ્ક્રેપિંગ માટે જરૂરી દસ્તાવેજો અને પાત્રતા ચેકર'
               : 'Documents required & vehicle scrapping eligibility checker'}
           </h1>
-          <p className="text-base text-slate-600 mt-2 max-w-3xl">
+          <p className="text-base text-[#475569] mt-2 max-w-3xl">
             Unlike scrap yards that turn away complicated paperwork, our compliance team resolves lost RCs, legacy bank hypothecation, accident damage, and company/heir transfers before pickup.
           </p>
         </div>
 
         {/* Interactive Eligibility Checker */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <h2 className="text-lg font-bold text-slate-900">
+          <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
+            <h2 className="text-lg font-bold text-[#0F172A]">
               01. Tick any situation that applies to your vehicle
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#64748B]">
               Leave all unchecked if you have the original RC with no active loan.
             </p>
 
@@ -139,7 +139,7 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                     className={`flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition-colors ${
                       checked
                         ? 'border-[#1B3B73] bg-[#EFF4FA]/70'
-                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                        : 'border-[#E2E8F0] hover:border-[#CBD5E1] bg-white'
                     }`}
                   >
                     <input
@@ -149,8 +149,8 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                       className="mt-1 h-4 w-4 accent-[#1B3B73]"
                     />
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">{item.title}</p>
-                      <p className="text-xs text-slate-600 mt-0.5">{item.desc}</p>
+                      <p className="text-sm font-semibold text-[#0F172A]">{item.title}</p>
+                      <p className="text-xs text-[#475569] mt-0.5">{item.desc}</p>
                     </div>
                   </label>
                 );
@@ -159,7 +159,7 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
           </div>
 
           {/* Dynamic Eligibility Result Panel */}
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+          <div className="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-5">
             <div className="flex items-start gap-2.5">
               {activeItems.length === 0 ? (
                 <CheckCircle2 className="w-5 h-5 text-[#1B3B73] shrink-0 mt-0.5" />
@@ -167,12 +167,12 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                 <AlertTriangle className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
               )}
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-[#0F172A]">
                   {activeItems.length === 0
                     ? 'Standard Fast-Track Eligible'
                     : `Eligible with ${activeItems.length} additional clearance step${activeItems.length > 1 ? 's' : ''}`}
                 </h2>
-                <p className="text-xs text-slate-600 mt-1">
+                <p className="text-xs text-[#475569] mt-1">
                   {activeItems.length === 0
                     ? 'Your vehicle qualifies for same-day Ahmedabad pickup and direct Vahan CoD issuance.'
                     : 'Your vehicle can still be legally scrapped at Movish Recycling LLP. Keep these case-specific documents ready:'}
@@ -181,9 +181,9 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
             </div>
 
             {/* Always-Required Base Docs */}
-            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2 text-xs">
-              <p className="font-bold text-slate-900">Core Documents (All Vehicles)</p>
-              <ul className="list-disc pl-4 space-y-1 text-slate-700">
+            <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 text-xs">
+              <p className="font-bold text-[#0F172A]">Core Documents (All Vehicles)</p>
+              <ul className="list-disc pl-4 space-y-1 text-[#334155]">
                 <li>Owner PAN Card & Aadhaar Card</li>
                 <li>Cancelled cheque or bank passbook (matching registered owner)</li>
                 {!selectedCases.includes('lostRc') && <li>Original Registration Certificate (RC)</li>}
@@ -198,9 +198,9 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                     key={item.key}
                     className="p-3.5 rounded-lg border border-amber-200 bg-amber-50/50 text-xs space-y-1.5"
                   >
-                    <p className="font-bold text-slate-900">{item.title}</p>
-                    <p className="text-slate-700 leading-relaxed">{item.guidance}</p>
-                    <ul className="list-disc pl-4 text-slate-800 font-medium space-y-0.5">
+                    <p className="font-bold text-[#0F172A]">{item.title}</p>
+                    <p className="text-[#334155] leading-relaxed">{item.guidance}</p>
+                    <ul className="list-disc pl-4 text-[#1E293B] font-medium space-y-0.5">
                       {item.extraDocs.map((d) => (
                         <li key={d}>{d}</li>
                       ))}
@@ -211,10 +211,10 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
             )}
 
             {/* Turn edge case into immediate lead */}
-            <div className="pt-3 border-t border-slate-200 space-y-3">
+            <div className="pt-3 border-t border-[#E2E8F0] space-y-3">
               {!callbackSubmitted ? (
                 <form onSubmit={handleCallbackSubmit} className="space-y-2">
-                  <label htmlFor="elig-phone" className="block text-xs font-semibold text-slate-800">
+                  <label htmlFor="elig-phone" className="block text-xs font-semibold text-[#1E293B]">
                     Want our RTO desk to check your Vahan status & send affidavit templates?
                   </label>
                   <div className="flex gap-2">
@@ -227,11 +227,11 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                       value={phoneInput}
                       onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, '').slice(0, 10))}
                       placeholder="10-digit mobile"
-                      className="flex-1 px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:border-[#1B3B73]"
+                      className="flex-1 px-3 py-2 text-sm font-mono border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1B3B73]"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54] whitespace-nowrap shrink-0"
+                      className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-full hover:bg-[#132B54] whitespace-nowrap shrink-0"
                     >
                       Request Call
                     </button>
@@ -256,7 +256,7 @@ export function DocumentsAndEligibilityPage({ lang = 'en' }: { lang?: Lang }) {
                 </a>
                 <a
                   href={`tel:${SITE_CONFIG.phoneRaw}`}
-                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-slate-900 bg-slate-100 rounded-lg"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-[#0F172A] bg-slate-100 rounded-lg"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   Call RTO Desk

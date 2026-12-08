@@ -73,20 +73,20 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mt-1.5">
             Scrap, sell, or repair your old vehicle in Gujarat?
           </h1>
-          <p className="text-base text-slate-600 mt-2 max-w-3xl">
+          <p className="text-base text-[#475569] mt-2 max-w-3xl">
             Before spending on 15-year Gujarat RTO fitness renewal, clutch/AC overhauls, or accepting a risky delivery-note resale offer, compare the real 12-month numbers below.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Interactive Sliders */}
-          <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-            <h2 className="text-lg font-bold text-slate-900">Enter your vehicle’s numbers</h2>
+          <div className="lg:col-span-6 bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-5">
+            <h2 className="text-lg font-bold text-[#0F172A]">Enter your vehicle’s numbers</h2>
 
             <div>
-              <div className="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+              <div className="flex justify-between text-xs font-medium text-[#334155] mb-1.5">
                 <span>Vehicle Age (Years)</span>
-                <span className="font-mono font-bold text-slate-900">{vehicleAge} years</span>
+                <span className="font-mono font-bold text-[#0F172A]">{vehicleAge} years</span>
               </div>
               <input
                 type="range"
@@ -99,9 +99,9 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+              <div className="flex justify-between text-xs font-medium text-[#334155] mb-1.5">
                 <span>Estimated Next-12-Month Repair Cost</span>
-                <span className="font-mono font-bold text-slate-900">{formatInr(annualRepairCost)}</span>
+                <span className="font-mono font-bold text-[#0F172A]">{formatInr(annualRepairCost)}</span>
               </div>
               <input
                 type="range"
@@ -115,9 +115,9 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+              <div className="flex justify-between text-xs font-medium text-[#334155] mb-1.5">
                 <span>Best Used-Market Offer Received</span>
-                <span className="font-mono font-bold text-slate-900">{formatInr(usedMarketOffer)}</span>
+                <span className="font-mono font-bold text-[#0F172A]">{formatInr(usedMarketOffer)}</span>
               </div>
               <input
                 type="range"
@@ -130,7 +130,7 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
               />
             </div>
 
-            <label className="flex items-center gap-2.5 text-sm font-medium text-slate-800 cursor-pointer pt-1">
+            <label className="flex items-center gap-2.5 text-sm font-medium text-[#1E293B] cursor-pointer pt-1">
               <input
                 type="checkbox"
                 checked={buyingNewCar}
@@ -142,9 +142,9 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
 
             {buyingNewCar && (
               <div>
-                <div className="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+                <div className="flex justify-between text-xs font-medium text-[#334155] mb-1.5">
                   <span>Expected New Vehicle Ex-Showroom Price</span>
-                  <span className="font-mono font-bold text-slate-900">{formatInr(newCarBudget)}</span>
+                  <span className="font-mono font-bold text-[#0F172A]">{formatInr(newCarBudget)}</span>
                 </div>
                 <input
                   type="range"
@@ -173,23 +173,23 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
               <p className="text-sm text-slate-300 leading-relaxed">{summaryText}</p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-5">
-              <h3 className="text-sm font-bold text-slate-900 mb-3">Side-by-side financial snapshot</h3>
+            <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5">
+              <h3 className="text-sm font-bold text-[#0F172A] mb-3">Side-by-side financial snapshot</h3>
               <dl className="divide-y divide-slate-100 text-sm">
                 <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-slate-600">Option A: Keep & Repair (1-yr out-of-pocket)</dt>
+                  <dt className="text-[#475569]">Option A: Keep & Repair (1-yr out-of-pocket)</dt>
                   <dd className="font-mono font-semibold text-red-700 tabular-nums">
                     -{formatInr(oneYearKeepCost)}
                   </dd>
                 </div>
                 <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-slate-600">Option B: Used Market Offer (check RC transfer)</dt>
-                  <dd className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <dt className="text-[#475569]">Option B: Used Market Offer (check RC transfer)</dt>
+                  <dd className="font-mono font-semibold text-[#0F172A] tabular-nums">
                     {formatInr(usedMarketOffer)}
                   </dd>
                 </div>
                 <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-slate-600">
+                  <dt className="text-[#475569]">
                     Option C: Movish RVSF Scrap + CoD Benefits (Indicative)
                   </dt>
                   <dd className="font-mono font-bold text-[#1B3B73] tabular-nums">
@@ -197,11 +197,11 @@ export function ScrapSellRepairPage({ lang = 'en' }: { lang?: Lang }) {
                   </dd>
                 </div>
               </dl>
-              <div className="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs text-slate-500">Want an exact model-wise breakdown?</span>
+              <div className="mt-4 pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs text-[#64748B]">Want an exact model-wise breakdown?</span>
                 <Link
                   to={`${prefix}/get-scrap-value/`}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54]"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-full hover:bg-[#132B54]"
                 >
                   Get Model-Specific Estimate →
                 </Link>

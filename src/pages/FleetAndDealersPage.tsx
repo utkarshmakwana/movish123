@@ -100,14 +100,14 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
             <p className="text-xs font-mono text-[#1B3B73] font-semibold">
               B2B FLEET & DEALERSHIP DESK · GUJARAT
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#151614] tracking-[-0.025em] mt-1.5">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-[-0.025em] mt-1.5">
               Bulk fleet scrapping & showroom referral partner programme
             </h1>
-            <p className="text-base text-[#52524B] mt-2">
+            <p className="text-base text-[#475569] mt-2">
               Built for Gujarat transport fleets, school bus trusts, GIDC plants, and authorised dealerships needing weighbridge accuracy, GST audit trails, and rapid Vahan CoD turnaround.
             </p>
           </div>
-          <figure className="lg:col-span-5 border border-[#DAD8CF] bg-white">
+          <figure className="lg:col-span-5 border border-[#E2E8F0] bg-white">
             <img
               src={FACILITY_MEDIA.commercialYard.src}
               alt={FACILITY_MEDIA.commercialYard.alt}
@@ -117,24 +117,26 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
           </figure>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#DAD8CF] border border-[#DAD8CF]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {segments.map((s) => (
-            <div key={s.title} className="bg-white p-5">
-              <span className="text-xs font-mono font-semibold text-[#1B3B73]">{s.num}</span>
-              <h2 className="text-base font-bold text-[#151614] mt-1.5 font-display">{s.title}</h2>
-              <p className="text-sm text-[#52524B] mt-2 leading-relaxed">{s.desc}</p>
+            <div key={s.title} className="bg-white border border-[#E2E8F0] border-t-4 border-t-[#1B3B73] rounded-2xl p-6 shadow-xs">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EFF4FA] text-xs font-mono font-bold text-[#D62828]">{s.num}</span>
+              <h2 className="text-lg font-extrabold text-[#0F172A] mt-3 font-display">{s.title}</h2>
+              <p className="text-sm sm:text-base text-[#475569] mt-2 leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 bg-white border border-[#DAD8CF] p-6 sm:p-7 space-y-5">
-            <div className="flex items-center gap-1 p-1 bg-[#ECEAE2] w-fit">
+          <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setActiveTab('fleet')}
-                className={`px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-                  activeTab === 'fleet' ? 'bg-white text-[#151614]' : 'text-[#52524B] hover:text-[#151614]'
+                className={`px-5 py-2.5 text-sm font-bold rounded-full transition-colors whitespace-nowrap ${
+                  activeTab === 'fleet'
+                    ? 'bg-[#1B3B73] text-white shadow-xs'
+                    : 'bg-[#EFF4FA] text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 Bulk Fleet Pricing Enquiry
@@ -142,8 +144,10 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
               <button
                 type="button"
                 onClick={() => setActiveTab('dealer')}
-                className={`px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-                  activeTab === 'dealer' ? 'bg-white text-[#151614]' : 'text-[#52524B] hover:text-[#151614]'
+                className={`px-5 py-2.5 text-sm font-bold rounded-full transition-colors whitespace-nowrap ${
+                  activeTab === 'dealer'
+                    ? 'bg-[#1B3B73] text-white shadow-xs'
+                    : 'bg-[#EFF4FA] text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 Car Dealer Partner Form
@@ -157,7 +161,7 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                     <CheckCircle2 className="w-5 h-5" />
                     Bulk fleet enquiry logged
                   </div>
-                  <p className="text-sm text-[#151614]">
+                  <p className="text-sm text-[#0F172A]">
                     Our Ahmedabad Fleet Manager will contact <strong>{contactName}</strong> at{' '}
                     <span className="font-mono">{contactPhone}</span> within 2 business hours with tonnage rates and inspection scheduling.
                   </p>
@@ -166,7 +170,7 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                 <form onSubmit={handleFleetSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#151614] mb-1">
+                      <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                         Company / Trust / Fleet Name *
                       </label>
                       <input
@@ -175,17 +179,17 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
                         placeholder="e.g. Shreeji Roadlines / Sunrise School Trust"
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBC8BE] rounded-[2px]"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBD5E1] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#151614] mb-1">
+                      <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                         Organisation Type
                       </label>
                       <select
                         value={segment}
                         onChange={(e) => setSegment(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBC8BE] rounded-[2px] bg-white"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBD5E1] rounded-xl bg-white"
                       >
                         <option>Transporter / Logistics Fleet</option>
                         <option>School / College Bus Trust</option>
@@ -197,13 +201,13 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#151614] mb-1">
+                      <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                         Number of Vehicles
                       </label>
                       <select
                         value={vehicleCount}
                         onChange={(e) => setVehicleCount(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBC8BE] rounded-[2px] bg-white"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBD5E1] rounded-xl bg-white"
                       >
                         <option>2–5 vehicles</option>
                         <option>6–15 vehicles</option>
@@ -212,7 +216,7 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#151614] mb-1">
+                      <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                         Primary Gujarat Location *
                       </label>
                       <input
@@ -220,14 +224,14 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                         required
                         value={fleetCity}
                         onChange={(e) => setFleetCity(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBC8BE] rounded-[2px]"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBD5E1] rounded-xl"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#151614] mb-1">
+                      <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                         Contact Person *
                       </label>
                       <input
@@ -235,11 +239,11 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                         required
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBC8BE] rounded-[2px]"
+                        className="w-full px-3.5 py-2.5 text-sm border border-[#CBD5E1] rounded-xl"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#151614] mb-1">
+                      <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                         Mobile Number *
                       </label>
                       <input
@@ -249,14 +253,14 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                         value={contactPhone}
                         onChange={(e) => setContactPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                         placeholder="10-digit mobile"
-                        className="w-full px-3.5 py-2.5 text-sm font-mono border border-[#CBC8BE] rounded-[2px]"
+                        className="w-full px-3.5 py-2.5 text-sm font-mono border border-[#CBD5E1] rounded-xl"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-[2px] hover:bg-[#0E442A]"
+                    className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-full hover:bg-[#0E442A]"
                   >
                     Request Bulk Tonnage Proposal
                   </button>
@@ -268,7 +272,7 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                   <CheckCircle2 className="w-5 h-5" />
                   Dealer partnership request received
                 </div>
-                <p className="text-sm text-[#151614]">
+                <p className="text-sm text-[#0F172A]">
                   Our Dealer Partnerships lead will reach out to <strong>{dealerName}</strong> on{' '}
                   <span className="font-mono">{dealerPhone}</span> with our showroom CoD SLA.
                 </p>
@@ -277,7 +281,7 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
               <form onSubmit={handleDealerSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-semibold text-[#151614] mb-1">
+                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                       Dealership / Showroom Name *
                     </label>
                     <input
@@ -286,17 +290,17 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                       value={dealerName}
                       onChange={(e) => setDealerName(e.target.value)}
                       placeholder="e.g. Kiran Motors / Progressive Auto"
-                      className="w-full px-3.5 py-2.5 text-sm border border-[#CBC8BE] rounded-[2px]"
+                      className="w-full px-3.5 py-2.5 text-sm border border-[#CBD5E1] rounded-xl"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#151614] mb-1">
+                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                       OEM Brand
                     </label>
                     <select
                       value={oemBrand}
                       onChange={(e) => setOemBrand(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm border border-[#CBC8BE] rounded-[2px] bg-white"
+                      className="w-full px-3.5 py-2.5 text-sm border border-[#CBD5E1] rounded-xl bg-white"
                     >
                       {SITE_CONFIG.newVehicleDiscountTerms.partnerBrands.map((b) => (
                         <option key={b}>{b}</option>
@@ -308,23 +312,23 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-semibold text-[#151614] mb-1">City *</label>
+                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">City *</label>
                     <input
                       type="text"
                       required
                       value={dealerCity}
                       onChange={(e) => setDealerCity(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm border border-[#CBC8BE] rounded-[2px]"
+                      className="w-full px-3.5 py-2.5 text-sm border border-[#CBD5E1] rounded-xl"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#151614] mb-1">
+                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                       Monthly Exchange Scrappage Volume
                     </label>
                     <select
                       value={monthlyExchange}
                       onChange={(e) => setMonthlyExchange(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm border border-[#CBC8BE] rounded-[2px] bg-white"
+                      className="w-full px-3.5 py-2.5 text-sm border border-[#CBD5E1] rounded-xl bg-white"
                     >
                       <option>1–5 vehicles / month</option>
                       <option>5–15 vehicles / month</option>
@@ -334,7 +338,7 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#151614] mb-1">
+                  <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                     Exchange Manager Mobile *
                   </label>
                   <input
@@ -344,13 +348,13 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
                     value={dealerPhone}
                     onChange={(e) => setDealerPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                     placeholder="10-digit mobile"
-                    className="w-full px-3.5 py-2.5 text-sm font-mono border border-[#CBC8BE] rounded-[2px]"
+                    className="w-full px-3.5 py-2.5 text-sm font-mono border border-[#CBD5E1] rounded-xl"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-[2px] hover:bg-[#0E442A]"
+                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1B3B73] rounded-full hover:bg-[#0E442A]"
                 >
                   Apply for Dealer Partner Desk
                 </button>
@@ -358,7 +362,7 @@ export function FleetAndDealersPage({ lang = 'en' }: { lang?: Lang }) {
             )}
           </div>
 
-          <div className="lg:col-span-5 bg-[#151614] text-white p-6 sm:p-7 space-y-5">
+          <div className="lg:col-span-5 bg-[#0F172A] text-white p-6 sm:p-7 space-y-5">
             <h2 className="text-lg font-extrabold font-display">Dedicated Gujarat Fleet & Dealer SLA</h2>
             <ul className="space-y-3 text-sm text-[#C8C6BE] list-disc pl-5 leading-relaxed">
               <li>Calibrated electronic weighbridge slips for every commercial chassis.</li>

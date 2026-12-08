@@ -247,17 +247,17 @@ export function ReviewsPage({ lang = 'en' }: { lang?: Lang }) {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
             Gujarat vehicle scrapping case logs & customer feedback
           </h1>
-          <p className="text-base text-slate-600 mt-2 max-w-3xl">
+          <p className="text-base text-[#475569] mt-2 max-w-3xl">
             In line with our strict compliance policy, we publish verifiable service turnaround logs and verified customer reviews with permission — never fabricated stock testimonials.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {caseLogs.map((c) => (
-            <div key={c.vehicle} className="bg-white border border-slate-200 rounded-xl p-6 space-y-2">
+            <div key={c.vehicle} className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-2">
               <p className="text-xs font-mono text-[#1B3B73] font-semibold">{c.city}</p>
-              <h2 className="text-base font-bold text-slate-900">{c.vehicle}</h2>
-              <p className="text-sm text-slate-600 leading-relaxed">{c.outcome}</p>
+              <h2 className="text-base font-bold text-[#0F172A]">{c.vehicle}</h2>
+              <p className="text-sm text-[#475569] leading-relaxed">{c.outcome}</p>
             </div>
           ))}
         </div>
@@ -271,7 +271,7 @@ export function ReviewsPage({ lang = 'en' }: { lang?: Lang }) {
           </div>
           <Link
             to={`${prefix}/get-scrap-value/`}
-            className="px-5 py-2.5 text-sm font-semibold bg-[#1B3B73] rounded-lg hover:bg-[#132B54]"
+            className="px-5 py-2.5 text-sm font-semibold bg-[#1B3B73] rounded-full hover:bg-[#132B54]"
           >
             Get Your Own Estimate
           </Link>
@@ -328,7 +328,7 @@ export function FaqPage({ lang = 'en' }: { lang?: Lang }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search questions (e.g. lost RC, road tax, loan, Surat)..."
-              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#1B3B73]"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-lg focus:outline-none focus:border-[#1B3B73]"
             />
           </div>
 
@@ -339,7 +339,7 @@ export function FaqPage({ lang = 'en' }: { lang?: Lang }) {
                 type="button"
                 onClick={() => setSelectedTopic(t)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  selectedTopic === t ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  selectedTopic === t ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 {t}
@@ -348,7 +348,7 @@ export function FaqPage({ lang = 'en' }: { lang?: Lang }) {
           </div>
         </div>
 
-        <div className="divide-y divide-slate-200 border-y border-slate-200 bg-white rounded-xl px-5">
+        <div className="divide-y divide-slate-200 border-y border-[#E2E8F0] bg-white rounded-xl px-5">
           {filtered.map((faq) => {
             const isOpen = openId === faq.id;
             return (
@@ -360,21 +360,21 @@ export function FaqPage({ lang = 'en' }: { lang?: Lang }) {
                   className="w-full py-4 flex items-start justify-between gap-4 text-left"
                 >
                   <div>
-                    <span className="text-xs text-slate-500 block">{faq.topic}</span>
-                    <span className="text-sm sm:text-base font-semibold text-slate-900 mt-0.5 block">
+                    <span className="text-xs text-[#64748B] block">{faq.topic}</span>
+                    <span className="text-sm sm:text-base font-semibold text-[#0F172A] mt-0.5 block">
                       {faq.q}
                     </span>
                   </div>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-500 shrink-0 mt-1 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    className={`w-4 h-4 text-[#64748B] shrink-0 mt-1 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                   />
                 </button>
-                {isOpen && <p className="pb-4 text-sm text-slate-600 leading-relaxed">{faq.a}</p>}
+                {isOpen && <p className="pb-4 text-sm text-[#475569] leading-relaxed">{faq.a}</p>}
               </div>
             );
           })}
           {filtered.length === 0 && (
-            <p className="py-6 text-sm text-slate-500">No matching questions found. Call our desk for instant help.</p>
+            <p className="py-6 text-sm text-[#64748B]">No matching questions found. Call our desk for instant help.</p>
           )}
         </div>
       </section>
@@ -404,7 +404,7 @@ export function BlogIndexPage({ lang = 'en' }: { lang?: Lang }) {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
             Gujarat vehicle scrapping guides & worked examples
           </h1>
-          <p className="text-base text-slate-600 mt-2 max-w-3xl">
+          <p className="text-base text-[#475569] mt-2 max-w-3xl">
             Up-to-date Gujarat RTO rules, real payout math, and decision guides written for vehicle owners in Ahmedabad, Surat, Vadodara, Rajkot, and across Gujarat.
           </p>
         </div>
@@ -414,20 +414,20 @@ export function BlogIndexPage({ lang = 'en' }: { lang?: Lang }) {
             <Link
               key={post.slug}
               to={`${prefix}/blog/${post.slug}/`}
-              className="group bg-white border border-slate-200 rounded-xl p-6 hover:border-[#1B3B73] transition-colors flex flex-col justify-between"
+              className="group bg-white border border-[#E2E8F0] rounded-2xl p-6 hover:border-[#1B3B73] transition-colors flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-2 text-xs text-slate-500">
+                <div className="flex items-center gap-2 text-xs text-[#64748B]">
                   <span>{post.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{post.publishedDate}</span>
                   <span aria-hidden="true">·</span>
                   <span>{post.readTime}</span>
                 </div>
-                <h2 className="text-lg font-bold text-slate-900 group-hover:text-[#1B3B73] mt-2 leading-snug">
+                <h2 className="text-lg font-bold text-[#0F172A] group-hover:text-[#1B3B73] mt-2 leading-snug">
                   {post.title}
                 </h2>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{post.excerpt}</p>
+                <p className="text-sm text-[#475569] mt-2 leading-relaxed">{post.excerpt}</p>
               </div>
               <span className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1 text-xs font-semibold text-[#1B3B73]">
                 Read guide & worked example <ArrowRight className="w-3.5 h-3.5" />
@@ -469,7 +469,7 @@ export function BlogPostPage({ lang = 'en' }: { lang?: Lang }) {
       <article className="max-w-[820px] mx-auto px-4 sm:px-6 py-10 space-y-8">
         <div>
           <Breadcrumbs items={breadcrumbs} />
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
             <span>{post.category}</span>
             <span aria-hidden="true">·</span>
             <span>Published {post.publishedDate}</span>
@@ -481,19 +481,19 @@ export function BlogPostPage({ lang = 'en' }: { lang?: Lang }) {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mt-2 leading-tight">
             {post.title}
           </h1>
-          <p className="text-base text-slate-600 mt-3 leading-relaxed">{post.excerpt}</p>
+          <p className="text-base text-[#475569] mt-3 leading-relaxed">{post.excerpt}</p>
         </div>
 
         {/* Worked Local Example Table */}
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden">
           <div className="px-5 py-3.5 bg-[#0F172A] text-white text-sm font-bold">
             {post.workedExample.title}
           </div>
           <dl className="divide-y divide-slate-100 text-sm">
             {post.workedExample.rows.map((r) => (
               <div key={r.label} className="px-5 py-3 flex justify-between gap-4">
-                <dt className="text-slate-700">{r.label}</dt>
-                <dd className="font-mono font-semibold text-slate-900 tabular-nums text-right shrink-0">
+                <dt className="text-[#334155]">{r.label}</dt>
+                <dd className="font-mono font-semibold text-[#0F172A] tabular-nums text-right shrink-0">
                   {r.value}
                 </dd>
               </div>
@@ -509,14 +509,14 @@ export function BlogPostPage({ lang = 'en' }: { lang?: Lang }) {
         <div className="space-y-6">
           {post.sections.map((sec) => (
             <section key={sec.heading} className="space-y-3">
-              <h2 className="text-xl font-bold text-slate-900">{sec.heading}</h2>
+              <h2 className="text-xl font-bold text-[#0F172A]">{sec.heading}</h2>
               {sec.body.map((p) => (
-                <p key={p} className="text-base text-slate-700 leading-relaxed">
+                <p key={p} className="text-base text-[#334155] leading-relaxed">
                   {p}
                 </p>
               ))}
               {sec.bullets && (
-                <ul className="list-disc pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
+                <ul className="list-disc pl-5 space-y-2 text-sm text-[#334155] leading-relaxed">
                   {sec.bullets.map((b) => (
                     <li key={b}>{b}</li>
                   ))}
@@ -527,23 +527,23 @@ export function BlogPostPage({ lang = 'en' }: { lang?: Lang }) {
         </div>
 
         {/* Action Box linking to Estimate Form + Related Money Page */}
-        <div className="bg-white border border-slate-200 rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-slate-900">Get the exact indicative figure for your vehicle</h3>
-            <p className="text-xs text-slate-600 mt-1">
+            <h3 className="text-base font-bold text-[#0F172A]">Get the exact indicative figure for your vehicle</h3>
+            <p className="text-xs text-[#475569] mt-1">
               Includes 3-line price breakdown + Gujarat road-tax rebate estimate in 60 seconds.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <Link
               to={`${prefix}/get-scrap-value/`}
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-lg hover:bg-[#132B54]"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#1B3B73] rounded-full hover:bg-[#132B54]"
             >
               Calculate Scrap Value
             </Link>
             <Link
               to={`${prefix}/${post.relatedVehicleSlug}/`}
-              className="px-4 py-2 text-xs font-semibold text-slate-800 border border-slate-300 rounded-lg hover:bg-slate-50"
+              className="px-4 py-2 text-xs font-semibold text-[#1E293B] border border-[#CBD5E1] rounded-lg hover:bg-[#F8FAFC]"
             >
               View Vehicle Page
             </Link>
@@ -723,7 +723,7 @@ export function ContactPage({ lang = 'en' }: { lang?: Lang }) {
                 </div>
                 <button
                   type="submit"
-                  className="w-full min-h-[52px] px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-xl hover:bg-[#132B54] transition-colors cursor-pointer"
+                  className="w-full min-h-[52px] px-6 py-3.5 text-base font-bold text-white bg-[#1B3B73] rounded-full hover:bg-[#132B54] transition-colors cursor-pointer"
                 >
                   Send Message
                 </button>
@@ -768,22 +768,22 @@ export function PrivacyPolicyPage({ lang = 'en' }: { lang?: Lang }) {
         breadcrumbs={breadcrumbs}
       />
 
-      <section className="max-w-[820px] mx-auto px-4 sm:px-6 py-10 space-y-6 text-sm text-slate-700 leading-relaxed">
+      <section className="max-w-[820px] mx-auto px-4 sm:px-6 py-10 space-y-6 text-sm text-[#334155] leading-relaxed">
         <Breadcrumbs items={breadcrumbs} />
         <h1 className="text-3xl font-extrabold text-[#0F172A] tracking-tight">Privacy Policy</h1>
-        <p className="text-xs text-slate-500">Effective Date: November 2026 · Entity: {SITE_CONFIG.brandName}</p>
+        <p className="text-xs text-[#64748B]">Effective Date: November 2026 · Entity: {SITE_CONFIG.brandName}</p>
         <p>
           Movish Recycling LLP respects your privacy and handles personal data in accordance with India’s Digital Personal Data Protection (DPDP) Act and MoRTH Registered Vehicle Scrapping Facility (RVSF) record-keeping mandates.
         </p>
-        <h2 className="text-lg font-bold text-slate-900 pt-2">1. Information we collect</h2>
+        <h2 className="text-lg font-bold text-[#0F172A] pt-2">1. Information we collect</h2>
         <p>
           When you request an indicative scrap estimate or book pickup, we collect your name, mobile number, vehicle details (registration number, make, model, fuel, year, condition), city/pincode, and — at pickup — statutory KYC & RC documents required by Vahan for legal RC deregistration.
         </p>
-        <h2 className="text-lg font-bold text-slate-900 pt-2">2. Consent for calls, SMS & WhatsApp</h2>
+        <h2 className="text-lg font-bold text-[#0F172A] pt-2">2. Consent for calls, SMS & WhatsApp</h2>
         <p>
           By ticking the consent checkbox on our estimate or enquiry forms, you explicitly consent to Movish Recycling LLP contacting you via phone call, SMS, or WhatsApp to provide your quote, verify documents, coordinate doorstep pickup, and share live 4-stage scrapping status alerts.
         </p>
-        <h2 className="text-lg font-bold text-slate-900 pt-2">3. Document security & statutory retention</h2>
+        <h2 className="text-lg font-bold text-[#0F172A] pt-2">3. Document security & statutory retention</h2>
         <p>
           Copies of RC, PAN, Aadhaar, and bank details are used strictly for Vahan RVSF portal verification, NEFT/IMPS/UPI disbursement, and MoRTH audit compliance. We never sell or rent customer contact data to third-party telemarketers. To request correction or erasure of non-statutory marketing records, email{' '}
           <a href={`mailto:${SITE_CONFIG.email}`} className="text-[#1B3B73] underline">
@@ -812,22 +812,22 @@ export function TermsPage({ lang = 'en' }: { lang?: Lang }) {
         breadcrumbs={breadcrumbs}
       />
 
-      <section className="max-w-[820px] mx-auto px-4 sm:px-6 py-10 space-y-6 text-sm text-slate-700 leading-relaxed">
+      <section className="max-w-[820px] mx-auto px-4 sm:px-6 py-10 space-y-6 text-sm text-[#334155] leading-relaxed">
         <Breadcrumbs items={breadcrumbs} />
         <h1 className="text-3xl font-extrabold text-[#0F172A] tracking-tight">
           Terms of Service & New-Vehicle Discount T&C
         </h1>
-        <p className="text-xs text-slate-500">Last Updated: November 2026 · {SITE_CONFIG.brandName}</p>
+        <p className="text-xs text-[#64748B]">Last Updated: November 2026 · {SITE_CONFIG.brandName}</p>
 
-        <h2 className="text-lg font-bold text-slate-900 pt-2">1. Indicative Online Estimates</h2>
+        <h2 className="text-lg font-bold text-[#0F172A] pt-2">1. Indicative Online Estimates</h2>
         <p>
           All scrap valuations displayed on this website or shared initially via WhatsApp are <strong>indicative</strong> and valid for 48 hours. Final payout is determined strictly after physical vehicle inspection, weighbridge verification (where applicable), verification of completeness (engine, battery, wheels, catalytic unit), and Vahan NCRB/hypothecation clearance.
         </p>
 
-        <h2 className="text-lg font-bold text-slate-900 pt-2">2. Definition of Instant Bank Payment</h2>
+        <h2 className="text-lg font-bold text-[#0F172A] pt-2">2. Definition of Instant Bank Payment</h2>
         <p>{SITE_CONFIG.paymentDefinition.en}</p>
 
-        <h2 className="text-lg font-bold text-slate-900 pt-2">3. New-Vehicle Scrappage Discount Terms & Conditions</h2>
+        <h2 className="text-lg font-bold text-[#0F172A] pt-2">3. New-Vehicle Scrappage Discount Terms & Conditions</h2>
         <p>{SITE_CONFIG.newVehicleDiscountTerms.summaryEn}</p>
         <ul className="list-disc pl-5 space-y-1.5">
           <li>
