@@ -399,6 +399,19 @@ export function Layout({ children, lang, minimalHeader = false }: LayoutProps) {
         </div>
       </footer>
 
+      {/* Floating WhatsApp Button */}
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Movish Recycling on WhatsApp"
+        onClick={() => trackEvent({ event: 'whatsapp_click', language: lang, label: 'floating_button' })}
+        className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-50 inline-flex items-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white font-bold text-sm shadow-[0_10px_25px_rgba(37,211,102,0.4)] transition-transform hover:scale-105 no-print"
+      >
+        <MessageCircle className="w-5 h-5 fill-current shrink-0" />
+        <span className="hidden sm:inline">WhatsApp</span>
+      </a>
+
       {/* Mobile-Only Sticky Action Bar */}
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E2E8F0] px-3 py-2.5 grid grid-cols-3 gap-2 shadow-lg no-print">
         <Link
